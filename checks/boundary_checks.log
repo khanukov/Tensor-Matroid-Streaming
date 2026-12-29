@@ -1,5 +1,3 @@
 prefix: 512 dual-rank constraints, 81 bases, 2520 extensions
 split order: 16384 masks, 128 distinct residuals per predicate (deterministic)
 no rank cap: all d-subsets of a (d+1)-circuit are bases, d=2..14
-gap check: 4096 simultaneous bit protocols, max sum of squared gaps 49/32
-uncompensated first padding masses: 31/96 17/48 vs 1/3 corrected

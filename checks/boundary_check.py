@@ -1,7 +1,5 @@
-"""Exhaustive and negative controls for reductions and promises. Python 3.10+."""
+"""Exhaustive checks of the two-color reduction and edge cases. Python 3.10+."""
 from itertools import product, combinations
-from fractions import Fraction as F
-from collections import Counter
 
 def rank(cols):
     pivots = {}
@@ -62,49 +60,8 @@ def orders():
         assert all(rank(b)==d for b in combinations(circuit,d))
     print('no rank cap: all d-subsets of a (d+1)-circuit are bases, d=2..14')
 
-def gaps():
-    # Every event D in the 2x2 message patterns for a two-pair
-    # disjointness test with deterministic one-bit messages: f(x), g(y) and
-    # arbitrary output decider. Include the output in the cost.
-    n=2; N=1<<n
-    laws=[Counter() for _ in range(n+1)]
-    for bits in product(((0,0),(0,0),(0,1),(1,0)),repeat=n):
-        for law in range(n+1):
-            z=[(1,1) if i==law else v for i,v in enumerate(bits)]
-            x,y=(sum(v[j]<<i for i,v in enumerate(z)) for j in (0,1))
-            laws[law][x,y]+=1
-    checked=maximum=0
-    for f,g in product(range(1<<N),repeat=2):
-        counts=[[0]*4 for _ in laws]
-        for c,law in zip(counts,laws):
-            for (x,y),w in law.items():
-                c[2*((f>>x)&1)+((g>>y)&1)]+=w
-        for decision in range(16):
-            numerator=[sum(w for i,w in enumerate(c) if decision>>i&1) for c in counts]
-            cost=sum(F(d-numerator[-1],4**n)**2 for d in numerator[:-1])
-            assert cost <= 25*3
-            maximum=max(maximum,cost)
-            checked+=1
-    print(f'gap check: {checked} simultaneous bit protocols, max sum of squared gaps {maximum}')
-
-def padding():
-    # Good row: two red choices, one blue. Select no flag OR either flag.
-    # If one forgets to compensate unflagged rows the table depends on colors.
-    base=[F(1,3)]*3
-    bias=[]
-    omega=F(1,16)
-    for flags in ((0,0,1),(0,1,1)):
-        ua,ub=([F(c==j,flags.count(j)) for c in flags] for j in (0,1))
-        naive=[omega*(x+y)+(1-2*omega)*v for x,y,v in zip(ua,ub,base)]
-        rest=[(v-omega*(x+y))/(1-2*omega) for x,y,v in zip(ua,ub,base)]
-        assert min(rest)>=0 and sum(rest)==1
-        assert [omega*(x+y)+(1-2*omega)*v for x,y,v in zip(ua,ub,rest)] == base
-        assert naive != base
-        bias.append(naive)
-    assert bias[0]!=bias[1]
-    print('uncompensated first padding masses:',*(str(b[0]) for b in bias),'vs 1/3 corrected')
-
 if __name__=='__main__':
     if not __debug__:
         raise SystemExit('Assertions must be enabled')
-    prefix(); orders(); gaps(); padding()
+    prefix()
+    orders()

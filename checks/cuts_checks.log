@@ -1,0 +1,4 @@
+Template law: 32768 subsets of 15 labels, nonuniform marginal, averaged domination and exponent 1/64
+independent: 512 cuts, peak residual count minimized on a path 14, on a tree 6
+basis: 512 cuts, peak residual count minimized on a path 14, on a tree 6
+spanning: 512 cuts, peak residual count minimized on a path 14, on a tree 6

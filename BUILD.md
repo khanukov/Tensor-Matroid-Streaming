@@ -1,6 +1,6 @@
 # Reproduction and release
 
-This repository contains the manuscript by Dmitry Khanukov, its LaTeX source and submission archive, and thirteen finite Python suites with reference logs.
+This repository contains the manuscript by Dmitry Khanukov, its LaTeX source and submission archive, and fourteen finite Python suites with reference logs.
 
 ## Local checks
 
@@ -15,7 +15,7 @@ make verify
 | Target | What it checks |
 |---|---|
 | make check | SHA-256 manifest, source ZIP, metadata consistency, bibliography keys and local README links |
-| make test | Thirteen suites compared to the tracked logs. See [coverage](checks/COVERAGE.md). |
+| make test | Fourteen suites compared to the tracked logs. See [coverage](checks/COVERAGE.md). |
 | make paper | Three passes of pdfLaTeX for each variant in a temporary directory, author metadata and agreement of the body text |
 | make verify | All three steps |
 

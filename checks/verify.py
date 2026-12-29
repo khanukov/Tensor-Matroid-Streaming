@@ -1,12 +1,12 @@
-"""Run current checks and historical regression tests with Python 3.10+."""
+"""Run reproducibility checks with Python 3.10+."""
 from pathlib import Path
 import subprocess
 import sys
 
 BASE = Path(__file__).resolve().parent
-CURRENT = ("packing", "order", "universal", "schedule", "rectangle", "joint", "width", "krylov")
+CURRENT = ("packing", "order", "universal", "schedule", "rectangle", "joint", "width", "krylov",
+           "cuts", "shuffle", "register")
 SUPPORTING = ("cycles", "field", "boundary")
-LEGACY = ("tensor", "mixing")
 
 
 def check(folder, name, suffix):
@@ -27,7 +27,6 @@ if __name__ == "__main__":
     for label, folder, tests, suffix in (
         ("Current constructions", BASE, CURRENT, "_checks.py"),
         ("Applications and supporting identities", BASE, SUPPORTING, "_check.py"),
-        ("Historical regression tests only", BASE / "legacy", LEGACY, "_check.py"),
     ):
         print(label, flush=True)
         for name in tests:

@@ -9,13 +9,15 @@ authors:
 repository-code: "https://github.com/khanukov/Tensor-Matroid-Streaming"
 license: MIT
 abstract: >-
-  Python checks and reference outputs for tensor-product encodings, probabilistic identities, communication reductions and matroid widths
+  Python checks and reference outputs for tensor-product encodings, uniform shuffles, qubit channels, communication reductions and matroid widths
   in One-Pass Space and Decision Diagrams for Tensor Products of Vector Configurations.
 keywords:
   - streaming algorithms
   - linear matroids
   - tensor products
   - communication complexity
+  - quantum streaming
+  - random-order streams
   - decision diagrams
   - matroid pathwidth
 preferred-citation:
@@ -27,4 +29,4 @@ preferred-citation:
       orcid: "https://orcid.org/0000-0002-2693-4835"
   year: 2026
   url: "https://github.com/khanukov/Tensor-Matroid-Streaming/blob/main/paper/Connectivity-All-Fields.pdf"
-  notes: "Manuscript of 28 December 2026."
+  notes: "Manuscript of 29 December 2026."

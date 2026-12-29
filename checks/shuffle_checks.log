@@ -1,0 +1,3 @@
+Shuffle: 40320 permutations, 256 prefix sets, 16 erasure sets, 6 induced insertion orders, exact laws
+Posterior: all 256 prefix observations, averaged bias 4672/6561, four exact parameter checks
+Direct sums: 61090 labelled summands, exact rank-weighted binomial laws

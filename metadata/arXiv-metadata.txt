@@ -5,11 +5,13 @@ Authors
 Dmitry Khanukov
 
 Abstract
-A known vector configuration is a tensor product of labelled factors over any field. A stream gives one bit for each label, specifying a subset. How much memory is needed to test whether it is a basis? We allow any input-independent distribution of orders and unrestricted computation. Equivalently, the randomized algorithm is a distribution over nonuniform oblivious read-once branching programs.
+A tensor product of labelled vector configurations over any field is known in advance. A stream selects a subset by giving one bit per label. How much memory is needed to decide whether the selected vectors form a basis?
 
-Let $H$ be the product of the largest component ranks of the factors. For bounded component ranks and growing $H$, the one-pass lower bound is $\Omega(H\log H)$ bits, even for a prescribed size and rank gap one. A deterministic order matches it when each component has a bounded number of directions. The extra logarithm comes from encoding an entire binary row at a selected address and bounding what the unread part of the mask reveals.
+Fix a factor of rank $d$ whose largest connected component has rank $h\ge2$. On its $t$th tensor power the optimal one-pass space is $\Theta(t h^t)$ when the algorithm chooses an input-independent order and $\Theta(t d^t)$ under a uniform shuffle. Both bounds hold for randomized classical and quantum memory with classical access, even at prescribed size and rank gap one. The exponential separation for $d>h$ comes from testing many direct summands at a common cut.
 
-For every fixed represented matroid with largest component rank $h\ge2$, its $t$th tensor power therefore needs $\Theta(t h^t)$ bits, including over the rationals and reals. The minimum size of an ordered binary decision diagram or a zero-suppressed decision diagram for bases, independent sets or spanning sets is $2^{\Theta(t h^t)}$. Both pathwidth and branch-width have order $h^t$. We also give bounds for repeated reads, recovering the logarithmic factor in fixed positive characteristic at bounded read multiplicity.
+More generally, let $H$ be the product of the largest component ranks. For bounded component ranks, every input-independent distribution of orders requires $\Omega(H\log H)$ space as $H$ grows. A deterministic order matches this for bounded numbers of directions per component. One selected address encodes a binary row. The key estimate controls how much of that row the unread part of the mask reveals.
+
+For the fixed powers, the minimum log-size of ordered binary or zero-suppressed decision diagrams for bases, independent sets and spanning sets is $\Theta(t h^t)$. Pathwidth and branch-width are both $\Theta(h^t)$. We also prove classical bounds for repeated reads.
 
 Comments
 28 pages including four appendices. The paper includes an AI methodology statement.
@@ -20,5 +22,6 @@ cs.CC
 Suggested optional cross-list
 math.CO
 
-Earlier preprint cited as a separate work
+Related preprints cited as separate works
 10.5281/zenodo.25730014
+10.5281/zenodo.25763170

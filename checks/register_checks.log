@@ -1,0 +1,2 @@
+Registers: 256 exact marginal and suffix comparisons
+Measurements: 1536 numerical information comparisons, tolerance 1e-12

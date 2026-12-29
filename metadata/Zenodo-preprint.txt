@@ -12,15 +12,16 @@ Language
 English
 
 Description
-A fixed tensor product of labelled vector configurations is known to the algorithm. The input is a membership bit per label in an order chosen independently of these bits. Over any field, for bounded component ranks and growing H, a one-pass randomized basis test needs Ω(H log H) bits. Here H is the product of the largest component ranks. The lower bound holds at prescribed size with rank gap one. A deterministic order matches it if each component has a bounded number of directions.
+A fixed vector configuration over any field has rank d and largest connected component rank h ≥ 2. One membership bit per label selects a subset of its t-th tensor power. The optimal one-pass space for testing whether the subset is a basis is Θ(t h^t) when the algorithm chooses an input-independent order and Θ(t d^t) under a uniform shuffle. Both bounds hold with randomized classical or quantum memory and classical stream access, even at size d^t and rank gap one. They also apply to independence and spanning.
 
-For a fixed representation with largest component rank h ≥ 2, the optimal cost on its t-th tensor power is Θ(t h^t) bits. The same expression gives the minimum logarithmic size of an OBDD or ZDD for the bases, independent sets or spanning sets. The proof uses symmetric share weights, random row complementation and an information bound on what the unread suffix reveals.
+For products with bounded component ranks, let H be the product of the largest component ranks. Every input-independent distribution of orders requires Ω(H log H) space as H grows. A deterministic order matches it when each component has a bounded number of directions. A selected address encodes a binary row. A bound on the information revealed by the unread suffix yields the extra logarithmic factor. Under uniform order a common cut lets the proof add information across direct summands.
 
-The paper also bounds pathwidth and branch-width and studies repeated reads. For bounded read multiplicity and a fixed number of passes the logarithm is recovered in fixed positive characteristic. Over finite fields a randomized algorithm with 2D passes uses O(D log Q) bits for fixed positive error, where D is the dimension and Q the field size.
+For fixed tensor powers the minimum log-size of ordered binary and zero-suppressed decision diagrams is Θ(t h^t), while pathwidth and branch-width are Θ(h^t). For classical algorithms with fixed numbers of passes and reads per address, the lower bound is Ω(H) over any field and Ω(H log H) in fixed positive characteristic.
 
 Keywords
-streaming algorithms, space complexity, linear matroids, tensor products, communication complexity, binary decision diagrams, erasure patterns, matroid pathwidth
+streaming algorithms, random-order streams, quantum streaming, linear matroids, tensor products, communication complexity, binary decision diagrams, erasure patterns, matroid pathwidth
 
 Related work
 Cites — 10.5281/zenodo.25730014 — Publication / Preprint
 Cites — 10.5281/zenodo.25722651 — Software
+Cites — 10.5281/zenodo.25763170 — Publication / Preprint
