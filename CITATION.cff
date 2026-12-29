@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the relevant manuscript for the theorems and this repository for the computational checks. For the graph paper see graph/cite-this-work.bib."
+message: "Please cite the manuscript for the theorems and this repository for the computational checks."
 type: software
 title: "Tensor Matroid Streaming — Reproducibility Materials"
 authors:
@@ -9,10 +9,8 @@ authors:
 repository-code: "https://github.com/khanukov/Tensor-Matroid-Streaming"
 license: MIT
 abstract: >-
-  Python checks and reference logs for the tensor-product row encodings,
-  random restrictions, scheduling estimates, communication reductions, matroid widths and graph constructions
-  in One-Pass Space and Decision Diagrams for Tensor Products of Vector Configurations
-  and One Cycle or Two in a Random-Order Edge Stream.
+  Python checks and reference outputs for tensor-product encodings, probabilistic identities, communication reductions and matroid widths
+  in One-Pass Space and Decision Diagrams for Tensor Products of Vector Configurations.
 keywords:
   - streaming algorithms
   - linear matroids
@@ -20,7 +18,6 @@ keywords:
   - communication complexity
   - decision diagrams
   - matroid pathwidth
-  - graph connectivity
 preferred-citation:
   type: unpublished
   title: "One-Pass Space and Decision Diagrams for Tensor Products of Vector Configurations"

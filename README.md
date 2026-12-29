@@ -1,6 +1,6 @@
 # Tensor Matroid Streaming
 
-Research manuscripts by **Dmitry Khanukov**. Each has its own proof, source archive and citation.
+**Dmitry Khanukov** · Manuscript, 28 December 2026
 
 ## One-Pass Space and Decision Diagrams for Tensor Products of Vector Configurations
 
@@ -21,18 +21,14 @@ The entire representation is given for free. The input is the membership mask, i
 
 The bounds are asymptotic. We do not characterize arbitrary growing component ranks or unbounded direction counts, prove that an exponential penalty in read multiplicity is necessary, or cover adaptive orders. The logarithmic gap for repeated reads in characteristic zero remains open.
 
-## One Cycle or Two in a Random-Order Edge Stream
-
-[Companion note · 7 pages](graph/One-Cycle-or-Two.pdf) · [LaTeX](graph/main.tex) · [Source ZIP](graph/One-Cycle-or-Two-arXiv.zip) · [BibTeX](graph/cite-this-work.bib) · [Submission metadata](graph/arXiv-metadata.txt)
-
-For a simple bipartite graph with $s$ vertices per side and even $s$, distinguishing one cycle of length $2s$ from two cycles of length $s$ takes **$\Theta_\varepsilon(s\log s)$ bits** in one uniformly random stream of the present edges. A second promise distinguishes a Hamilton path from a path and a disjoint cycle. The note proves a membership-mask bound first and gives the reduction to uniformly random edge insertions. It also treats two growing circuit factors.
-
-Each of four routes can break at a different early edge. The proof explicitly charges the information in the break positions. At error $1/3$ it uses 440 edges per route. The finite lower bound still needs a very large graph.
-
 ## Reproduce and cite
 
-Run **make verify** with the dependencies in [BUILD.md](BUILD.md). The targets check [SHA-256 digests](SHA256SUMS), compare fifteen finite suites with reference logs and build named and anonymous copies of both manuscripts. [Coverage and limitations](checks/COVERAGE.md) distinguishes current checks from historical examples. Both papers disclose AI assistance. No proof-assistant verification or independent peer review is claimed.
+Run **make verify** with the dependencies in [BUILD.md](BUILD.md). The targets check [SHA-256 digests](SHA256SUMS), compare thirteen finite suites with reference logs and build named and anonymous copies of the manuscript. [Coverage and limitations](checks/COVERAGE.md) distinguishes current checks from historical examples. The paper discloses AI assistance. No proof-assistant verification or independent peer review is claimed.
 
-Use the BibTeX link for the result you cite. [CITATION.cff](CITATION.cff) gives the main citation. The [prior preprint on Reed–Muller and Grassmann codes](https://doi.org/10.5281/zenodo.25730014) and [its software](https://doi.org/10.5281/zenodo.25722651) have separate identifiers.
+Use the [BibTeX entry](paper/cite-this-work.bib) for this result. [Zenodo preprint metadata](metadata/Zenodo-preprint.txt) are also available. [CITATION.cff](CITATION.cff) gives the main citation. The [prior preprint on Reed–Muller and Grassmann codes](https://doi.org/10.5281/zenodo.25730014) and [its software](https://doi.org/10.5281/zenodo.25722651) have separate identifiers.
+
+## Related graph paper
+
+[One Cycle or Two in a Random-Order Edge Stream](https://github.com/khanukov/One-Cycle-or-Two) now has its own repository, citation and checks. It treats degree-two graphs in random insertion order and two growing circuit factors. The [original standalone copy](https://github.com/khanukov/Tensor-Matroid-Streaming/tree/2d7f8ded07fa7f84765233ccf44bd12529758813/graph) remains in the history of this repository. Neither manuscript relies on the other for its proof.
 
 [Release notes](RELEASE_NOTES.md) · [MIT license](LICENSE)

@@ -8,7 +8,4 @@ __pycache__/
 /paper/*.log
 /paper/main.pdf
 /paper/blind.pdf
-/graph/*.log
-/graph/main.pdf
-/graph/blind.pdf
 .DS_Store

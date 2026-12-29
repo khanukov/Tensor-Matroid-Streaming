@@ -45,17 +45,20 @@ def main():
         seen.add(name)
         actual = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
         require(actual == digest, f"Checksum mismatch for {name}")
-    required = {p.relative_to(ROOT).as_posix() for sub in ("checks", "paper", "graph", "metadata", "scripts")
+    required = {p.relative_to(ROOT).as_posix() for sub in ("checks", "paper", "metadata", "scripts")
                 for p in (ROOT / sub).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix not in (".aux", ".out")
-                and not (sub in {"paper", "graph"} and p.name in {"main.pdf", "blind.pdf", "main.log", "blind.log"})}
+                and not (sub == "paper" and p.name in {"main.pdf", "blind.pdf", "main.log", "blind.log"})}
     require(required <= seen, "Missing checksums for " + str(sorted(required - seen)))
     print(f"Verified {len(seen)} SHA-256 checksums")
 
     check_paper("paper", "Connectivity-arXiv.zip", "metadata/arXiv-metadata.txt",
                 ["CITATION.cff", "metadata/Zenodo-preprint.txt", ".zenodo.json"])
-    check_paper("graph", "One-Cycle-or-Two-arXiv.zip", "graph/arXiv-metadata.txt",
-                ["CITATION.cff", ".zenodo.json"])
     cff = read("CITATION.cff")
+    pdf = "paper/Connectivity-All-Fields.pdf"
+    url = "https://github.com/khanukov/Tensor-Matroid-Streaming/blob/main/" + pdf
+    require(pdf in seen and url in cff and url in read("paper/cite-this-work.bib"),
+            "Check the paper path in both citations")
+    require((ROOT / pdf).read_bytes().startswith(b"%PDF-"), "Missing PDF header")
     record = json.loads(read(".zenodo.json"))
     require(record["title"] in cff and len(record["creators"]) == 1 and
             record["creators"][0]["orcid"] in cff, "Creator or archive title mismatch")

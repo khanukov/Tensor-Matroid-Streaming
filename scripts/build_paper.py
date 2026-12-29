@@ -64,4 +64,3 @@ def build(folder, archive, output):
 
 if __name__ == "__main__":
     build("paper", "Connectivity-arXiv.zip", "")
-    build("graph", "One-Cycle-or-Two-arXiv.zip", "graph")

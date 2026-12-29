@@ -1,14 +1,34 @@
 {
   "title": "Tensor Matroid Streaming — Reproducibility Materials",
-  "description": "Software and reference outputs accompanying Dmitry Khanukov's manuscripts One-Pass Space and Decision Diagrams for Tensor Products of Vector Configurations and One Cycle or Two in a Random-Order Edge Stream. The archive contains Python checks of the algebraic encodings, probabilistic identities, rectangular matrix constructions, matroid widths and graph examples, along with both manuscripts, LaTeX sources and build instructions.",
-  "creators": [{"name": "Khanukov, Dmitry", "orcid": "0000-0002-2693-4835"}],
+  "description": "Software and reference outputs accompanying Dmitry Khanukov's manuscript One-Pass Space and Decision Diagrams for Tensor Products of Vector Configurations. The archive includes Python checks of tensor-product encodings, probabilistic identities, communication reductions and matroid widths, the manuscript, LaTeX sources and build instructions.",
+  "creators": [
+    {
+      "name": "Khanukov, Dmitry",
+      "orcid": "0000-0002-2693-4835"
+    }
+  ],
   "upload_type": "software",
   "access_right": "open",
   "license": "mit",
   "language": "eng",
-  "keywords": ["streaming algorithms", "linear matroids", "tensor products", "communication complexity", "decision diagrams", "matroid pathwidth", "graph connectivity"],
+  "keywords": [
+    "streaming algorithms",
+    "linear matroids",
+    "tensor products",
+    "communication complexity",
+    "decision diagrams",
+    "matroid pathwidth"
+  ],
   "related_identifiers": [
-    {"identifier": "10.5281/zenodo.25730014", "relation": "cites", "resource_type": "publication-preprint"},
-    {"identifier": "10.5281/zenodo.25722651", "relation": "cites", "resource_type": "software"}
+    {
+      "identifier": "10.5281/zenodo.25730014",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.25722651",
+      "relation": "cites",
+      "resource_type": "software"
+    }
   ]
 }
