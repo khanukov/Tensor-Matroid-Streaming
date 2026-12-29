@@ -5,7 +5,7 @@ import sys
 
 BASE = Path(__file__).resolve().parent
 CURRENT = ("packing", "order", "universal", "schedule", "rectangle", "joint", "width", "krylov",
-           "cuts", "shuffle", "register")
+           "cuts", "decomposition", "shuffle", "register")
 SUPPORTING = ("cycles", "field", "boundary")
 
 

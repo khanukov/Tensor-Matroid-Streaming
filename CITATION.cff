@@ -9,7 +9,7 @@ authors:
 repository-code: "https://github.com/khanukov/Tensor-Matroid-Streaming"
 license: MIT
 abstract: >-
-  Python checks and reference outputs for tensor-product encodings, uniform shuffles, qubit channels, communication reductions and matroid widths
+  Python checks and reference outputs for tensor-product encodings, uniform shuffles, qubit channels, communication reductions, matroid widths and decomposition-width
   in One-Pass Space and Decision Diagrams for Tensor Products of Vector Configurations.
 keywords:
   - streaming algorithms
@@ -20,6 +20,7 @@ keywords:
   - random-order streams
   - decision diagrams
   - matroid pathwidth
+  - decomposition-width
 preferred-citation:
   type: unpublished
   title: "One-Pass Space and Decision Diagrams for Tensor Products of Vector Configurations"

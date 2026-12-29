@@ -5,16 +5,14 @@ Authors
 Dmitry Khanukov
 
 Abstract
-A tensor product of labelled vector configurations over any field is known in advance. A stream selects a subset by giving one bit per label. How much memory is needed to decide whether the selected vectors form a basis?
+A stream gives one membership bit per label of a known tensor product of vector configurations over any field. We ask whether the selected vectors form a basis, are independent or span.
 
-Fix a factor of rank $d$ whose largest connected component has rank $h\ge2$. On its $t$th tensor power the optimal one-pass space is $\Theta(t h^t)$ when the algorithm chooses an input-independent order and $\Theta(t d^t)$ under a uniform shuffle. Both bounds hold for randomized classical and quantum memory with classical access, even at prescribed size and rank gap one. The exponential separation for $d>h$ comes from testing many direct summands at a common cut.
+Fix a factor of rank $d$ whose largest connected component has rank $h\ge2$. On its $t$th tensor power the optimal one-pass space is $\Theta(t h^t)$ for an input-independent order chosen by the algorithm and $\Theta(t d^t)$ under a uniform shuffle. Both bounds hold for classical and quantum memory with classical access, even at size $d^t$ and rank gap one. A common cut in the shuffle exposes information from many direct summands.
 
-More generally, let $H$ be the product of the largest component ranks. For bounded component ranks, every input-independent distribution of orders requires $\Omega(H\log H)$ space as $H$ grows. A deterministic order matches this for bounded numbers of directions per component. One selected address encodes a binary row. The key estimate controls how much of that row the unread part of the mask reveals.
-
-For the fixed powers, the minimum log-size of ordered binary or zero-suppressed decision diagrams for bases, independent sets and spanning sets is $\Theta(t h^t)$. Pathwidth and branch-width are both $\Theta(h^t)$. We also prove classical bounds for repeated reads.
+For products with bounded component ranks, let $H$ be the product of the largest component ranks. Every input-independent distribution of orders costs $\Omega(H\log H)$ space as $H$ grows. One selected address encodes a binary row. We bound how much of the row the unread suffix reveals. With bounded numbers of directions per component, optimal one-pass space and the logarithm of decomposition-width are both $\Theta(H\log H)$. For powers of a fixed factor with $h\ge2$, both measures and the minimum log-size of ordered binary and zero-suppressed decision diagrams are $\Theta(t h^t)$. We give classical lower bounds for repeated reads.
 
 Comments
-28 pages including four appendices. The paper includes an AI methodology statement.
+20 pages including three appendices. The paper includes an AI methodology statement.
 
 Suggested primary category
 cs.CC

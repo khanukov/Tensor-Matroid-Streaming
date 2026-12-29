@@ -1,4 +1,4 @@
-"""Small real qubit examples for the auxiliary prefix encoding.
+"""Small real qubit examples for cut states, suffix measurements and information charges.
 
 Exact matrix calculations over rational numbers. Entropy comparisons
 use floats with slack. Nothing here certifies the Holevo bound.
@@ -87,5 +87,56 @@ def test():
     print(f"Measurements: {cases} numerical information comparisons, tolerance 1e-12")
 
 
+def cut_charges():
+    """Charge each bit at its own boundary, after public side information.
+
+    Enumerate a three-bit ensemble conditioned on a noisy report. The report
+    affects which boundary is used for the second bit and the order of the
+    chain rule. The example checks accounting only, with no joint register.
+    """
+    messages = list(product(range(2), repeat=3))
+    first = ((1, 0), (0, 0))
+    tested = 0
+    for flip in (F(0), F(1, 4), F(1, 2)):
+        for report in (0, 1):
+            # Uniform data, public observation of noisy parity of bits 0 and 2.
+            posterior = {x: (flip if x[0] ^ x[2] != report else 1-flip)/4
+                         for x in messages}
+            assert sum(posterior.values()) == 1
+            for middle in (1, 2, 3):
+                cuts = (1, middle if report else 4-middle, 3)
+                order = sorted(range(3), key=lambda i: (-cuts[i], i))
+                charged = 0
+                for j in (1, 2, 3):
+                    registers = {x: run(first, x[:j]) for x in messages}
+
+                    def conditioned_entropy(indices):
+                        result = 0
+                        for values in product(range(2), repeat=len(indices)):
+                            group = [x for x in messages if tuple(x[i] for i in indices) == values]
+                            mass = sum(posterior[x] for x in group)
+                            if not mass:
+                                continue
+                            avg = tuple(tuple(sum(posterior[x]*registers[x][u][v]
+                                                  for x in group)/mass for v in range(2))
+                                        for u in range(2))
+                            result += float(mass)*von_neumann(avg)
+                        return result
+
+                    h = [conditioned_entropy(order[:k]) for k in range(4)]
+                    total = h[0] - sum(float(posterior[x])*von_neumann(registers[x])
+                                       for x in messages)
+                    charges = [h[k]-h[k+1] for k in range(3)]
+                    assert min(charges) >= -1e-12
+                    assert abs(sum(charges)-total) < 1e-12 and total <= 1+1e-12
+                    assigned = sum(v for i, v in zip(order, charges) if cuts[i] == j)
+                    assert assigned <= total+1e-12
+                    charged += assigned
+                    tested += 1
+                assert charged <= len(set(cuts))+1e-12
+    print(f"Cut charges: {tested} conditional entropy chains, tolerance 1e-12")
+
+
 if __name__ == "__main__":
     test()
+    cut_charges()

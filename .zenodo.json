@@ -1,6 +1,6 @@
 {
   "title": "Tensor Matroid Streaming — Reproducibility Materials",
-  "description": "Software and reference outputs accompanying Dmitry Khanukov's manuscript One-Pass Space and Decision Diagrams for Tensor Products of Vector Configurations. The archive includes Python checks of tensor-product encodings, uniform shuffles, qubit channels, communication reductions and matroid widths, the manuscript, LaTeX sources and build instructions.",
+  "description": "Software and reference outputs accompanying Dmitry Khanukov's manuscript One-Pass Space and Decision Diagrams for Tensor Products of Vector Configurations. The archive includes Python checks of tensor-product encodings, uniform shuffles, qubit channels, communication reductions, matroid widths and decomposition-width, the manuscript, LaTeX sources and build instructions.",
   "creators": [
     {
       "name": "Khanukov, Dmitry",
@@ -19,7 +19,8 @@
     "decision diagrams",
     "matroid pathwidth",
     "quantum streaming",
-    "random-order streams"
+    "random-order streams",
+    "decomposition-width"
   ],
   "related_identifiers": [
     {

@@ -88,7 +88,32 @@ def count_prefixes():
     print(f"Deterministic cut: {cases} rank queries, {separated} prefix pairs distinguished")
 
 
+def direct_queries():
+    """Appendix C with no anchor. All six data bits vary independently."""
+    g, trials = 3, 0
+    for p in (0, 2, 3, 5):
+        replies = set()
+        for message in bits(g*(g-1)):
+            early = [unit(i, g) + message[i*(g-1):(i+1)*(g-1)] + (1,)
+                     for i in range(g)]
+            suffix = [unit(g+j, 2*g) for j in range(g)]
+            assert rank(early + suffix, p) == 2*g
+            observed = []
+            for i, j in product(range(g), range(g-1)):
+                late = suffix.copy()
+                late[j] = unit(i, 2*g)
+                assert len(set(early + late)) == 2*g and all(map(any, early + late))
+                value = rank(early + late, p) - (2*g-1)
+                observed.append(value)
+                trials += 1
+            assert tuple(observed) == message
+            replies.add(tuple(observed))
+        assert len(replies) == 64
+    print(f"Untranslated rows: {trials} unit-gap queries on 64 messages over each of four fields")
+
+
 if __name__ == "__main__":
     for r in (2, 3, 4):
         exchange_cuts(r)
     count_prefixes()
+    direct_queries()

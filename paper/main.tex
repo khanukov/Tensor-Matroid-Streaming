@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 % For anonymous review, compile a wrapper defining \Blind before \input{main.tex}.
-\usepackage[margin=1in]{geometry}
+\usepackage[hmargin=21mm,top=21mm,bottom=22mm,headheight=14pt,headsep=10pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,hyperref}
 \definecolor{ink}{HTML}{122E48}
@@ -10,16 +10,20 @@
  pdftitle={\PaperTitle},pdfdisplaydoctitle=true}
 \ifdefined\Blind\hypersetup{pdfauthor={}}\else\hypersetup{pdfauthor={Dmitry Khanukov}}\fi
 \setlength{\parindent}{1.1em}
-\setlength{\parskip}{1.7pt plus .45pt}
+\setlength{\parskip}{.7pt plus .3pt}
 \setlength{\emergencystretch}{1.3em}
-\linespread{1.015}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+  \setlength{\jot}{2pt}}
 \raggedbottom
 \clubpenalty=9000
 \widowpenalty=9000
 \displaywidowpenalty=6000
 \makeatletter
-\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\Large\sffamily\bfseries\color{ink}}}
-\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.2ex plus -.5ex minus -.2ex}{.85ex plus .2ex}{\normalfont\large\sffamily\bfseries\color{accent}}}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex plus -.6ex minus -.2ex}{.9ex plus .2ex}{\normalfont\Large\sffamily\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.8ex plus -.5ex minus -.2ex}{.7ex plus .2ex}{\normalfont\large\sffamily\bfseries\color{accent}}}
 \makeatother
 \newcommand{\F}{\mathbb K}
 \newcommand{\E}{\mathbb E}
@@ -36,56 +40,62 @@
 \newtheorem{cor}[theorem]{Corollary}
 \begin{document}
 \thispagestyle{empty}
-\vspace*{22mm}
-\noindent{\color{accent}\rule{12mm}{1.4pt}}\par\vspace{4mm}
-{\raggedright\color{ink}\sffamily\bfseries\fontsize{22}{26}\selectfont
+{\raggedright\color{ink}\sffamily\bfseries\fontsize{19}{22}\selectfont
 \noindent One-Pass Space and Decision Diagrams\\
 for Tensor Products of Vector Configurations\par}
-\vspace{6mm}
-\ifdefined\Blind\else
-\noindent{\sffamily\large Dmitry Khanukov}\par
-\noindent{\sffamily\small 29 December 2026}\par
-\fi
-\vspace{12mm}
-\begin{list}{}{\setlength{\leftmargin}{0pt}\setlength{\rightmargin}{8mm}
-  \setlength{\parsep}{6pt}\setlength{\itemindent}{0pt}}
-\item[] {\sffamily\bfseries\large\color{accent}Abstract}\par
+\medskip
+\noindent{\sffamily\ifdefined\Blind Anonymous\else Dmitry Khanukov\fi
+\hfill 29 December 2026}\par
+{\color{accent}\noindent\rule{\linewidth}{.7pt}\par}
+\smallskip
+\begingroup\small
+\noindent{\sffamily\bfseries\color{accent}Abstract.}\enspace
 % BEGIN ABSTRACT
-A tensor product of labelled vector configurations over any field is known in advance. A stream selects a subset by giving one bit per label. How much memory is needed to decide whether the selected vectors form a basis?
+A stream gives one membership bit per label of a known tensor product of vector configurations over any field. We ask whether the selected vectors form a basis, are independent or span.
 
-Fix a factor of rank $d$ whose largest connected component has rank $h\ge2$. On its $t$th tensor power the optimal one-pass space is $\Theta(t h^t)$ when the algorithm chooses an input-independent order and $\Theta(t d^t)$ under a uniform shuffle. Both bounds hold for randomized classical and quantum memory with classical access, even at prescribed size and rank gap one. The exponential separation for $d>h$ comes from testing many direct summands at a common cut.
+Fix a factor of rank $d$ whose largest connected component has rank $h\ge2$. On its $t$th tensor power the optimal one-pass space is $\Theta(t h^t)$ for an input-independent order chosen by the algorithm and $\Theta(t d^t)$ under a uniform shuffle. Both bounds hold for classical and quantum memory with classical access, even at size $d^t$ and rank gap one. A common cut in the shuffle exposes information from many direct summands.
 
-More generally, let $H$ be the product of the largest component ranks. For bounded component ranks, every input-independent distribution of orders requires $\Omega(H\log H)$ space as $H$ grows. A deterministic order matches this for bounded numbers of directions per component. One selected address encodes a binary row. The key estimate controls how much of that row the unread part of the mask reveals.
-
-For the fixed powers, the minimum log-size of ordered binary or zero-suppressed decision diagrams for bases, independent sets and spanning sets is $\Theta(t h^t)$. Pathwidth and branch-width are both $\Theta(h^t)$. We also prove classical bounds for repeated reads.
+For products with bounded component ranks, let $H$ be the product of the largest component ranks. Every input-independent distribution of orders costs $\Omega(H\log H)$ space as $H$ grows. One selected address encodes a binary row. We bound how much of the row the unread suffix reveals. With bounded numbers of directions per component, optimal one-pass space and the logarithm of decomposition-width are both $\Theta(H\log H)$. For powers of a fixed factor with $h\ge2$, both measures and the minimum log-size of ordered binary and zero-suppressed decision diagrams are $\Theta(t h^t)$. We give classical lower bounds for repeated reads.
 % END ABSTRACT
-\end{list}
-\clearpage
+\par\endgroup
 \pagestyle{myheadings}
 \markright{\textcolor{ink}{\sffamily\small One-pass space for tensor products of vector configurations}}
-\section{One bit about a set of vectors}\label{intro}
-Consider the $t$-fold tensor power of the three binary vectors $(1,0),(0,1),(1,1)$. Its evaluation map sends a message to its inner products with the $3^t$ vectors. A stream of $3^t$ bits selects a subset of positions. Do those positions determine a codeword uniquely? This is a spanning test on the corresponding vectors. Even if exactly $2^t$ positions are selected, the optimal one-pass cost is of order $t2^t$ bits.
+\section{How much does the order matter?}\label{intro}
+The $3^t$ columns of the $t$th tensor power of $(1,0),(0,1),(1,1)$ over
+$\mathbb F_2$ define a code by evaluation. Do the selected positions determine
+a codeword uniquely? This asks whether the corresponding columns span.
+Even for exactly $2^t$ positions the optimal one-pass cost is $\Theta(t2^t)$
+bits. Take two disjoint copies in direct sum before forming powers.
+The dimension becomes $4^t$, yet grouping summands keeps the same cost.
+A uniform shuffle raises it to $\Theta(t4^t)$ (Theorem~\ref{shuffle}).
 
-Now take the direct sum of two copies of the same three-vector configuration before forming powers. The dimension rises to $4^t$. With a suitable order the memory cost stays of order $t2^t$. Under a uniform shuffle it rises to order $t4^t$ (Theorem~\ref{shuffle}). The distinction is whether the algorithm can finish the summands one at a time. Throughout we take tensor products of specified vector configurations. We make no assumption that two representations of the same abstract factors give isomorphic products.
 \sub{Model}
-Each finite label set $E_i$ indexes a positive-rank vector configuration of rank $d_i$ over a common field $\F$. The vector at $x\in E=\prod_i E_i$ is the tensor of the indicated vectors. Loops and repeated vectors are allowed. Components are the equivalence classes generated by pairs in a common circuit, a minimal dependent set. A direction is a nonzero vector up to scaling. Write
+Each finite set $E_i$ labels vectors of positive total rank $d_i$ over
+a common field $\F$. A label in $E=\prod_i E_i$ specifies the tensor of
+the indicated vectors. The representations are fixed. Loops and repetitions
+are allowed. Components are the classes generated by pairs in a common
+circuit (a minimal dependent set). A direction is a nonzero vector up to
+scaling. Let $h_i$ be the largest component rank in factor $i$. Put
 \[
- D=\prod_i d_i,\qquad h_i=\max\{\text{component ranks in factor }i\},\quad
- H=\prod_i h_i,\quad m=|\{i:h_i\ge2\}|.
+ D=\prod_i d_i,\qquad H=\prod_i h_i,\qquad m=|\{i:h_i\ge2\}|.
 \]
-Assume $h_i\le R$ for a fixed integer $R\ge2$ unless specified otherwise, so $2^m\le H\le R^m$.
+Unless specified otherwise $h_i\le R$ for a fixed integer $R\ge2$, so $2^m\le H\le R^m$.
 
-A random tape independent of the input mask $U\subseteq E$ fixes both the coins and an address word visiting each address at most $q$ times, possibly zero. The algorithm reads $p$ repetitions of the word, observing $\ind_U(x)$ at each visit. Here $p,q\ge1$. One pass means a permutation with $p=q=1$. For each tape the transition depends only on the public position, current bit and state. There are at most $2^S$ states including any persistent halting states. With a fixed tape this is a nonuniform oblivious branching program of width at most $2^S$. Even a permutation chosen by the algorithm must be fixed before the first bit is observed. In particular, one pass sees the entire membership mask, including zero bits. The representation, schedule, tape and position are public. Computation is unrestricted. Error is at most $\eps<1/2$ on every promised input. Logs are base two unless written $\ln$. Put $\gamma=1-2\eps$.
+A random tape independent of the selection $U\subseteq E$ fixes the coins
+and an address word visiting each label at most $q$ times, possibly zero.
+The algorithm reads $p$ repetitions, observing $\ind_U(x)$ at each visit
+($p,q\ge1$). One pass means one permutation. The order may depend on the tape
+and is fixed before any bit is read. The mask includes zeros. The representation,
+schedule, tape and position are public. Transitions use these, the current
+bit and one of at most $2^S$ states, including persistent halting states.
+Computation is unrestricted. We require error at most $\eps<1/2$ on each
+promised input. Put $\gamma=1-2\eps$. Logs are base two unless written $\ln$.
 
-\sub{Quantum memory}
-For one pass we also allow a quantum state of dimension at most $2^S$,
-including retained classical information. The mask, tape and address
-order are classical. Given the tape, position and current bit, a quantum
-channel updates the state. A final measurement gives the output.
-Intermediate measurements are allowed, with any retained outcomes counted
-in the space. The initial state can depend on the tape and the known
-representation. No other register can persist between positions.
-An ordinary state can be stored as a basis state in the same dimension.
+For one pass we also allow a state of dimension at most $2^S$, including
+all retained classical information. A quantum channel updates it at each
+classical read. The initial state may depend on the public data.
+Intermediate measurements are allowed, with no other persistent register.
+A final measurement gives the output. Classical states are a special case.
 
 \begin{theorem}[One pass over any field]\label{main}
 Fix $R\ge2$ and $\eps<1/2$. For $m\ge m_0(R,\eps)$, every classical randomized
@@ -98,6 +108,7 @@ If every component contains at most $B$ directions, a deterministic
 order achieves $O_{R,B}(H\log(2H))$ bits for every $m$.
 \end{theorem}
 
+\newpage
 \begin{theorem}[Classical repeated access]\label{many}
 Fix $R\ge2$ and $\eps<1/2$. For $m\ge m_1(R,\eps)$, distinguishing
 rank $D$ from $D-1$ at size $D$ over any field requires
@@ -115,67 +126,35 @@ The lower bounds in both theorems allow the additional promise that
 the complement spans whenever two disjoint bases exist. At size $D$, independence and spanning each mean that $U$ is a basis. Two lists suffice to test whether both colors span.
 Without two disjoint bases this last test is constant.
 
-\begin{center}
-\small\renewcommand{\arraystretch}{1.24}
-\begin{tabular}{@{}p{.27\linewidth}p{.32\linewidth}p{.32\linewidth}@{}}
-\hline
-Access and field & Parameters and promise & Space in bits\\\hline
-One pass, all fields & Bounded $R$, unit defect & $\Omega(H\log H)$, tight for bounded $B$\\
-Uniform shuffle & Fixed factor, rank $d$, largest component rank $h\ge2$ & $\Theta(t d^t)$ on power $t$\\
-Fixed $p,q$, all fields & Bounded $R$, unit defect & $\Omega(H)$\\
-Fixed $p,q$, fixed positive characteristic & Bounded $R$, unit defect & $\Omega(H\log H)$\\
-$2D$ passes, finite field of size $Q$ & Arbitrary ranks, general tests & $O_\eps(D\log Q)$ for $\eps>0$\\
-Deterministic one pass & Growing $R$, fixed size & $\Omega(H/R+Hm/R^3)$ including a constant overhead\\\hline
-\end{tabular}
-\end{center}
-The first two rows also hold in qubits. The remaining rows are classical.
-The table suppresses fixed parameters. The lower-bound rows concern large
-$m$ except for the final row. A word may concatenate different permutations.
-Taking $q=1$ permits arbitrarily many repetitions of one permutation.
-The extra bit in the repeated-access inequalities accounts for transmitting
-the answer.
+\sub{Scope}
+One word may concatenate several permutations. Taking $q=1$ allows
+$p$ repetitions of a fixed permutation. The extra bit pays for
+the answer. For a single circuit of rank $d$, counting takes $O(\log d)$
+bits despite $H=d$. For a direct sum of $s$ parallel pairs, $H=1$ and
+consecutive pairs take constant space. Reading all first elements
+before any second element makes spanning encode disjointness via the bits
+$1-x_i,1-y_i$, costing $\Omega(s)$ classical bits~\cite[Lemma~5]{prior}.
 
-\sub{Why order matters}
-The membership bits can also be the variables of an ordered binary decision diagram. Such a diagram represents an entire family of sets, for example every basis of a given matroid. At a fixed level the node records what the diagram remembers about the prefix. How many different continuations must it distinguish, even in the best variable order? Corollary~\ref{diagram} determines the minimum log-size for ordinary and zero-suppressed diagrams of tensor powers. The classical randomized OBDD literature includes two-sided error and read-$k$ lower bounds~\cite{sauerhoff}. Our complexity measure is the logarithm of the maximum width over positions and tapes. The entire variable order can depend on the tape. Appendix~\ref{growingdet} gives a direct count for deterministic orders.
+\sub{Proof and context}
+Sections~\ref{reduction}--\ref{mixing} pack $\Omega_R(H/t)$ blocks
+of order $\Theta_R(t)$ into a product basis, where $t=\Theta_R(\log H)$.
+A single selected address encodes a whole binary row. This gives
+$\Theta_{R,\eps}(t^2)$ potential data bits per block. Changing one equation
+queries any bit. The difficulty is that a row's contents affect where it
+appears in the stream. Section~\ref{shares} controls the information in
+its location for both classical and quantum states. Section~\ref{consequences}
+connects these bounds to decision diagrams and distinguishes linear orders
+from decompositions by trees.
 
-
-\sub{Why the hypotheses matter}
-In a direct sum of $s$ parallel pairs, $H=1$. Consecutive pairs cost constant space. If every first element precedes every second one, membership bits $1-x_i,1-y_i$ make spanning equivalent to disjointness, costing $\Omega(s)$ bits by the squared-gap bound of~\cite[Lemma~5]{prior}. A single circuit of size $d+1$ shows why we bound component ranks. Here $H=d$ yet counting selections costs $O(\log d)$ bits.
-
-\sub{What width measures}
-Minimizing the worst dimension shared by the two spans at a prefix
-cut gives matroid pathwidth $w$. Section~\ref{widths} gives
-$w=\Theta_R(H)$ under the rank cap. Thus with bounded directions and
-bounded ranks the answer is also $\Theta(w\log(2w))$ for growing $H$.
-For arbitrary ranks neither $H$ nor $w$ by itself determines the cost.
-
-\sub{Where the logarithm comes from}
-For one classical pass the disjointness argument of Section~\ref{few} gives a baseline of $\Omega_{R,\eps}(H)$ bits. It uses $\Theta(t)$ independent bit pairs per local block of order $\Theta(t)$. The one-pass construction makes a single selected address specify an entire binary row. It encodes $\Theta(t^2)$ independent message bits per block and tests any one of them by exchanging a single equation. With $\Omega_R(H/t)$ blocks and $t=\Theta_R(\log H)$, keeping that extra factor of $t$ is what matches the upper bound. The hard part is that the position of a row can reveal information about its contents.
-
-\sub{Proof guide}
-Sections~\ref{reduction}--\ref{mixing} find many disjoint sets of columns in a product basis. One address encodes a whole binary row. A collision estimate holds on average over possible locations of the encoding. Section~\ref{shares} proves Theorem~\ref{main} directly. Its quantum version uses an auxiliary encoding of prefix states.
-Section~\ref{shuffleproof} proves Theorem~\ref{shuffle} at a single
-cut. Neither one-pass lower bound uses the communication appendix.
-
-Sections~\ref{few}--\ref{manyrows} treat repeated reads. Section~\ref{consequences}
-gives the diagram and width results. The appendices cover a rectangular
-communication problem, simplicial cycles, explicit binary parameters and
-deterministic orders with growing ranks.
-
-\sub{Relation to earlier results}
-The spanning-partition bounds for Reed--Muller and Grassmann codes
-in~\cite{prior} use concentration on every fiber of a row encoding.
-Here the factors need no such symmetry. We average over exchanges,
-then use a random quotient for repeated reads in positive characteristic.
-We use the squared-gap estimate of~\cite[Lemma~5]{prior} and adapt
-the row sampling and information arguments of its Sections~2 and~6.
-The available row counts can be very unequal. Appendix~\ref{communication}
-shows why their \emph{product} contributes to the cost.
-
-For two circuits with growing sizes, the sharp mask bound is already
-given in~\cite[Corollary~11]{graphnote}. Here the number of factors grows
-in the main streaming theorem. The width estimates in Section~\ref{widths}
-also allow growing ranks and concern a different parameter.
+Sections~\ref{few}--\ref{manyrows} treat repeated reads. The spanning-partition
+bounds of~\cite{prior} use concentration on every fiber. Here we average
+over exchanges, then take a random quotient in positive characteristic.
+We use the squared-gap inequality of~\cite[Lemma~5]{prior} and adapt the
+sampling and information arguments of its Sections~2 and~6.
+Appendix~\ref{communication} explains why unequal row counts contribute
+their product. For two circuits of growing sizes the sharp mask bound is
+already in~\cite[Corollary~11]{graphnote}. Our main bounds let the number
+of factors grow.
 
 \section{Reduction to connected factors}\label{reduction}
 Loops have rank zero. Taking a basis per component gives independent union, since any circuit is within one component. Distributing the tensor product over these direct sums partitions the nonzero addresses into summands of rank $\prod_i r_i$, where $r_i$ is the chosen component rank. The maximum is $H$. Within each nonzero summand one can change one address at a time along
@@ -184,26 +163,37 @@ is injective and preserves circuits. This proves connectivity, so the
 largest component rank of the product is $H$. This is the represented case of the connectivity criterion in Huang et al.~\cite[Lemma~2.2(ii)]{huang}.
 
 \sub{Upper bound}
-Under the direction bound $B$, choose an order by summand. Within a summand store an independent list, adding a row precisely when rank increases. A direction in each active factor of rank $r_i\ge2$ takes $O_{B,R}(1)$ bits, as an index in the public list of directions. Rank-one factors require no direction bits. Use coordinates in a fixed local basis of the current component. The schedule tells the algorithm which coordinate systems to use. Thus a row costs $O(\log(2H))$ bits and at most $H$ rows are stored. The transition function can test dependence directly from the list. The list length costs $O(\log(2H))$ bits. Track rejection for a dependent selection if independence is required, or for a deficient finished summand if spanning is required. Test both for a basis. Loops cannot be selected for independence. Two lists suffice for the two-color test.
+Group labels by summand, handling loops separately. In the current summand
+keep an independent list of at most $H$ selected rows, adding a row when
+rank increases. The public schedule specifies the local bases, and the
+transition can test dependence directly. Reject a dependent selection
+(including a loop) for independence, or a deficient finished summand for
+spanning. Test both for a basis.
 
-Without the direction cap, let $B_i$ be the maximum number of directions
-in a component of rank at least two in factor $i$, or one if none exists.
-The same proof costs
-$O(H(1+\sum_i\lceil\log B_i\rceil)+\log(2H))$ bits.
-Our lower bound has no corresponding dependence on the $B_i$.
-The cap holds for powers of any fixed finite configuration over any
-field, and for bounded rank over a fixed finite field.
+Each row needs only the indices of the local directions. Rank-one factors
+need no bits. If $B_i$ bounds the direction count in each component of
+rank at least two in factor $i$ (take one if none), the list, length and
+flags cost $O(H(1+\sum_i\lceil\log B_i\rceil)+\log(2H))$ bits. This gives
+Theorem~\ref{main}'s upper bound for bounded $B_i$, automatic for fixed
+finite configurations or bounded rank over a fixed finite field.
 
 \sub{Restricting to a hard summand}
 Take a summand attaining $H$ and select a fixed basis in every other one. In the two-color problem these bases can be chosen with spanning complements by feasibility and directness.
 Fix one nonzero representative in every rank-one factor of this summand. In each remaining component of rank $r$ keep a simple connected spanning restriction of size at most $2r-1$. Start with a basis. While its retained configuration has more than one component, add an element whose basis support meets two current components. Such an element exists, since otherwise the full configuration would split over the current basis parts. Its fundamental circuit merges at least two parts. This uses at most $r-1$ additions. The argument uses only this bound on the number of labels, uniformly over fields.
-For two colors reserve a constant number $b$ of these factors as a prefix. In any simple connected factor of rank at least two, each basis containing a given element can exchange it out since it is not a coloop. Choose one exchange per such basis. Let $N_1$ count bases containing the element $x$ and $N_0$ bases omitting it. For any image $B'$ omitting $x$, a preimage is $(B'\setminus\{y\})\cup\{x\}$ for some $y\in B'$. Each of the $N_0$ possible images receives at most $r$ of the $N_1$ chosen exchanges, giving $N_1\le rN_0$ and $N_1/(N_0+N_1)\le r/(r+1)$. We may take $b=R$, since $(R/(R+1))^R\le1/2$. The product $B$ of independent uniform local bases is a basis of the prefix of rank $d$, with every address included with probability at most $1/2$. For every subset $A$ of its ground set $P$, at most $\rk(A)$ members of $B$ lie in $A$. Thus
-\[
- d-\rk(A)\le \E|B\setminus A|\le |P\setminus A|/2 .
-\]
-Edmonds' partition theorem~\cite{ed} applied to the dual gives two disjoint bases. Indeed this inequality is $|X|\le2\rk^*(X)$ for $X=P\setminus A$, so the complements of the two independent parts each contain a basis, and are disjoint.
+For two colors reserve $R$ such factors as a prefix. In a local factor
+of rank $r$, choose for each basis containing $x$ an exchange removing
+$x$, possible since $x$ is not a coloop. Each image has at most $r$
+preimages, one per element replaced by $x$. A uniform basis thus contains
+$x$ with probability at most $r/(r+1)$. A product $B$ of independent
+uniform bases on the prefix includes each label with probability at most
+$(R/(R+1))^R\le1/2$. For prefix rank $d$ and label set $P$, any
+$A\subseteq P$ satisfies
+$d-\rk A\le\E|B\setminus A|\le |P\setminus A|/2$.
+This is $|X|\le2\rk^*(X)$ for $X=P\setminus A$. By Edmonds'
+partition theorem~\cite{ed}, $P$ splits into two independent sets in
+the dual. Their complements are disjoint and each contains a basis.
 
-Use one prefix basis to index copies of the remaining product. Fix a basis in every copy except one. The second prefix basis times the entire remaining product lies in the complement. The unfixed copy therefore carries the whole rank defect. This prefix is unnecessary for a single color.
+Use one prefix basis to index copies of the remaining product. Fix a basis in every copy except one. The second prefix basis times the entire remaining product lies in the complement. The unfixed copy therefore carries the whole rank defect. Omit this prefix for a single color.
 Write $t=m-O_R(1)$ for the remaining number of factors, $r_i\in[2,R]$ for their ranks and $D_0=\prod_i r_i=\Theta_R(H)$. A selection of $D_0$ addresses of defect $\delta$ now extends to $D$ addresses of the same defect. All omitted bits have public values. Their transitions, including any before the first and after the last remaining address, can be simulated for free.
 
 \section{Packing by a checksum}\label{encoding}
@@ -220,7 +210,7 @@ A product basis word $T\in\prod_i[r_i]$ has directions $I_T=\{i:T_i=1\}$. Put $s
 No word has the color of a child. All parents of a given word have distinct colors, since the restored indices are distinct and nonzero modulo $t+1$.
 
 \begin{lemma}[Row encoding]\label{pack}
-Choose centers of one color. At each center choose some directions as columns. Start from the product basis, delete the corresponding children using symbols $j_i$ and insert as many rows as deleted columns at each center. A row activates any nonempty subset of $I_T$ by substituting $v_i$ at those positions. Require the subsets at a center to be distinct. The diagonal block at that center is the binary matrix of activations on its chosen columns. If at most one diagonal block is singular, the total defect equals its nullity, or zero if all are invertible.
+Choose centers of one color. At each center choose some directions as columns. Start from the product basis, delete the corresponding children using symbols $j_i$ and insert as many rows as deleted columns at each center. A row activates any nonempty subset of $I_T$ by substituting $v_i$ at those positions. Require the subsets at a center to be distinct. After column scaling, the diagonal block is the binary matrix of activations on the chosen columns. If at most one diagonal block is singular, the total defect equals its nullity, or zero if all are invertible.
 \end{lemma}
 \begin{proof}
 The deleted addresses are distinct, and a child cannot itself be a chosen center. Resetting every nonbasis label in an inserted address to the first basis element recovers its center. Thus the selection has size $D_0$. Quotient by the retained basis rows and divide each deleted column by its corresponding $\xi_{ij_i}$. The constant term of an inserted row vanishes because its center was retained. The first-order terms are its activation bits by uniqueness of parents of the chosen color. A term changing $u\ge2$ symbols can only reach a deleted child of a center $T'$ with $s(T')=s(T)-u+1<s(T)$. The quotient matrix is block upper triangular in decreasing order of $s(T)$. Back substitution forces zero after the sole possible singular block and gives a unique extension before it. Multiple singular blocks need not have additive defects.
@@ -346,7 +336,7 @@ $\exp(-9t/(640R))<1/2$. By Markov, at least a quarter of templates have this man
 \begin{equation}\label{centers}
  M\ge D_0/(4(t+1)),\qquad d_T\le4qL^{-\sigma}\quad\text{at each retained center}.
 \end{equation}
-This choice uses only the distribution of the tape. The partition into chunks is made on the same reduced ground set for all templates, before choosing a color class. For ineligible templates in the averaging argument use arbitrary available bits. In the applications $L$ is constant or polynomial in $t$, so the atom condition holds for sufficiently large $t$.
+This choice uses only the distribution of the tape. The partition into chunks is made on the same reduced ground set for all templates, before choosing a color class. For ineligible templates in the averaging argument use arbitrary available bits.
 \section{One pass in arbitrary characteristic}\label{shares}
 We use a random access argument in the spirit of~\cite{nayak}. Two
 symmetries improve the parameters. We hide a bit using either the middle
@@ -356,8 +346,7 @@ restriction variance calculation.
 
 \subsection{The matrix and the placement}\label{logical}
 Choose an even share count $d=2w\ge4$ and positive integers $g,n$.
-Here $d$ is local to the construction. The centers are selected below
-using the order distribution, before seeing the tape. At each center choose $gn$ independent fair bits
+Here $d$ is local to the construction. Choose centers as in Section~\ref{charging} before seeing the tape. At each center choose $gn$ independent fair bits
 $B_{ij}$. Independently for each bit choose a uniformly permuted column
 $(X_{ilj})_{l=1}^d$ of weight $w$ for zero, and of weight $w-1$ or
 $w+1$ with equal probabilities for one. Use the default system in
@@ -372,24 +361,19 @@ the other variables leaves $(w-\sum_l X_{ilj})z_j=0$, with coefficient
 zero for a zero bit and $\pm1$ for a one bit. All coefficient rows are
 distinct and nonzero in each system.
 
-For instance, four shares have weight two for a zero bit. For a one bit they have weight one or three. The two choices for a one bit give opposite signs in the query equation, and the two laws have identical single-share marginals.
+For $N=|I_T|\ge k+2$ choose a uniform ordered tuple of $k+2$ directions
+as columns in Lemma~\ref{pack} and an independent uniform $b\in\{0,1\}^k$.
+Insert two anchors $(1,0,b)$ and its bitwise complement. For each logical
+row $r$ use $(1,0,b\mathbin{\mathrm{xor}}r)$ or its complement by a fresh
+fair coin. All rows are distinct and active. Pad every row independently
+with fair bits on the other directions. A query changes only the replaced
+row, using fresh coins. Draw independently across centers given the
+placement, independently of the tape.
 
-At a center $T$ having $N=|I_T|\ge k+2$ take a uniform ordered tuple
-of $k+2$ directions in $I_T$ as columns in Lemma~\ref{pack}. Take an
-independent uniform binary vector $b$ of length $k$. Use two anchor rows
-$(1,0,b)$ and its bitwise complement. For each logical row $r$, insert
-either $(1,0,b\mathbin{\mathrm{xor}}r)$ or its bitwise complement by
-a fresh fair coin. Subtracting the corresponding anchor leaves the
-logical row up to an overall sign and column factors $1-2b_j$. These are
-units in every field. All rows are distinct and activated. Use independent
-fair padding on the other directions for every row. For a query draw fresh coins only for the replacement row.
-Retain all unchanged rows. All choices are independent of the tape, with
-independent randomness across centers given the placement.
-The two anchor rows are inserted as written, without a random complement.
-In the activation block the two anchor columns form the identity on
-these rows. After eliminating the anchor entries from the remaining
-rows, the logical matrix therefore has exactly the same nullity as the
-activation block. Lemma~\ref{pack} transfers the query to the whole product.
+The anchor columns restrict to the identity on the anchors. Subtracting
+the matching anchor from each other row leaves the logical row up to sign
+and column factors $1-2b_j$, units in every field. The block therefore
+has the logical nullity, which Lemma~\ref{pack} transfers to the product.
 
 \subsection{The address of a row}
 Given the tape and placement, let $\pi$ be the uniform address law on
@@ -424,7 +408,7 @@ absolute coefficient is at most $\sqrt{P(1-P)/\binom N2}$.
 
 \subsection{Erasure of the weight difference}
 Call public the tape, placement, tuple, translation and all private
-coins outside the $y$ rows, including the query coins. The message bits,
+coins outside the $y$ rows, sampled in advance for every possible query. The message bits,
 share draws and choices of adjacent weights stay hidden. Given a cut as
 above, report the suffix address of each $y$ row and an erasure for an
 earlier row. The complement coins and padding of the $y$ rows stay private.
@@ -478,8 +462,8 @@ $\min(1,c/(1-v))$, interpreted as one at $v=1$. Both linear pieces
 are dominated by $3c/2+9v^2/8$, since at $c=1-v$ the excess is
 $(3v-2)^2/8$. This also covers $\mu=0$. Taking expectations proves the claim.
 \end{proof}
-\subsection{Choosing the cut and charging the states}
-Fix $N_0\ge k+2$ and $\alpha\ge(k+2)/N_0$. Write $\omega>0$ for the
+\subsection{Choosing the cut and charging the states}\label{charging}
+Fix $N_0\ge k+2$ and $(k+2)/N_0\le\alpha\le1$. Write $\omega>0$ for the
 fraction of basis words with $N\ge N_0$. Partition the reduced permutation
 into chunks as in Section~\ref{mixing} using $L\le2^{t-1}$. In the pair
 experiment of Lemma~\ref{small} take $\zeta=0$. Conditional on word and
@@ -496,9 +480,9 @@ $M\ge\tau\omega D_0/(t+1)$ such centers, chosen solely from the law of
 the tape.
 
 \begin{lemma}[Cut penalty]\label{cut-new}
-For each retained center there is a public cut before the tuple is
-sampled at which the sum of the expected posterior bias and the
-probability that either changed query address is early is at most
+Each retained center has a public cut chosen before sampling the tuple.
+For each bit, the expected absolute posterior bias plus the probability
+that either changed query address is early is at most
 \[
                  \eta=2\sqrt{\beta+2A_0}+1/\sqrt{\tbinom{N_0}2}.
 \]
@@ -508,7 +492,7 @@ For fixed tape and placement at a positive prefix mass $P$, this sum
 is at most $2P+A_0/P+1/\sqrt{\binom{N_0}2}$ by Lemmas~\ref{restriction}
 and~\ref{erasure-new}. Each query row has a fixed logical pattern. Each can be early with probability at most
 $P+1/(2\sqrt{\binom{N_0}2})$ before the tuple and translation are exposed.
-We may assume $A_0<2$, since otherwise the bound exceeds two. Bracket
+If $A_0\ge2$ take the final cut, since the bound exceeds two. Bracket
 $\sqrt{A_0/2}$ by consecutive prefix masses $x\le y$ of whole chunks
 and take the positive endpoint minimizing $2P+A_0/P$. With $\Delta=y-x$,
 this minimum is at most $2\sqrt{\Delta^2+2A_0}$. To see this, use
@@ -521,111 +505,70 @@ Now $\Delta^2$ is at most the sum of squared chunk masses. Jensen gives
 the assertion.
 \end{proof}
 
-\begin{lemma}[Public order of centers]\label{charge-new}
-For the default input, let $W$ contain the states at all chunk boundaries
-and let $Z$ comprise the public data and all reports at the respective
-cuts. Then
+\begin{lemma}[Charging the cut states]\label{charge-new}
+In either memory model,
 \begin{equation}\label{direct}
      (2L+1)S\ge Mgn\,\frac{(\gamma-\eta)_+^2}{2\ln 2}.
 \end{equation}
 \end{lemma}
 \begin{proof}
-Order the centers by decreasing cut position with fixed tie breaking.
-The order depends only on the tape, placements and fixed schedules.
-In particular it is independent of the message columns.
-Write $D_i$ for all shares and hidden row coins of center $i$, and
-$D_{\prec i}$ for the ordered list of predecessor data with their labels.
-Then
-\[
- I((D_i)_i;W\mid Z)=\sum_{i=1}^M I(D_i;W\mid Z,D_{\prec i}).
-\]
-For each realization of $Z$ the center order is fixed, so this follows
-by applying the chain rule there and then averaging. In each summand retain only
-the message bits by data processing, and expand them in a fixed order.
-Denote the resulting conditioning variable for a bit $B$ by $Z_B$.
+Let $Z$ contain the public data and all reports at their respective cuts.
+Order centers by decreasing cut position, breaking ties by label. Write
+$D_i$ for the shares and private row coins of center $i$, $D_{\prec i}$
+for all predecessor data with labels, and $D_*=(D_i)_i$.
+For each bit $B$ at center $i$, let $Z_B$ contain $Z,D_{\prec i}$ and
+the earlier bits of $i$ in a fixed local order.
 
-The posterior bias estimate still applies before observing $W$. Conditional
-on the public data the hidden variables are independent across centers,
-and each report concerns just its own center. All preceding bits of the
-current center are already allowed by revealing the outside share columns.
-Given $W,Z_B$ a decoder reconstructs the default suffix at this center's
-cut. Predecessors are known completely, and all other centers report
-at least the required suffix. If both changed query addresses are late,
-substitute them and continue the algorithm from the cut state. Otherwise
-guess fairly. For each fixed bit index the entire queried mask is sampled independently
-of the tape. In particular the replacement is defined even on the event
-that a changed address is early. Thus the
-correlation with the bit sign is at least $\gamma$ minus the exception
-probability. The expected absolute bias increases by at least
-$(\gamma-\eta)_+$, using Lemma~\ref{cut-new} and conditional Jensen.
-The increase is at most twice the expected total variation between the
-posterior laws with and without $W$. By Pinsker and Jensen this is at most
-$\sqrt{2\ln(2) I(B;W\mid Z_B)}$. Summing gives the claim since the number of cuts is fixed given $Z$ and
+Let $Q_j$ be the state after chunk $j$ on the default mask. We use one
+state at a time. For classical $X,V$ use $I(X;Q\mid V)=
+\mathsf H(Q\mid V)-\mathsf H(Q\mid V,X)$, averaging conditional
+Shannon or von Neumann entropies in bits. These differences telescope
+and are nonnegative by concavity. Fix $Z=z$, which fixes the order
+and the cut $j(i)$ of each center. At each boundary $j$,
 \[
- I((D_i)_i;W\mid Z)\le H(W\mid Z)\le(2L+1)S.
+ S\ge I(D_*;Q_j\mid Z=z)
+   =\sum_i I(D_i;Q_j\mid Z=z,D_{\prec i}).
 \]
+Keep only centers with $j(i)=j$. In each term expand first the message
+bits, which are functions of $D_i$, and drop the remaining nonnegative
+term. Summing over at most $2L+1$ boundaries and averaging over $Z$
+charges every bit once, by $I(B;Q_{j(i)}\mid Z_B)$.
+
+Before observing the state, Lemma~\ref{erasure-new} still bounds the bias.
+Conditional on the public data, centers are independent and each report
+concerns only its own center. Earlier bits there are determined by the
+outside share columns. Given $Z_B$ the decoder knows the default suffix
+at $j(i)$. Predecessors are fully known and all remaining centers report
+from cuts no later than this one.
+
+If both changed addresses are late, continue from $Q_{j(i)}$ with the
+modified suffix. Otherwise guess fairly. For each fixed bit index the
+queried mask, defined even on the exception, is independent of the tape.
+The resulting prediction $Y$ thus has sign correlation at least $\gamma$
+minus the exception probability. By Lemma~\ref{cut-new}, revealing $Y$
+increases the expected absolute posterior bias by at least
+$(\gamma-\eta)_+$, using convexity. This increase is at most twice
+the expected total variation between the posteriors with and without $Y$.
+By Pinsker, Jensen and data processing it is at most
+\[
+ \sqrt{2\ln(2)\,I(B;Y\mid Z_B)}
+ \le\sqrt{2\ln(2)\,I(B;Q_{j(i)}\mid Z_B)} .
+\]
+For quantum memory the last step is Holevo's theorem~\cite[Theorem~5.49]{watrous},
+since at fixed $Z_B$ the decoder is a measurement on one state.
+Summing the charges proves \eqref{direct}.
 \end{proof}
 
-\sub{Why one quantum pass has the same lower bound}
-We prove \eqref{direct} with $S$ qubits. The information argument
-uses different prefix states for different queries. To justify this step, fix the full
-classical default mask and tape. Let $\rho_j$ be the density operator
-after chunk $j$ on that input, including the effect of intermediate
-measurements. Define an auxiliary encoding
-\[
-                  W=\rho_1\otimes\cdots\otimes\rho_{2L+1},
-\]
-padding unused registers with a fixed state. Each factor can be prepared
-by a separate run from the start on the same classical data. No unknown
-state is copied. This encoding is only for the lower bound. Each decoder
-uses one register, whose marginal is the actual prefix state. On the
-event of two late changes, applying the channels for the modified suffix
-therefore has exactly the queried output law.
-
-For a classical variable $X$ and classical side information $V$ write
-\[
- I(X;W\mid V)=\mathsf H(W\mid V)-\mathsf H(W\mid V,X),
-\]
-where $\mathsf H$ averages the von Neumann entropy of the conditional
-state, in bits. All conditioning is classical. The differences telescope in the
-same chain rules as above and are nonnegative by concavity. Each
-message bit is a function of the corresponding share column, so
-discarding the remaining private data can only lower the charge. The total charge is at most $(2L+1)S$ by dimension. For a given bit $B$ let
-$Y$ be its decoder's classical prediction. Conditional on $Z_B$ this
-is a measurement on $W$. Holevo's theorem~\cite[Theorem~5.49]{watrous}
-gives $I(B;Y\mid Z_B)\le I(B;W\mid Z_B)$. The preceding classical
-Pinsker argument applied to $Y$ proves the same charge per bit.
-This establishes \eqref{direct} in the quantum model.
-
 \sub{Parameters for Theorem~\ref{main}}
-Take $N_0=\lfloor t/(2R)\rfloor$ so $\omega\ge1/2$ for large $t$ by
-Chernoff. Put $\tau=1/2$ and choose $L$ large, $d$ even and large, and
-$\alpha>0$ small so that $\eta\le\gamma/2$ for large $t$.
-This leaves $g,n=\Theta_{R,\eps}(t)$ with $k+2\le\alpha N_0$. More
-precisely, one can take $L=\lceil(256/\gamma^2)^{1/\sigma}\rceil$,
-$d=2\lceil384/\gamma^2\rceil$, $\alpha=\gamma/32$ and
-$g=\lfloor\alpha N_0/(4d)\rfloor$, $n=\lfloor\alpha N_0/4\rfloor$
-once $N_0\ge 8d/\alpha$. Then $k+2\le\alpha N_0$,
-$\beta\le\gamma^2/64$ and $A_0\le17\gamma^2/2048$. Hence $\eta\le\gamma/2$.
-Using $gn=\Omega(\gamma^4 N_0^2)$ in \eqref{direct} gives
-$S=\Omega_R(\gamma^{6+2/\sigma}D_0 t)$ in this range, for
-$L\le2^{t-1}$. For fixed $R,\eps$, we have $D_0\ge H/R^R$ and
-$t=m-O_R(1)=\Theta_R(\log H)$. This proves Theorem~\ref{main}.
-
-\sub{An explicit example}
-For rank two and $\eps=1/3$, let $t\ge120000$ and set
-\[
- N_0=\lceil0.48t\rceil,\quad L=2^{36},\quad d=600,\quad
- g=\lfloor t/120000\rfloor,\quad n=238g,\quad\alpha=1/40,\quad\tau=1/5.
-\]
-Hoeffding gives $\omega\ge1-\exp(-0.0008t)>0.99$.
-Here $k+2=838g+602\le1440g\le N_0/40$ and $A_0=1/128$.
-The rank-two exponent with $\zeta=0$ exceeds $0.2062$.
-Thus $\beta\le 2^{-36\cdot0.2062}/(0.99\cdot0.8)$ and
-$\eta<0.3033$. Substituting $\gamma-\eta>0.03$,
-$g\ge t/240000$ and $M\ge0.099 D_0/t$ in \eqref{direct} gives
-$S\ge 2^{-79}D_0t$. These parameters are sufficient and remain
-asymptotic in character.
+Let $N_0=\lfloor t/(2R)\rfloor$ so $\omega\ge1/2$ for large $t$ by Chernoff.
+Take $\tau=1/2$, $L=\lceil(256/\gamma^2)^{1/\sigma}\rceil$,
+$d=2\lceil384/\gamma^2\rceil$, $\alpha=\gamma/32$,
+$g=\lfloor\alpha N_0/(4d)\rfloor$ and $n=\lfloor\alpha N_0/4\rfloor$.
+Once $N_0\ge8d/\alpha$ and $L\le2^{t-1}$, we have $k+2\le\alpha N_0$,
+$\beta\le\gamma^2/64$ and $A_0\le17\gamma^2/2048$, so $\eta\le\gamma/2$.
+Then $gn=\Omega(\gamma^4 N_0^2)$ in \eqref{direct} gives
+$S=\Omega_R(\gamma^{6+2/\sigma}D_0 t)$. This suffices since
+$D_0\ge H/R^R$ and $t=m-O_R(1)=\Theta_R(\log H)$.
 
 \subsection{One common cut under a uniform shuffle}\label{shuffleproof}
 \begin{theorem}[Uniform order]\label{shuffle}
@@ -638,26 +581,21 @@ whenever two disjoint bases exist.
 \end{theorem}
 \begin{proof}
 An independent list of at most $d^t$ labels, each costing $O(t)$ bits,
-works in every order. To prove the lower bound we encode independent
-bits in many summands. One random prefix lets us count the information from all of them.
+works in any order. For the lower bound index positive-rank components
+by $j$ with ranks $r_j$. A summand $J=(j_1,\ldots,j_t)$ of rank
+$D_J=\prod_i r_{j_i}$ has weight $D_J/d^t$, the probability of $t$
+independent choices with probabilities $r_j/d$. Put
+$\theta=\sum_{j:r_j\ge2}r_j/d>0$. By a binomial tail bound, summands
+with at least $\theta t/2$ nontrivial factors carry at least half the rank
+for large $t$.
 
-\sub{Where the rank lies}
-Index the positive-rank components by $j$ and let their ranks be $r_j$.
-A summand $J=(j_1,\ldots,j_t)$ has rank $D_J=\prod_i r_{j_i}$.
-Sampling $J$ with probability $D_J/d^t$ amounts to independent choices
-with probabilities $r_j/d$. Put $\theta=\sum_{j:r_j\ge2}r_j/d>0$.
-By a binomial tail bound, summands with at least $\theta t/2$ factors
-of rank at least two carry at least half the total rank for large $t$.
-
-In each such summand apply Section~\ref{reduction} within its factors.
-For the complement promise, reserve $h$ nontrivial factors as there.
-In either case the remaining rank is at least $D_J/h^h$ and the number
-$\ell$ of remaining nontrivial factors is $\Theta(t)$. Fix bases in the
-other summands, with spanning complements if required. For a uniform
-remaining basis word, the number of first indices has mean at least
-$\ell/h$, so at least half the words have $N\ge\ell/(2h)$ for large $t$.
-One checksum class supplies $\Omega(D_J/t)$ such centers. All placements
-and centers can be fixed before the permutation is drawn.
+Apply Section~\ref{reduction} in each such summand, reserving $h$ factors
+only for the complement promise. This leaves rank at least $D_J/h^h$
+and $\ell=\Theta(t)$ nontrivial factors. Fix bases elsewhere with spanning
+complements if required. A uniform remaining basis word has at least
+$\ell/h$ first indices in expectation. By Chernoff at least half the
+words have $N\ge\ell/(2h)$ for large $t$. Fix placements and one checksum
+class of $\Omega(D_J/t)$ such centers before drawing the order.
 
 \sub{A common erasure event}
 Set $\rho=\gamma/8$ and choose a fixed even share count $d_0\ge4$
@@ -675,63 +613,50 @@ Changing one equation at one center tests the corresponding bit.
 All other diagonal blocks are invertible, and the summands are direct,
 so the whole mask has the promised size and rank by Lemma~\ref{pack}.
 
-Independently of the tape choose a prefix length with distribution
-$\operatorname{Bin}(|E|,\rho)$. The prefix set of a uniform permutation
-then contains each label independently with probability $\rho$
-as in random-allocation arguments~\cite{ccm}. Indeed a particular
-$k$-set has probability $\rho^k(1-\rho)^{|E|-k}$. This calculation is
-over the permutation and the cut, before exposing them to the decoder.
+Choose the cut independently of the tape at length
+$\operatorname{Bin}(|E|,\rho)$. Before exposing the permutation and cut,
+the prefix contains each label independently with probability $\rho$.
+Indeed each particular $k$-set has probability
+$\rho^k(1-\rho)^{|E|-k}$~\cite{ccm}.
 
-Report all suffix addresses of the share rows, with erasures for the
-earlier rows. To bound the bias of one bit, reveal all other share
-columns. Each of its $d_0$ shares now has two possible addresses,
-and all $2d_0$ addresses are distinct. Whenever both are early, the
-report hides that share entirely. Reveal the share in every other
-case. The resulting observation determines the actual reports.
-The erased set is independent of the hidden column, and its size $e$
-is binomial with mean $d_0\rho^2$ by the disjoint address pairs.
+Report suffix addresses of share rows and erasures for earlier rows.
+For one bit, reveal all other share columns. Each of its $d_0$ shares
+then has two possible addresses, all $2d_0$ distinct. Erase the share
+if both are early and reveal it otherwise. This determines the reports.
+The erased set is independent of the hidden column and its size $e$ is
+binomial of mean $d_0\rho^2$ by disjointness of the pairs.
+
 The fixed-set estimate and integral in Lemma~\ref{erasure-new} bound
 the expected absolute bias by
 \[
               \E[2/(e+2)]\le 2/(d_0\rho^2)\le\gamma/4 .
 \]
-The probability that either changed query address is early is at most
-$2\rho=\gamma/4$. No independence between this event and the erasures
-is required. The tape may reveal the permutation fully. The bias
-bound already averages over this disclosure.
-
-The proof of Lemma~\ref{charge-new} now has just one cut state and
-$K$ bits, with total penalty at most $\gamma/2$ for every bit.
-For a cut at zero use the initial state, and for a cut at the end
-use the state before the output measurement.
-All centers use the same cut and the reports determine the whole
-default suffix. The classical and quantum arguments both give
-$S\ge K\gamma^2/(8\ln 2)$.
+This bound averages over the public permutation and cut. The probability
+of any early change is at most $2\rho=\gamma/4$ by a union bound. The reports determine the whole default suffix at this common
+cut. Apply the proof of Lemma~\ref{charge-new} with one state and $K$
+bits, using the initial or final pre-measurement state at an endpoint.
+The penalty is at most $\gamma/2$, so $S\ge K\gamma^2/(8\ln 2)$.
 \end{proof}
 
-The same order of space holds for a stream of the selected labels
-alone, each appearing once in a uniform shuffle with no advance
-information about that shuffle. Indeed a uniform mask order induces
-precisely this permutation on the selected labels. Skip zero bits
-and simulate the insertion algorithm, keeping an $O(t)$-bit position
-counter if needed. The lower-bound inputs have known size $d^t$.
-The list upper bound works directly on insertions.
+This order of space also holds for uniform insertions of the selected
+labels, each once, with no advance shuffle information. Skipping zeros
+in a uniform mask order induces precisely this distribution. Simulating
+the insertion algorithm costs at most an extra $O(t)$-bit counter on
+the hard inputs of known size $d^t$. The list upper bound still works.
 
 \section{Repeated reads over any field}\label{few}
-We prove the first bound of Theorem~\ref{many}. We adapt the
-coloring argument of~\cite[Section~8 of the archived manuscript]{archive}.
-The small-set estimate replaces its assumption of uniform images of
-distinct pairs. Chunk coloring goes back to \cite[Lemma~12]{bjs} and state handoff to \cite[Prop.~2.1 in the linked manuscript]{bm}. Use $L=\lceil(64q/\gamma)^{1/\sigma}\rceil$ with the repeated-read $\sigma$ from Section~\ref{mixing}. It suffices to take $b_R\ge1+1/\sigma$. If $q>t\log R$, then $H\le R^{t+R}$ by Section~\ref{reduction}, so $H/16^q\le R^{R-3t}$ and the claimed bound follows from $p(S+1)\ge1$. Otherwise $L$ is polynomial in $t$. It suffices to take $t\ge100R$ large enough that $1+(64t\log R/\gamma)^{1/\sigma}\le2^{t-1}$, uniformly in the remaining choices of $q$.
+For the first bound of Theorem~\ref{many} we use Lemma~\ref{small}
+in place of uniform pair images in~\cite[Section~8 of the archived manuscript]{archive}. Chunk coloring goes back to \cite[Lemma~12]{bjs} and state handoff to \cite[Prop.~2.1 in the linked manuscript]{bm}. Use $L=\lceil(64q/\gamma)^{1/\sigma}\rceil$ with the repeated-read $\sigma$ from Section~\ref{mixing}. It suffices to take $b_R\ge1+1/\sigma$. If $q>t\log R$, then $H\le R^{t+R}$ by Section~\ref{reduction}, so $H/16^q\le R^{R-3t}$ and the claimed bound follows from $p(S+1)\ge1$. Otherwise $L$ is polynomial in $t$. It suffices to take $t\ge100R$ large enough that $1+(64t\log R/\gamma)^{1/\sigma}\le2^{t-1}$, uniformly in the remaining choices of $q$.
 
 Take $k=\lfloor t/(16R)\rfloor$. At each center use $k$ available directions as columns and $\lceil\log(k+1)\rceil$ more as markers. Give the rows distinct nonzero marker patterns, ensuring distinct addresses even for zero rows. Use zeros in unused available directions and independent fair bits in all free directions. The logical matrix consists of $\lfloor k/2\rfloor$ blocks
 \[
                        \begin{pmatrix}1&x_i\\y_i&1\end{pmatrix}
 \]
-and a final one if needed. Disjoint inputs give full rank. A unique intersection gives defect one. Each pair has two Alice options for its first row and two Bob options for its second. Use \eqref{centers} for a uniform pair and one uniform option per player. Draw independent padding for every option. A pair is good when no chunk sees options of both players for it. For each pair, the union bound over the four cross-player option combinations gives at most four times the collision probability with uniform options. Averaged over all $B=M\lfloor k/2\rfloor$ pairs the failure probability is at most $16qL^{-\sigma}\le\gamma/4$.
+and a final one if needed. Disjoint inputs give full rank. A unique intersection gives defect one. Each pair has two Alice options for its first row and two Bob options for its second. Use \eqref{centers} for a uniform pair and one uniform option per player. Draw independent padding for every option. A pair is good when no chunk sees options of both players for it. For each pair, the union bound over the four cross-player option combinations gives at most four times the collision probability with uniform options. Averaged over all $B=M\lfloor k/2\rfloor=\Omega_R(H)$ pairs the failure probability is at most $16qL^{-\sigma}\le\gamma/4$.
 
-The following two laws are precisely those of~\cite[Section~5.2]{prior}. Under $\mu_0$ each pair independently gives a fair bit to one uniformly chosen player and zero to the other. Under $\mu_i$ force pair $i$ to $(1,1)$ and keep the other pairs as under $\mu_0$. Fix the tape, placement and pads. Let $\Delta_i$ be the absolute acceptance gap under the two laws. Before fixing these choices $\E\Delta_i\ge\gamma$, as the inputs are independent of the tape. Thus $\sum_i\E[\ind_{i\ {\rm good}}\Delta_i]\ge B\gamma/2$.
+As in~\cite[Section~5.2]{prior}, under $\mu_0$ each pair independently gives one uniformly chosen player a fair bit and the other zero. Under $\mu_i$ force pair $i$ to $(1,1)$ and keep the other pairs as under $\mu_0$. Fix the tape, placement and pads. Let $\Delta_i$ be the absolute acceptance gap under the two laws. Before fixing these choices $\E\Delta_i\ge\gamma$, as the inputs are independent of the tape. Thus $\sum_i\E[\ind_{i\ {\rm good}}\Delta_i]\ge B\gamma/2$.
 
-Color chunks independently red or blue. Use this coloring on every repetition. Retain pairs whose Alice options are visited only in red and Bob options only in blue. A good pair survives with probability at least $2^{-4q}$. For fixed colors, publicly sample discarded pairs from their independent null laws. Each player can simulate its chunks and send the state at boundaries. For each retained $i$ the two experiments of the reduced protocol have exactly the original two acceptance probabilities after averaging the public samples, since the discarded pairs have the same independent law under $\mu_0$ and $\mu_i$. Include the output bit. For a fixed coloring the protocol has only independent public randomness.
+Color chunks independently red or blue. Use this coloring on every repetition. Retain pairs whose Alice options are visited only in red and Bob options only in blue. A good pair survives with probability at least $2^{-4q}$. For fixed colors, publicly sample discarded pairs from their independent null laws. Each player can simulate its chunks and send the state at boundaries. For each retained $i$ the two experiments of the reduced protocol have exactly the original two acceptance probabilities after averaging the public samples, since the discarded pairs have the same independent law under $\mu_0$ and $\mu_i$. Include the output bit.
 By~\cite[Lemma~5]{prior}, based on~\cite{bjks}, the sum of squared gaps over
 retained pairs is at most 25 times its bit cost. Average over colorings
 and use the survival probability for each good pair. Cauchy--Schwarz
@@ -740,28 +665,17 @@ gives the reverse estimate, so
  B\gamma^2/4\le \E\sum_{i\ {\rm good}}\Delta_i^2
         \le25\cdot 16^q p(2qL+1)(S+1).
 \]
-This suffices since $B=\Omega_R(H)$.
-\section{Recovering the logarithmic factor in positive characteristic}\label{manyrows}
-Let $a$ be the characteristic. We work over the prime field $\mathbb F_a$.
-In an ordinary stream of matrix updates, rank decision already requires
-quadratic space in the rank threshold in one pass
-\cite[Theorem~5.4]{cwrank}. For additive inputs over a prime field,
-Sun and Wang~\cite[Theorem~3]{swrank} give an interactive communication
-lower bound for singularity. For updates grouped by player this also
-bounds the product of space and passes by state handoff. Here the order of
-the mask need not group a player's data together, and entries of the
-matrix to be tested appear only indirectly in selected addresses.
-We will encode a list of two-party matrix tests in one stream. The main
-difficulty is that a private row determines its own address. The address must
-fall entirely in chunks assigned to the owner of the row. At the same time
-the simulated mask must have a law on which the algorithm has a known average gap.
 
-We first choose two reference laws independently of the tape. After fixing a
-tape and coloring its chunks we assign some row slots to the two players.
-A random quotient gives usable slots for \emph{every} possible value of the
-target row. We then randomize the matrix and sample lifts so that each
-full-rank center has exactly the reference law. Only one center can incur
-any error in total variation.
+\section{Recovering the logarithmic factor in positive characteristic}\label{manyrows}
+Write $a$ for the characteristic. Rank lower bounds for explicit matrix
+updates~\cite[Theorem~5.4]{cwrank} and communication bounds for additive
+matrix inputs~\cite[Theorem~3]{swrank} concern directly supplied entries.
+Here a private row determines its own address. All reads of that address
+must fall in chunks assigned to the owner. We first choose reference
+masks independently of the tape. After fixing a tape and coloring its
+chunks, a random quotient provides slots for \emph{every} target row.
+We randomize and lift the targets to reproduce the full-rank law exactly.
+Only one center can incur any error in total variation.
 
 \sub{Parameters}
 Take the largest integer $k$ such that $K=(a-1)k$ satisfies
@@ -795,11 +709,9 @@ $1\le\delta\le c m\lambda$. The second gives the atom condition since
 \]
 
 \sub{The matrix at a center}
-As in Section~\ref{few}, use $K$ available directions as columns and
-$\lceil\log(K+1)\rceil$ more for distinct nonzero row markers. Set all
-unused available bits to zero. Partition the $K$ columns into $k$ groups
-of size $a-1$. Within each group, insert $a-2$ public rows activating
-adjacent pairs. The corresponding homogeneous equations leave a multiple
+Use $K$ columns, distinct nonzero markers and zero unused
+available bits as in Section~\ref{few}. Split the columns into $k$ groups
+of size $a-1$. In each insert $a-2$ public rows activating adjacent pairs. The corresponding homogeneous equations leave a multiple
 of $(1,-1,1,-1,\ldots)$ in each group. Selecting only positive or only negative signs realizes every integer
 from minus the number of negative signs to the number of positive signs.
 These $a$ consecutive integers cover $\mathbb F_a$ exactly. Fix one
@@ -817,30 +729,24 @@ two addresses share a chunk. Thus $\E d_i\le4qL^{-\sigma}\le\gamma/16$.
 
 \subsection{Reference masks and fixing the tape}
 Independently at each center draw a uniform linear surjection
-$P:\mathbb F_a^k\to\mathbb F_a^b$. The first $k-b$ slots contain a uniform
-ordered basis of $\ker P$. For a target matrix of order $b$, lift its rows
-$u$ independently and uniformly to $P^{-1}(u)$ in the active slots.
-The span of the $k$ rows contains $\ker P$ and projects onto the row space
-of the target. Hence the nullities agree. Use independent uniform padding
-for every row.
+$P:\mathbb F_a^k\to\mathbb F_a^b$. Fill the first $k-b$ slots by a
+uniform ordered basis of $\ker P$. Lift each row $u$ of a target of
+order $b$ independently and uniformly to $P^{-1}(u)$ in the active slots.
+The span contains $\ker P$ and projects onto the target row space, so
+nullities agree. Use independent uniform padding throughout.
 
-In the full reference all targets are independent uniform invertible
-matrices. In reference $i$ the target at center $i$ alone changes, to a
-uniform matrix of nullity $\delta$. The projections, bases and padding
-are independent of the target draws. By Lemma~\ref{pack} these laws have
-the prescribed ranks and size, and both are independent of the tape.
+The full reference uses independent uniform invertible targets.
+Reference $i$ changes only target $i$ to a uniform matrix of nullity
+$\delta$. Targets are independent of projections, bases and pads.
+Lemma~\ref{pack} gives the promised ranks and size. Neither law uses
+the tape.
 
-Given a tape and placement, let $A$ be the probability of accepting the
-full reference, and let $g_i$ be $A$ minus the probability of accepting
-reference $i$. Here acceptance means reporting full rank. The worst-case
-guarantee gives $\E g_i\ge\gamma$. Markov gives
-$\Pr[d_i>1/4]\le\gamma/4$. Since $g_i\le1$,
-\[
- \E g_i\le \gamma/2+\Pr[d_i>1/4]+
- \Pr[g_i\ge\gamma/2,\ d_i\le1/4].
-\]
-Summing over centers fixes one tape and placement with at least $\gamma M/4$
-centers satisfying both tests. From now on $A$ is a fixed number.
+Given tape and placement, write $A$ for the full-reference probability
+of reporting full rank and $g_i$ for its drop under reference $i$.
+Then $\E g_i\ge\gamma$ and $\Pr[d_i>1/4]\le\gamma/4$ by Markov.
+Since $g_i\le1$, the event $g_i\ge\gamma/2,\ d_i\le1/4$ has probability
+at least $\E g_i-\gamma/2-\gamma/4\ge\gamma/4$. Fix a tape and placement
+with at least $\gamma M/4$ such centers. This fixes $A$.
 
 \sub{Why the product of two masses matters}
 Color chunks independently for Alice or Bob, keeping the colors throughout
@@ -883,8 +789,7 @@ Put
 \]
 The inequality $s_A+s_B\le1$ implies $\omega_{jA}+\omega_{jB}\le1$.
 Independently for each slot given $P$, assign a public flag $c$ with
-probability $\omega_{jc}$, or no flag with the remaining probability.
-Taking the minimum lets us assign flags without knowing any target row.
+probability $\omega_{jc}$, or no flag with the remaining probability. This uses no target row.
 
 For any $f:\mathbb F_a^k\to[0,1]$ write its expansion in
 additive characters with uniform Fourier normalization. A character with
@@ -921,11 +826,9 @@ The probability of this fallback is at most
 Indeed, conditional on a projection with the deviation bound, the flags for
 a given player are independent across slots. The lower-tail Chernoff exponent
 is at least $bP_c(31/32-2/3)^2/(2\cdot31/32)>bP_c/22\ge b\lambda/66$.
-The two players' counts need not be independent.
 
 \sub{The rectangular input}
-The orientation is public and fixed at each center by the two masses,
-before any flags or communication inputs are drawn. The first player holds
+The masses fix the orientation before flags and inputs. The first player holds
 $(A_0,X)$ and the second holds $(B_0,Y)$, with $A_0,B_0$ square of order $r$
 and $X,Y$ of shapes $r\times s,s\times r$. Stack their frames $U,V$,
 respectively the first block row and the two remaining block rows, as
@@ -980,45 +883,37 @@ nonzero image under a uniform injection. The slot permutation does
 not change the bound.
 
 \subsection{Lifting after the flags}
-At a fixed projection let $D_u$ be the uniform law on a lift of $u$
-and its padding. In a slot with flag $c$ use density
-$s_c(x)/p_{jc}(u)$ relative to $D_u$, with $x=x_j(v,w)$.
-If $p_{jc}(u)=0$ then $\omega_{jc}=0$, so this flag never occurs.
-For an unflagged slot use the density
+At fixed $P$ let $D_u$ be the uniform law on lifts of $u$ with padding.
+Given flag $c$ use density $s_c(x)/p_{jc}(u)$ relative to $D_u$, where
+$x=x_j(v,w)$. Without a flag use density
 \[
  \frac{1-\sum_c\omega_{jc}s_c(x)/p_{jc}(u)}
       {1-\sum_c\omega_{jc}} .
 \]
-Define $\omega_{jc}s_c(x)/p_{jc}(u)$ to be zero when $\omega_{jc}=0$,
-even if $p_{jc}(u)=0$. Otherwise $p_{jc}(u)\ge\omega_{jc}>0$.
-The numerator is nonnegative since $s_A+s_B\le1$, and its integral equals
-$1-\sum_c\omega_{jc}$. When this is zero the unflagged branch never
-occurs and the numerator vanishes $D_u$-almost surely. Use this rule independently in all
-active slots given the targets and flags, including unused flags and
-fallback, with fresh public random seeds.
+Omit terms with $\omega_{jc}=0$. Otherwise $p_{jc}(u)\ge\omega_{jc}>0$.
+As $s_A+s_B\le1$, the numerator is nonnegative and integrates to the
+denominator. When the latter vanishes the branch is absent and the
+numerator vanishes almost surely. Apply this rule independently given
+flags and targets in every active slot, including unused flags and
+fallback, using fresh public seeds.
 
-For the comparison experiment of~\cite[Section~2, Step~4]{prior}, keep the projections and flags but draw
-reference targets independently of the flags and use exactly the same
-lifting rule. Averaging over flags at fixed projection and target row gives
-density one by construction. The flags are independent across slots in
-this experiment, so the joint lift law is the original product law,
-even when the target rows are dependent.
+For comparison~\cite[Section~2, Step~4]{prior}, keep projections and
+flags but draw reference targets independently of the flags. Use the
+same lifting rule. Conditional on projection and target the flags are
+independent across slots. Averaging gives density one per slot, restoring
+the full product lift law even for dependent target rows.
 
-Compare the two experiments first at fixed projections and flags. The
-target distributions agree exactly at each full center. Conditional on
-success at the sole defective center, their distance there is at most
-$2a^{\delta-r}$. On fallback use the bound one. Independent draws at
-the other centers do not change the distance and applying the common
-lifting rule cannot increase it. Averaging over flags and projections
-gives a total variation bound of \eqref{fall} plus $2a^{\delta-r}$,
-with no factor for the number of centers.
+At fixed projections and flags the two target laws agree at each full
+center. Only the defective center contributes, at most $2a^{\delta-r}$
+in total variation on success and one on fallback. Independent draws
+elsewhere and the common lifting rule cannot increase this distance.
+Averaging gives \eqref{fall} plus $2a^{\delta-r}$, with no factor for
+the number of centers.
 
-This sum is at most $\gamma/4$. To check the three terms, write
-$z=b\lambda\ge66\ln(16/\gamma)$. Since $b\ge576$ and $1/\lambda\le b$,
-the first term is at most $192b^2 2^{-b/2}\le2^{-b/3}\le\gamma/16$.
-The middle term is at most $\gamma/8$. Finally
-$2a^{\delta-r}\le 2^{1-z/20}\le\gamma/16$ by $z\ge288$ and
-$z\ge66\ln(16/\gamma)$.
+This is at most $\gamma/4$. Put $z=b\lambda\ge66\ln(16/\gamma)$.
+As $b\ge576$ and $1/\lambda\le b$, the first term of \eqref{fall} is at
+most $192b^2 2^{-b/2}\le2^{-b/3}\le\gamma/16$, the second at most $\gamma/8$.
+Finally $2a^{\delta-r}\le 2^{1-z/20}\le\gamma/16$ by \eqref{range}.
 
 \subsection{Local simulation and cost}
 The public target rows only use $G_0$ or a public fallback draw. Each
@@ -1042,66 +937,47 @@ since both floors lose at most a factor two. Now $M b^2=\Omega_{R,a}(Hm)$,
 $\log(2H)=\Theta_R(m)$ and $2qL+1=O_{R,\eps}(q^{1+1/\sigma})$.
 This proves the second bound of Theorem~\ref{many}.
 
-\sub{Where the restrictions enter}
-The factor $4^q$ comes from $\lambda^2$ in \eqref{product}, while
-$q^{1+1/\sigma}$ counts state transfers per repetition. These are costs
-of this simulation. For constant $q,p$ and fixed positive characteristic
-the lower bound already precludes any asymptotic saving over the one-pass
-upper bound under the direction cap. In characteristic zero there is a
-logarithmic gap for repeated reads. Wang's rational singularity result
-\cite{wang} applies to integer matrices split between the players.
-Even a single-instance communication bound leaves two steps here.
-We need information on full inputs to charge all centers, and a way to
-sample private rows with the required address distribution. In particular,
-the finite-field residue encoding and uniform lifts over finite fibers
-used above have no direct analogue over $\mathbb Q$.
+\sub{Limits of the simulation}
+The factors $4^q$ and $q^{1+1/\sigma}$ come from the mass product and
+state transfers, respectively. Their necessity is open. In characteristic
+zero a logarithmic gap remains for repeated reads. Wang~\cite{wang} treats
+integer singularity with distributed entries. Here one also needs information
+on full inputs and a replacement for uniform lifts over finite fibers.
+
 \subsection{An upper bound with many passes}
-For comparison, over a finite field of order $Q$, each test admits
-one-sided error at most $\eps>0$ with $2D$ passes over any one permutation
-and $O(D\log Q\log(1/\eps))$ bits. This uses the free public tape and
-unrestricted transitions of our model. For connected factors over a fixed
-finite field this saves a logarithmic factor at the cost of many passes. This does not give the optimal tradeoff at intermediate pass counts.
+Over a field of order $Q$, each test admits one-sided error
+$0<\eps<1/2$ with $2D$ passes over any one permutation and
+$O(D\log Q\log(1/\eps))$ bits. Count $|U|$ up to $D+1$ in the first pass.
+Take $d=D$ for spanning or a basis (requiring $|U|=D$ for a basis).
+For independence reject $|U|>D$, accept the empty set and otherwise take
+$d=|U|$. Project the given vectors $g_x$ to dimension $d$ by a uniform
+linear map $P$, using the identity for $d=D$. With independent uniform
+$r_x\in\mathbb F_Q^d$ on the public tape, reused across passes, put
+$B=\sum_{x\in U}(Pg_x)r_x^\top$.
 
-Count $|U|$ up to $D+1$ in the first pass, handling trivial sizes directly.
-For spanning or the basis test put $d=D$ (for a basis require $|U|=D$).
-For independence use $d=|U|\le D$, returning true immediately when $d=0$.
-Project the known vectors $g_x$ to dimension $d$ by a uniform linear map
-$P$, using the identity if $d=D$. Use independent uniform vectors
-$r_x\in\mathbb F_Q^d$ on the tape, reused on every pass. Put
+For independent uniform $u,v$ compute $z_j=u^\top B^jv$ for
+$1\le j\le 2d-1$ by one matrix-vector multiplication per pass, accumulating
+the sum on the current vector~\cite{wiedemann}. Accept if the stored
+scalars give an invertible matrix
 \[
- B=\sum_{x\in U}(Pg_x)r_x^\top .
+ (z_{i+j+1})_{0\le i,j<d}=K(B^\top,u)^\top B K(B,v),
+ \qquad K(B,v)=[v,Bv,\ldots,B^{d-1}v].
 \]
-On a negative input $B$ is always singular. On a positive input the
-projected vectors span with probability at least
-$\pi_d=\prod_{j=1}^d(1-Q^{-j})\ge9/32$, by considering a fixed independent
-$d$-tuple. The numerical bound follows from the first two factors at $Q=2$ and $\prod_{j\ge3}(1-2^{-j})\ge1-\sum_{j\ge3}2^{-j}=3/4$. Conditional on such a projection, $B$ has independent uniform
-columns, because each column is an independent uniform linear combination of a spanning family.
+The final transition can perform this test. Negative inputs always give a
+singular $B$. On positive inputs a fixed independent $d$-tuple survives
+projection with probability at least $\pi_d=\prod_{j=1}^d(1-Q^{-j})\ge9/32$
+(use the first two factors at $Q=2$ and $1-\sum_{j\ge3}2^{-j}\ge3/4$).
+Conditional on spanning, $B$ has independent uniform columns.
 
-Use the scalar Krylov sequence of Wiedemann~\cite{wiedemann}. For
-independent uniform $u,v$ compute $z_j=u^\top B^jv$ for $1\le j\le 2d-1$,
-one multiplication per pass by accumulating the displayed sum on the
-current vector. Accept if $(z_{i+j+1})_{0\le i,j<d}$ is invertible.
-The final transition can decide this from the stored scalars. This matrix
-factors as $K(B^\top,u)^\top B K(B,v)$, where
-$K(B,v)=[v,Bv,\ldots,B^{d-1}v]$. This proves soundness.
-
-For uniform $B$, exposing its values successively on linearly independent
-arguments gives fresh uniform images. Thus $K(B,v)$ is invertible with
-probability $\pi_d$, and then $B^dv$ completes $Bv,\ldots,B^{d-1}v$ to
-a basis with probability $1-1/Q$. At fixed $B$ let $f(B)$ be the fraction
-of $v$ giving invertible $K(B,v)$. We have $f(B)=f(B^\top)$. In fact if
-$v$ is such a vector, choose $u^\top$ extracting the last coordinate in
-this basis. Then $(u^\top B^{i+j}v)_{0\le i,j<d}$ has zeros before its
-antidiagonal and ones on it, so $u$ works for $B^\top$. The two resulting
-bases give the same companion matrix by Cayley--Hamilton. If neither
-matrix has such a vector both fractions vanish. By Cauchy--Schwarz,
-\[
- \E_B[\ind_{\{B\text{ invertible}\}} f(B)^2]
- \ge\big(\pi_d(1-1/Q)\big)^2.
-\]
-Including projection, acceptance has probability at least
-$(9/32)(9/64)^2$ on positive inputs. Run $O(\log(1/\eps))$ independent
-trials in parallel and accept if any accepts. Unused passes can be ignored.
+For uniform $B$, images on successively exposed independent arguments are
+fresh and uniform. Hence $K(B,v)$ is invertible with probability $\pi_d$,
+after which $B^dv$ completes $Bv,\ldots,B^{d-1}v$ to a basis with probability
+$1-1/Q$. Write $f(B)$ for the fraction of $v$ giving invertible $K(B,v)$.
+Since every matrix is similar to its transpose (by rational canonical form),
+$f(B^\top)=f(B)$. Cauchy--Schwarz gives
+$\E_B[\ind_{\{B\ {\rm invertible}\}} f(B)^2]\ge(\pi_d(1-1/Q))^2$.
+Including projection gives success at least $(9/32)(9/64)^2$.
+Run $O(\log(1/\eps))$ independent trials in parallel and accept on any success.
 
 \section{Consequences and limitations}\label{consequences}
 \begin{cor}[Tensor powers]\label{powers}
@@ -1115,16 +991,18 @@ The limit is unchanged if up to $q=o(t)$ reads per address and up to $p=2^{o(t)}
 Apply Theorems~\ref{main} and~\ref{many} with $H=h^t$. The losses $p$, $16^q$ and the polynomial factor are subexponential and a single permutation remains available. When $h=1$ the one-pass algorithm uses constant space and $S_t+1\ge1$.
 \end{proof}
 
-For example, either a five-element circuit or a direct sum of two three-element circuits gives dimension $4^t$. The respective costs are $\Theta(t4^t)$ and $\Theta(t2^t)$.
-
 \begin{cor}[Decision diagrams]\label{diagram}
 For any of the three families (bases, independent sets, spanning sets) on the $t$th tensor power in Corollary~\ref{powers} with $h\ge2$, let $N_t$ be the minimum number of nodes over all orders in an ordered binary decision diagram, ordinary or zero-suppressed. In either convention,
 $\log(N_t+2)=\Theta(t h^t)$.
 \end{cor}
 \begin{proof}
-Every such diagram in a fixed variable order can be evaluated by reading the bits in that order with a node pointer, terminals and a rejection flag. A skipped bit is ignored in the ordinary case. In a zero-suppressed diagram a skipped one forces rejection, including after early termination at the accepting terminal. Thus the one-pass lower bound applies to the log of the node count. In the converse direction unfold the deterministic algorithm of Section~\ref{reduction} into a fully layered diagram. With $n$ ground elements in the fixed factor this uses at most $n^t 2^{O(t h^t)}$ nodes. No skipped levels are needed in either convention. Reduction does not increase size.
+A node pointer and rejection flag suffice for one-pass evaluation.
+Ignore skipped bits in an ordinary diagram. In a zero-suppressed one
+reject a skipped one, even after early acceptance. This gives the lower
+bound. Conversely unfold Section~\ref{reduction}'s algorithm into a fully
+layered diagram with at most $n^t2^{O(t h^t)}$ nodes for a factor of $n$
+labels. No skips are needed. Reduction cannot increase size.
 \end{proof}
-A second application, to cycles in a simplicial complex, is in Appendix~\ref{cycles}.
 
 \subsection{Pathwidth and branch-width}\label{widths}
 Here the local ranks may grow. For the represented product $M$ on $E$ put
@@ -1138,8 +1016,7 @@ of an edge cut over trees of maximum degree three with leaves bijectively
 labelled by $E$. We use no additive one in either width~\cite{kashyap,choi}.
 
 \begin{theorem}[Widths of tensor products]\label{widththm}
-Write $h_i$ for the largest component rank in factor $i$, $H=\prod_i h_i$
-and $R=\max_i h_i\ge2$. Over every field,
+Take $R=\max_i h_i\ge2$. Over every field,
 \[
  \frac{4H}{9(2R-1)}\ \le\ \operatorname{bw}(M)
  \ \le\ \operatorname{pw}(M)\ \le\ H .
@@ -1149,39 +1026,28 @@ $\operatorname{pw}(M)\le 2H/R$. Thus both widths are $\Theta(H/R)$
 for products of circuits, with absolute constants.
 \end{theorem}
 \begin{proof}
-Order the direct summands of Section~\ref{reduction} consecutively. Only
-one contributes to a prefix cut, giving the upper bound $H$. A caterpillar
-with leaves in the same order realizes prefix cuts and singleton cuts.
-The latter have width at most one, and every order has width at least one
-since some circuit contains two distinct labels. This gives
-$\operatorname{bw}\le\operatorname{pw}$ by taking an optimal order.
+With consecutive summands only one contributes to a prefix, giving the
+upper bound $H$. A caterpillar for an optimal order displays prefix
+cuts and singletons. Singleton width is at most one, attained or exceeded
+in every order since some circuit has two distinct labels.
 
-For the lower bound take a summand of rank $H$. Use one label for each
-rank-one factor and, in each remaining factor of rank $r$, a simple
-connected spanning restriction on $n\le 2r-1$ labels as in
-Section~\ref{reduction}. No prefix is reserved. The resulting product has
-rank $H$. A cut of this restriction has width no larger than the original
-cut by the intersection formula.
+Restrict to a rank-$H$ summand as in Section~\ref{reduction}, with one
+label per rank-one factor, $n\le2r-1$ per remaining rank-$r$ factor and
+no reserved prefix. This cannot increase cut width by the intersection formula.
 
 \sub{Two coupled bases}
-In each reduced factor choose two labels $e,f$ independently
-and uniformly, allowing equality. Make the choices independently across factors. There are ordered bases
-$B=(e,b_2,\ldots,b_r)$ and $B'=(f,b_2,\ldots,b_r)$.
-For distinct labels, extend a common circuit with $f$ removed to a basis
-and exchange $e$ for $f$. For equal labels use any basis containing $e$.
-The common circuit exists by \cite[Prop.~4.1.3]{oxley}.
+Independently in each reduced factor take uniform independent labels $e,f$,
+now allowing equality. Fix bases $B=(e,b_2,\ldots,b_r)$ and
+$B'=(f,b_2,\ldots,b_r)$ as in Section~\ref{mixing}, using any common
+basis starting with $e$ if $e=f$. Pair the product labels $B_T,B'_T$
+at each index $T$. Any choice of one member per pair is a basis. Each
+local change of basis is triangular with nonzero diagonal, hence so is
+the tensor product in lexicographic order, even with any subset of rows
+replaced by the corresponding identity rows.
 
-Fix one choice of coupled bases for every pair. For each product index $T$ pair the
-corresponding product basis labels $B_T,B'_T$.
-Selecting either member independently at every index always gives a basis.
-Indeed each local change of basis is triangular with nonzero diagonal,
-hence so is its tensor product in lexicographic order. Replacing any subset
-of its rows by the corresponding identity rows preserves this property.
-
-Within the restriction, the rank of the part on side $X$ is at least the number of pairs meeting $X$,
-since we may choose a representative in $X$ whenever possible. Applying
-the same argument to the other side and subtracting $H$ shows that
-$\lambda_M(X)$ is at least the number of pairs separated in either direction.
+Thus each side has rank at least the number of pairs meeting it.
+Adding and subtracting $H$ bounds $\lambda_M(X)$ below by the number
+of separated pairs.
 
 \sub{A cut estimate}
 At a uniform common local index the paired labels have common marginal
@@ -1190,9 +1056,9 @@ $\mu(x)\le 1/r$. The joint probability matrix is
  \operatorname{diag}\bigl(\mu(x)-1/(rn)\bigr)_{x}
        +\frac{\mathbf 1\mathbf 1^\top}{rn^2}.
 \]
-The second term comes from index one. The first is nonnegative diagonal
-because the two labels agree at all other indices. Thus the transition
-operator $P$ is self-adjoint and positive semidefinite on $L^2(\mu)$.
+Index one gives the second term, all other indices give a nonnegative
+diagonal. Thus the transition $P$ is self-adjoint and positive semidefinite
+on $L^2(\mu)$.
 For any real $g$,
 \[
  \langle g,(I-P)g\rangle_\mu=\frac1r\Var_{\rm unif}g
@@ -1200,14 +1066,14 @@ For any real $g$,
 \]
 where the inequality follows by centering at the uniform mean and using
 $\mu(x)\le1/r$. At a uniform product index the transition is the tensor
-product of these operators and the marginal is $\nu=\bigotimes_i\mu_i$.
+product of these operators and the marginal is $\nu_*=\bigotimes_i\mu_i$.
 All nonconstant eigenmodes have eigenvalue at most $1-1/(2R-1)$, by
-multiplying local eigenvalues in $[0,1]$. Extend $\nu$ by zero to the
+multiplying local eigenvalues in $[0,1]$. Extend $\nu_*$ by zero to the
 remaining labels of $M$. Applying the estimate to $\ind_X$ and averaging
 the count of separated pairs gives
 \[
  \lambda_M(X)\ge H\Pr[\ind_X(B_T)\ne\ind_X(B'_T)]
- \ge \frac{2H}{2R-1}\nu(X)(1-\nu(X)).
+ \ge \frac{2H}{2R-1}\nu_*(X)(1-\nu_*(X)).
 \]
 Each leaf has mass at most $1/H\le1/2$. In any decomposition tree, move
 towards a component of mass greater than $1/2$ while one exists. No edge
@@ -1216,80 +1082,120 @@ has mass in $[1/3,1/2]$ by the degree bound (at a leaf it has mass $1/2$).
 Its edge gives the claimed lower bound.
 
 \sub{Circuit factors}
-Put a factor of rank $R$ first and use lexicographic order. In a factor
-of rank $r$ there are $r+1$ slices, each of rank $D'$ equal to the product
-of the remaining ranks. Designate one slice containing the cut, allowing
-a cut at its boundary. The other $r$ slices contribute at most $rD'$ in
-total to the two ranks. This cancels the ambient rank $rD'$. The two parts
-of the designated slice contribute $D'$ plus the cut width in the remaining
-product. Starting with width zero for the empty product, iteration gives
-$\operatorname{pw}(M)\le(H/R)(1+1/2+1/4+\cdots)\le 2H/R$.
-For branch-width even $H/R$ suffices by~\cite[Lemma~7.4]{choi}.
-Apply their lemma to a rank-$R$ circuit of branch-width one and the
-remaining product of rank $H/R$. Their Proposition~7.8 gives an exact
-multiplication rule for a particular Vandermonde factor. Our lower
-bound works for all the factors in the theorem.
+Put a largest factor first and use lexicographic order. A leading circuit
+of rank $r$ gives $r+1$ slices of rank $D'$ each. Designate a slice
+containing the cut, allowing a boundary. The other $r$ slices contribute
+at most $rD'$ to the sum of ranks, canceling the ambient rank. The two
+parts of the designated slice contribute $D'$ plus the cut width in
+the remaining product. Starting at zero for the empty product gives
+$\operatorname{pw}(M)\le(H/R)(1+1/2+1/4+\cdots)\le2H/R$.
+For branch-width, \cite[Lemma~7.4]{choi} gives $H/R$ as an upper bound
+by taking their $A$ to be the largest circuit and $B$ the remaining
+product. Their Proposition~7.8 treats a particular Vandermonde factor.
 \end{proof}
 
-Over a finite field the optimal peak state dimension of a conventional
-trellis for the code generated by these columns is $\operatorname{pw}(M)$
-\cite{kashyap}. For a fixed factor with largest component rank $h\ge2$
-and its $t$th tensor power, both widths are $\Theta(h^t)$. Writing $w$
-for either width, each one-pass test therefore costs
-$\Theta(w\log(2w))$ bits with an optimal order. This equivalence uses the fixed-factor
-hypothesis of the streaming result.
+For powers of a fixed factor both widths are $\Theta(h^t)$ when $h\ge2$. With $w$
+either width, the optimal one-pass cost is thus $\Theta(w\log(2w))$.
+This comparison needs hypotheses. A rank-$R$ circuit has width one.
+In $U_{R,2R}$, representable by Vandermonde columns over $\mathbb Q$,
+every order has a cut of width $R$ and every tree has one of width at
+least $2R/3$ by uniform leaf weights. Yet counting takes $O(\log R)$ bits.
 
-\subsection{Growing ranks and scope of the comparison}
-The coupled bases also give a deterministic lower bound without a fixed rank cap.
-\begin{prop}[Fixed orders with growing ranks]\label{detpoly}
-In the notation of Theorem~\ref{widththm} let $m=|\{i:h_i\ge2\}|$.
-For every deterministic one-pass algorithm in any order, each of the three
-tests requires
+\subsection{Balanced cuts and decomposition-width}\label{treewidth}
+For a family $\mathcal F$ on $E$, let $c_{\mathcal F}(X)$ count the distinct
+functions $Y\mapsto\ind_{\mathcal F}(A\cup Y)$ on $Y\subseteq E\setminus X$
+as $A$ ranges over subsets of $X$. Following~\cite[Section~2]{funk}, the
+decomposition-width $\operatorname{dw}(\mathcal F)$ minimizes, over the
+trees above, the largest $c_{\mathcal F}(X)$ on \emph{either} side of
+any edge. Degree-two vertices may be suppressed. For a matroid one takes
+its independent sets. The two sides can have different counts. For
+spanning in a three-element circuit, a singleton has two classes and
+its complement three, indexed by selecting zero, one or two labels.
+
+\begin{prop}[Balanced cuts]\label{detpoly}
+In the notation of Theorem~\ref{widththm}, if
+$1/3\le\nu_*(X)\le2/3$ then each of the three families satisfies
 \[
- S+1=\Omega(H/R+Hm/R^3)
+ 1+\log c_{\mathcal F}(X)=\Omega(H/R+Hm/R^3)
 \]
-with an absolute constant, even at size $D$. For $m\ge512R\log(2R)$
-the bound $S=\Omega(Hm/R^3)$ holds even with the additional promise
-$\rk U\in\{D,D-1\}$.
+with an absolute constant, witnessed by pairs completed to common size $D$.
+If $m\ge512R\log(2R)$, there are $2^{\Omega(Hm/R^3)}$ partial selections
+such that any two have a common completion to size $D$ and ranks $D,D-1$.
 \end{prop}
-Appendix~\ref{growingdet} proves this by finding rows that can be placed on
-either side of one cut. For the unit-defect bound the fixed order may also be used with
-classical randomness or quantum memory. The rows may depend on
-the order, which prevents this particular proof from handling
-a distribution of different orders.
+Appendix~\ref{growingdet} proves the proposition. For $H\ge3$, the first
+prefix of mass at least $1/3$ in any order has mass at most $2/3$ by the
+atom bound. Thus deterministic one-pass space satisfies
+$S+1=\Omega(H/R+Hm/R^3)$ at size $D$, trivially also for $H=2$.
+For a single fixed order,
+$S=\Omega_\eps(Hm/R^3)$ at unit defect in the stated range, even with
+classical randomness or quantum memory.
 
-The width theorem has a factor of order $R$ between its two general
-bounds. Both scales occur already with one factor. A circuit of rank
-$R$ has width one, while uniform matroids can attain the other scale.
-For the uniform matroid $U_{r,2r}$
-(representable over the rationals by Vandermonde columns), a cut after
-$r$ labels has width $r$ in every order. Every branch decomposition also has an edge separating two sets of at least $2r/3$ labels, by the same tree argument with uniform leaf weights. Hence branch-width is at least $2r/3$. Yet all three tests take
-$O(\log r)$ bits by counting. For a quantitative comparison to Proposition~\ref{detpoly}, the bounded-direction algorithm uses $O(H(1+m\log(2B)))$ bits, including when $R$ grows. This need not match the lower bound. We have no general tight formula in this regime.
+\goodbreak
+\begin{cor}[Decomposition-width]\label{treeclasses}
+Let $\mathcal F$ be the family of bases, independent sets or spanning
+sets. For bounded component ranks and bounded numbers of directions
+per component, as $H$ grows,
+\[
+ \log_2\operatorname{dw}(\mathcal F)=\Theta(H\log H).
+\]
+In particular, on the $t$th power of any fixed configuration with $h\ge2$
+this is $\Theta(t h^t)$.
+\end{cor}
+\begin{proof}
+Every tree displays a side of $\nu_*$-mass in $[1/3,1/2]$ by
+Theorem~\ref{widththm}. Proposition~\ref{detpoly} applies directly there.
+A common completion to a basis and a size-$D$ set of rank $D-1$ separates
+the classes for all three families. Since $m=\Theta_R(\log H)$ this
+proves the lower bound, even without the direction cap.
+
+Use a caterpillar for the order by summands in Section~\ref{reduction}.
+For a prefix, equal deterministic states imply equal continuation functions.
+Run the same algorithm in reverse label order for suffixes, since summands
+remain consecutive. Both counts are at most $2^{O(H\log H)}$.
+Singletons give at most two classes and their complements at most four
+(Boolean functions on one bit). For powers, $H=h^t$.
+\end{proof}
 
 \subsection{Related settings and limits}
-Recent work treats represented binary products \cite{fu}, skew-representability and tensor extensions \cite{berczi}, factorization and connectivity \cite{huang}, and integral rigidity for regular factors \cite{regular}. We take the local representations as given. Matroid pathwidth describes the optimal maximum state dimension of a conventional code trellis \cite{kashyap}. Kan and Shen~\cite{kan} study minimal-span bases and characteristic generators of product codes. Here the input indicates \emph{which} coordinates are available. A trellis for codewords reads their \emph{values}. Streaming codeword testing \cite{rudra} likewise receives symbols of a word. At any cut, two partial selections are equivalent for a family if
-every completion gives the same membership decision. Such classes
-also underlie decomposition-width~\cite{funk}. Here the diagram order
-is linear. Emoto, Iwamasa and Minato \cite{emoto} compare diagram representations and obtain upper bounds for several matroid classes. Their Theorem~1.4 treats free, uniform, partition and nested matroids. The family here consists of tensor powers of arbitrary fixed representations. For graphic matroids the boundary partition method of Sekine, Imai and Tani~\cite{sekine} yields a Bell-number bound for spanning-tree diagrams \cite[Sections~4.1.1 and~4.2]{emoto}. If the maximum number of vertices incident to both past and future edges is $b\ge1$, recording a partition of these vertices uses $O(b\log(2b))$ bits. This graph parameter and matroid pathwidth have different definitions. Corollary~\ref{diagram} supplies a lower bound in every order and a matching order of growth for the minimum log-size for these tensor powers.
+Our products use specified representations. Related work concerns binary
+products~\cite{fu}, skew-representability~\cite{berczi}, factorization~\cite{huang}
+and integral rigidity~\cite{regular}. For a finite field, pathwidth is the
+optimal peak state dimension of the code trellis~\cite{kashyap}. Trellises
+for product codes~\cite{kan} and streaming codeword tests~\cite{rudra}
+read symbols. We read availability bits. This worst-case test for a fixed
+product complements probabilistic decoding~\cite{coskun,pfister} and
+erasure criteria for maximally recoverable codes~\cite{brak,grid}.
+See Appendix~\ref{cycles} for an application to simplicial cycles.
 
-For multipass matrix rank on finite fields see also
-\cite[Corollaries~1.4 and~1.5]{ss}. Those reductions encode private
-inputs in matrix entries. Our algorithm has free access to all of the
-matrix entries and receives only membership bits.
+For randomized branching programs see~\cite{sauerhoff}. Emoto, Iwamasa and
+Minato~\cite[Theorem~1.4]{emoto} bound diagram sizes for free, uniform,
+partition and nested matroids. Graphic bounds via boundary
+partitions~\cite{sekine,emoto} use the number of vertices incident to
+both past and future edges. Our width statements concern arbitrary
+represented factors. For multipass rank with private matrix entries see
+\cite[Corollaries~1.4 and~1.5]{ss}.
 
-The introductory example is a product of single parity-check codes. Its worst-case mask test complements work on decoding over probabilistic channels \cite{coskun,pfister}. The characterization of correctable erasures for generic or maximally recoverable codes \cite{brak} also addresses a different quantifier. For instance, with one parity check per row and column and no global checks ($h=0$ in the notation of \cite{grid}), an erasure pattern is correctable exactly when its edges form a forest \cite[Lemma~16]{grid}. In our power result we fix the local code and increase the number of factors.
-\sub{Limits}
-The upper bound in Theorem~\ref{main} assumes a bounded number of local directions per component, automatic for a fixed finite field under the rank cap. The lower bounds require no such bound. We do not impose a spanning-complement promise in Proposition~\ref{detpoly}. The prefix argument in Section~\ref{reduction} could cost a factor $R^R$ there, which would defeat polynomial dependence on $R$. For two growing circuits the complement can even have fewer labels than the dimension. Appendix~\ref{numbers} gives a concrete choice of parameters for binary powers. The exponent in Theorem~\ref{many} is conservative. In the opposite direction, the many-pass upper bound needs a finite field. We have no bound here for adaptive orders, nondeterministic diagrams or sentential decision diagrams. We do not extend the repeated-read arguments to quantum memory. We do not claim that exponential loss in $q$ is necessary.
+We leave adaptive orders and quantum repeated reads open.
+Proposition~\ref{detpoly} has no spanning-complement promise. Reserving
+the prefix of Section~\ref{reduction} could cost $R^R$ when ranks grow.
 
 \phantomsection\addcontentsline{toc}{section}{AI methodology}
 \section*{AI methodology}
-ChatGPT and Codex contributed to formulating the results, constructing proofs, searching for counterexamples, checking earlier literature, drafting and revising the manuscript, and writing and running finite tests. Separate model runs examined the algebra, the probability estimates and the communication reductions. The computational checks cover finite instances. The manuscript gives mathematical proofs using the results cited above. No formal verification or independent external peer review is claimed. The author is responsible for the claims and their presentation.
+ChatGPT and Codex assisted with formulation, proofs, counterexample and
+literature searches, drafting, revision and finite tests. Separate model
+runs examined the algebra, probability estimates and communication
+reductions. The author is responsible for the claims. The tests cover
+finite instances. No formal verification or external peer review is claimed.
 
 \appendix
 \section{A communication bound for unequal row counts}\label{communication}
-Protocols may have public randomness and independent private coins. Cost includes the answer. Truncate off the promise, pad to the worst-case budget and include the public seed in the transcript.
-
-Sherstov and Storozhenko~\cite[Theorems~1.8 and 1.10]{ss} determine the complexity of a single unrestricted subspace test. We treat specific frames and one possible failure in a list. We need an information bound on full inputs to sum over a heterogeneous list. The rank interpolation follows \cite[Lemma~3.9]{ss}, and the clipping and direct-sum argument is related to \cite{prior}. We isolate the changes needed for unequal dimensions and varying orientations. The product $XY$ gives decay directly by character orthogonality.
+Protocols use public randomness and independent private coins. Charge the
+answer, truncate off the promise, pad to worst-case cost and include the
+public seed in the transcript. Sherstov and Storozhenko~\cite[Theorems~1.8
+and 1.10]{ss} treat a single unrestricted subspace test. To add costs for
+specific frames of unequal sizes we need information on full inputs. We
+adapt their rank interpolation~\cite[Lemma~3.9]{ss} and the clipping and
+direct-sum argument of~\cite{prior}.
 
 \begin{lemma}[Rectangular list]\label{list}
 For a list of instances of \eqref{rect} over $\mathbb F_a$, with $s_i\ge r_i\ge32$ and $1\le\delta\le r_i/2$, the communication cost at any fixed positive worst-case advantage is
@@ -1316,11 +1222,7 @@ For functions $f,g$ of the two parties' inputs, using uniform norms, we have
 \end{equation}
 Expand $F$ in characters. At frequency $C$, averaging over $A_0,B_0$ takes opposite Fourier coefficients of $f,g$ in their square arguments. The remaining bilinear kernel is $\chi(-\langle C,XY\rangle)$. Its normalized operator norm is $a^{-s\rk C/2}$. In fact the row Gram kernel after averaging over $Y$ is $\ind\{C^\top X=C^\top X'\}$, whose constant row sum under uniform $X'$ is $a^{-s\rk C}$. Hence Cauchy--Schwarz over frequencies and Parseval give a coefficient at most $3a^{-s(h+1)/2}$. This is at most $2^{-\Lambda}$ since $h+1\ge r/8$ and $rs\ge1024$.
 \sub{From the signed estimate to the list}
-We use the clipping argument of~\cite[proof of Lemma~7]{prior}.
-Its statement concerns square sums. We record the hypotheses and
-constants needed for our different laws, including $\Lambda=32$.
-
-Write $X,Y$ for the entire inputs to one instance. For a protocol with
+Following~\cite[proof of Lemma~7]{prior}, write $X,Y$ for the entire inputs to one instance. For a protocol with
 error at most $1/8$ under each of $\eta_0,\eta_\delta$, let $\Pi$ include
 the seed and output. At fixed seed normalize each leaf likelihood as
 $q_v f_v(X)g_v(Y)$ with both factors of uniform mean one. This is possible
@@ -1363,76 +1265,56 @@ whereas the lower bounds sum to $\sum_i r_i s_i\log(a)/512$.
 \end{proof}
 
 \section{A cycle test on a fixed complex}\label{cycles}
-Consider the join of $t\ge2$ discrete vertex sets of sizes $n_1,\ldots,n_t$, with $3\le n_i\le R+1$. Its facets choose one vertex of each color. These are complete colorful complexes \cite{aalipour}. Tensor products and duals of simplicial matroids also arise in the cyclotomic setting of \cite{martin}. Edelsbrunner and Parsa \cite{betti} reduce matrix rank to Betti numbers by constructing a complex. Here only the set of top faces in a fixed complex varies.
-
-An indicator stream chooses a subset $A$ of the $N=\prod_i n_i$ possible facets. Include the full lower skeleton. The question is whether a nonzero top-dimensional cycle over $\F$ is supported on the selected facets. Write $D_*=\prod_i(n_i-1)$.
+Take the join of $t\ge2$ discrete color classes of sizes $3\le n_i\le R+1$
+with $R$ fixed~\cite{aalipour}. Keep the full lower skeleton and select a
+subset $A$ of the $N=\prod_i n_i$ facets by a mask, obtaining $\Delta_A$.
+See~\cite{martin} for related simplicial matroids and~\cite{betti} for
+reductions to Betti numbers that construct a complex. Put $D_*=\prod_i(n_i-1)$.
 
 \begin{cor}
-The optimal one-pass space is $\Theta(D_*\log D_*)$ bits. For sufficiently large $t$, the lower bound even allows the promise
-\[
- |A|=N-D_*,\qquad \dim H_{t-1}(\Delta_A;\F)\in\{0,1\},
-\]
-where $\Delta_A$ denotes the resulting complex. Both classical repeated-access lower bounds apply with $H=D_*$ and $\delta=1$ in their respective ranges. For an allowed larger $\delta$ in positive characteristic, replace the alternatives by dimensions $0$ and $\delta$.
+Detecting a nonzero top cycle over $\F$ takes $\Theta(D_*\log D_*)$ bits
+or qubits in one pass. For large $t$ the lower bound holds even if
+$|A|=N-D_*$ and $\dim H_{t-1}(\Delta_A;\F)\in\{0,1\}$. The classical
+bounds of Theorem~\ref{many} apply with $H=D_*$, replacing one by
+$\delta$ for any allowed defect.
 \end{cor}
-
 \begin{proof}
-Orient each facet by the order of the colors. A chain is an array on $\prod_i[n_i]$, extended by zero off $A$. The coordinate of its boundary at a face missing color $i$ is a fixed sign times the sum along the corresponding $i$-line. Thus top cycles are precisely the arrays with zero line sums supported on $A$. There are no higher boundaries.
+Orient facets by color order. The boundary entries are signed line sums of
+the array extended by zero off $A$. There are no higher boundaries.
+With $C_i=\ker(\sum:\F^{n_i}\to\F)$ the zero-line-sum space is
+$\bigotimes_i C_i$. Indeed split each factor as $C_i$ plus a complementary
+line. Summation in direction $i$ forces all summands using that line to vanish.
+A generator for $C_i$ has the coordinate rows and a negative all-ones row,
+a circuit. Its product generator is injective, and the rows $r_x$ outside
+$A$ impose exactly the support constraints. Thus
+$\dim H_{t-1}(\Delta_A;\F)=D_*-\rk(r_x:x\notin A)$.
+Complement the bits and apply Theorems~\ref{main} and~\ref{many}.
+\end{proof}
 
-Let $C_i\subseteq\F^{n_i}$ be the kernel of summation. The space of all arrays with zero line sums is $\bigotimes_i C_i$. Indeed split each ambient factor into $C_i$ and a line on which summation is invertible. The line-sum condition in direction $i$ deletes exactly the direct summands using that line there.
-
-In the convention of mapping messages to column vectors, a generator for $C_i$ has the $n_i-1$ coordinate rows and the negative all-ones row. These form one circuit. The product generator is injective. Its rows $r_x$ at $x\in U=A^c$ give exactly the constraints that the chain vanish outside $A$. Hence
-\[
- \dim H_{t-1}(\Delta_A;\F)=D_*-\rk(r_x:x\in U).
-\]
-Complementing the observed bits preserves the access model. Theorems~\ref{main} and~\ref{many} now apply. For three vertices in every color, there are $3^t$ potential facets and the sharp one-pass cost is $\Theta(t2^t)$ bits. \end{proof}
-
-\section{An explicit choice for binary powers}\label{numbers}
-Here we give a smaller chunk count for the repeated-permutation example, independently of the general parameter choices. Take $t$ copies of the three-element binary circuit, $q=1$, $\eps=1/3$, and any $p$. We verify that
-\[
-                      t\ge 19129,\qquad L=2^{20}
-\]
-suffice for the rectangular argument with defect one. Here $t$ counts the factors after any two-color prefix. These are sufficient conditions for this proof. They are not necessary conditions for a space lower bound.
-
-Take $\zeta=1/5$. The rank-two part of Lemma~\ref{small} gives
-\[
- \sigma=\frac{\ln(10/7)}{2\ln(25/8)},\qquad L^{-\sigma}<0.1143 .
-\]
-We select templates directly here, with different cutoffs from the
-general theorem.
-
-\sub{Choosing the packing and the colors}
-Under the template experiment in Section~\ref{manyrows}, the probability of fewer than $t/11$ available directions is at most $\exp(-t/2420)<0.0004$. The mean collision rate is at most $0.1143$. Thus the fraction of templates with conditional mean collision rate above $0.1166$ is at most $0.1143/0.1166$. A positive constant fraction satisfy both tests. Keeping one template per qualifying word and using the checksum gives $\Omega(2^t/t)$ centers.
-
-At each retained center $\Pr[d_i>0.44]\le0.1166/0.44=0.265$. Since $1/3-0.265-1/16>0$, a fixed tape and placement give a positive fraction of centers with $g_i\ge1/16$ and $d_i\le0.44$. For these centers $\E P_A P_B\ge0.14$. Since $P_A+P_B=1$, outcomes with $\min P_c<1/6$ contribute at most $5/36<0.14$. The product sum over retained centers is therefore still of order $M$ for some coloring.
-
-\sub{Closing the estimates}
-Use $k$ maximal with $k+\lceil\log(k+1)\rceil\le t/11$. Now $k\ge1728$, $b\ge576$ and $b\lambda\ge288$. The total error from \eqref{fall} and the kernel comparison is at most
-$2^{-192}+2\exp(-288/66)+2^{1-31}<1/32$ since $r\ge32$. Acceptance thus drops by at least $1/32$ at the exceptional center. Replacing $\gamma/8$ by $1/64$ in the output randomization gives constant advantage. Lemma~\ref{list} completes the bound $p(S+1)=\Omega(t2^t)$.
-
-\section{A polynomial rank dependence for fixed orders}\label{growingdet}
-We prove Proposition~\ref{detpoly}. Restrict to the product of rank $H$
-in Theorem~\ref{widththm}, with no two-color prefix. As in Section~\ref{reduction}, fix bases in all other summands and all other bits publicly so the total size is $D$. Write $m$ for its
-number of factors of rank at least two. The case $H=2$ follows from
-$S+1\ge1$. For $H\ge3$, fix the permutation and take the first prefix
-$X$ of mass at least $1/3$ under $\nu$ from Section~\ref{widths}.
-It has mass at most $2/3$, since every atom has mass at most $1/H$.
+\section{Distinguishing partial selections at a balanced cut}\label{growingdet}
+We prove Proposition~\ref{detpoly}. Fix \emph{any} $X$ with
+$1/3\le\nu_*(X)\le2/3$. Call labels in $X$ early and all others late.
+Restrict to the rank-$H$ product of Theorem~\ref{widththm}, with no
+two-color prefix. As in Section~\ref{reduction}, select a fixed basis in
+each other summand and set all unused bits to zero, so the completed
+size is $D$.
+A prefix means the selection on $X$ and a suffix means the selection
+on its complement. There is no prescribed order inside either part.
 
 \sub{A first count}
-By averaging as in Section~\ref{widths}, some pair of coupled product bases has $w\ge4H/[9(2R-1)]$ separated pairs.
-Use the fixed first-basis label for each nonseparated pair.
-For each subset of $\lfloor w/2\rfloor$ separated pairs, select their
-early labels and complete with the late labels of the other separated
-pairs. The result is a basis by triangularity. Different pairs use disjoint labels, since the exchange never uses
-a common tail label. All these prefixes must be distinguishable,
-even when the input size is fixed. To see this,
-compare two subsets and consider the first index where they differ,
-in the order making the change-of-basis matrix upper triangular.
-Complete the prefix that uses this index. With the same suffix the
-other selection has no row at this index. Projecting onto coordinates
-up through this index, the earlier rows number one fewer than the
-dimension, and all later rows vanish. Thus the other selection has
-deficient rank. Both masks have the same size because the two early subsets are equinumerous. The second mask might have defect greater than one.
-This gives $S+1\ge1+\log\binom{w}{\lfloor w/2\rfloor}=\Omega(H/R)$.
+Section~\ref{widths} gives coupled product bases with $w\ge4H/[9(2R-1)]$
+separated pairs. Different pairs use disjoint labels since exchanges avoid
+the common tails. Fix the first-basis label in every nonseparated pair.
+Choose early labels in any $\lfloor w/2\rfloor$ separated pairs and late
+labels in the others. This gives a basis by triangularity.
+
+Compare two such prefixes at their first difference $i$ in the upper
+triangular order. Use the suffix completing the prefix with the early label at $i$.
+The other selection still has size $D$ but lacks a row at $i$. In the hard
+summand, projecting onto coordinates through $i$ leaves only $i-1$ earlier
+rows, since all later rows vanish. Hence the second selection has deficient
+rank, possibly by more than one.
+Thus $1+\log c_{\mathcal F}(X)\ge1+\log\binom{w}{\lfloor w/2\rfloor}=\Omega(H/R)$.
 
 \sub{Many choices for each of many rows}
 Now assume $m\ge512 R\log(2R)$. At a uniform product index $T$ and a
@@ -1440,7 +1322,7 @@ given placement of coupled bases, allow either label independently in
 each coordinate where $T_i=1$ and $e_i\ne f_i$. These choices form a
 cube of dimension $N$. Write $P_T$ for the fraction of that cube in $X$.
 Two conditionally independent uniform draws on this cube, averaged over
-placement and index, have the same marginals $\nu$ as before. Their
+placement and index, have the same marginals $\nu_*$ as before. Their
 transition is the product of the local operators $(I+P)/2$, where $P$
 is the local operator in Section~\ref{widths}. Indeed the two local
 coins coincide half the time, and the two opposite choices have the
@@ -1448,7 +1330,7 @@ same joint law by symmetry. The spectral gap is therefore at least
 $1/[2(2R-1)]$, so
 \[
  \E[P_T(1-P_T)]\ge
- \frac{\nu(X)(1-\nu(X))}{2(2R-1)}\ge\frac1{9(2R-1)}.
+ \frac{\nu_*(X)(1-\nu_*(X))}{2(2R-1)}\ge\frac1{9(2R-1)}.
 \]
 The $m$ independent eligibility indicators have probabilities
 $(1-1/n_i)/r_i\ge1/(2R)$, where $n_i$ is the local restriction size.
@@ -1458,14 +1340,12 @@ indices with $N\ge m/(4R)$ and $P_T(1-P_T)\ge1/(72R)$.
 Keep a checksum class of at least $H/[36R(m+1)]$ such centers.
 
 \sub{Finding columns that admit both timings}
-At one such center, color the cube by membership in $X$. At least
-$2^{N+1}P_T(1-P_T)$ edges have different colors at their endpoints.
-Indeed, expanding the indicator in orthogonal parity functions, the
-sum of the coordinate flip probabilities is four times the sum of
-squared coefficients weighted by their degrees. This dominates four
-times the variance. Multiply by $2^{N-1}$ to count undirected edges.
+Color the cube by membership in $X$. At least $2^{N+1}P_T(1-P_T)$ edges
+change color. Indeed the sum of coordinate flip probabilities is four
+times the degree-weighted sum of squared parity coefficients, at least
+four times the variance. Multiply by $2^{N-1}$ to count undirected edges.
 
-Along one direction these edges give a family $\mathcal A$ of at least
+In some direction these edges give a family $\mathcal A$ of at least
 $2^N/(36RN)$ patterns on the other $N-1$ positions. Each pattern has
 both an early and a late extension. There is a set of at least
 $(N-1)/4$ positions on which all binary patterns occur. Here are details.
@@ -1480,49 +1360,40 @@ This is too small since $H_2(1/4)<0.82$, $N\ge128\log(2R)\ge256$ and
 $\log(36RN)\le N/10$.
 
 \sub{Finishing the count}
-Use one of these positions as a constant one and another $2g$ positions
-as variables, where $g=\lfloor m/(64R)\rfloor$ and $1+2g\le(N-1)/4$.
-Use just one anchor in this deterministic construction. On the selected
-positions fix a prefix witness and a suffix witness for every binary
-pattern. Use the single anchor row $(1,0,\ldots,0)$ and prepend a one to
-each of the following logical rows in variables $y,z$:
+Set $g=\lfloor m/(64R)\rfloor$ and use $2g\le(N-1)/4$ shattered positions
+as columns. Fix an early and a late witness for every pattern there.
+With $b_{i1}=e_i$ use $f_i$ as the exchange label whenever distinct.
+If $e_i=f_i$ choose any legal alternative and never activate it.
+At each center take the rows
 \[
        y_i+x_i\cdot z=0\quad(i\le g),\qquad z_j=0\quad(j\le g).
 \]
-Choose any nonzero binary $x_i$ of length $g$ independently at each row.
-Use prefix witnesses for the data rows. Use suffix witnesses for the
-anchor, the $z_j$ rows and all potential queries $y_i=0$. Subtracting
-the anchor row restores the logical rows. The default is invertible.
-Replacing $z_j=0$ by $y_i=0$ leaves just $x_{ij}z_j=0$ after elimination.
-The query row differs from each data row since $x_i\ne0$. Thus the
-same suffix distinguishes any two choices differing at entry $(i,j)$.
-At eligible positions take $b_{i1}=e_i$ and the exchange label to be $f_i$.
-Where $e_i=f_i$, choose any legal alternative for the packing lemma
-and never activate it. All used exchanges are
-legal, and distinct logical rows have distinct addresses. By
-Lemma~\ref{pack}, switching one suffix equation tests an arbitrary entry
-at defect zero versus one. Thus the number of distinguishable prefixes
-per center is at least $(2^g-1)^g$, and the choices multiply across centers.
-This yields $\Omega(Hm/R^3)$ bits even at unit defect. For smaller $m$
-we have $m=O(R^2)$, so the first count suffices for the unrestricted-defect claim.
+Each $x_i$ has last bit one and $g-1$ arbitrary binary entries. Use early
+witnesses for the data rows and late witnesses for the $z_j$ rows and
+all queries $y_i=0$. These patterns are distinct and nonzero, so no
+anchor is needed. The default is invertible. Replacing $z_j=0$ by
+$y_i=0$ leaves $x_{ij}z_j=0$ after elimination.
 
-\sub{A fixed order with randomized or quantum memory}
-The second estimate also holds with bounded error for a \emph{single
-fixed order} and classical or quantum memory. Set the last bit of
-each $x_i$ to one and make the other $g-1$ bits independent and fair.
-The prefix is independent of the requested index. For each query the
-suffix is fixed by that index, so the cut state is a random access
-encoding of $g(g-1)$ bits per center. The one-register information
-argument of Section~\ref{shares} with no reports or early changes
-charges at least $\gamma^2/(2\ln 2)$ per bit. Thus for
-$m\ge512 R\log(2R)$ we obtain $S=\Omega_\eps(Hm/R^3)$ at unit defect.
-The witnesses depend on the order, so this argument requires the
-same permutation on every tape.
+By Lemma~\ref{pack} this common suffix tests any one bit, with every
+other block invertible. Thus any two different messages are distinguished
+at defect zero versus one. We obtain $g(g-1)$ independent bits at each
+of at least $H/[36R(m+1)]$ centers, giving $2^{\Omega(Hm/R^3)}$ classes.
+For smaller $m$ we have $m=O(R^2)$, so the first count suffices for the
+unrestricted-defect claim.
+
+\sub{A single fixed order}
+Use a balanced prefix and independent fair data bits. Its state encodes
+the message before the query is known. Each suffix depends only on the
+requested index. Apply Lemma~\ref{charge-new}'s argument with one state,
+no reports and no early changes. Each bit costs at least
+$\gamma^2/(2\ln 2)$, giving $S=\Omega_\eps(Hm/R^3)$ for
+$m\ge512R\log(2R)$ with classical or quantum memory. The witnesses may
+depend on the order, which must therefore be the same on every tape.
 
 \phantomsection
 \addcontentsline{toc}{section}{References}
 \begin{thebibliography}{99}
-\small\raggedright\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\small\raggedright\setlength{\itemsep}{1.6pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
 \bibitem{aalipour}
 G. Aalipour, A. M. Duval, W. Kook, K.-J. Lee and J. L. Martin.
 A weighted cellular matrix-tree theorem, with applications to complete colorful and cubical complexes. \ax{1510.00033}.
@@ -1629,7 +1500,6 @@ K. Sekine, H. Imai and S. Tani. Computing the Tutte polynomial of a graph of mod
 A. A. Sherstov and A. A. Storozhenko.
 The communication complexity of approximating matrix rank.
 \emph{FOCS} (2024), 433--462. Numbering follows \ax{2410.20094}.
-
 
 \bibitem{cwrank}
 K. L. Clarkson and D. P. Woodruff.

@@ -16,10 +16,10 @@ A fixed vector configuration over any field has rank d and largest connected com
 
 For products with bounded component ranks, let H be the product of the largest component ranks. Every input-independent distribution of orders requires Ω(H log H) space as H grows. A deterministic order matches it when each component has a bounded number of directions. A selected address encodes a binary row. A bound on the information revealed by the unread suffix yields the extra logarithmic factor. Under uniform order a common cut lets the proof add information across direct summands.
 
-For fixed tensor powers the minimum log-size of ordered binary and zero-suppressed decision diagrams is Θ(t h^t), while pathwidth and branch-width are Θ(h^t). For classical algorithms with fixed numbers of passes and reads per address, the lower bound is Ω(H) over any field and Ω(H log H) in fixed positive characteristic.
+Under the same rank and direction bounds, the logarithm of decomposition-width is Θ(H log H) for each of the three families. The lower bound holds on every cut balanced for a specified leaf measure. On powers of a fixed factor with h ≥ 2, log decomposition-width and the minimum log-size of ordered binary and zero-suppressed decision diagrams are Θ(t h^t), while pathwidth and branch-width are Θ(h^t). For classical algorithms with fixed numbers of passes and reads per address, the lower bound is Ω(H) over any field and Ω(H log H) in fixed positive characteristic.
 
 Keywords
-streaming algorithms, random-order streams, quantum streaming, linear matroids, tensor products, communication complexity, binary decision diagrams, erasure patterns, matroid pathwidth
+streaming algorithms, random-order streams, quantum streaming, linear matroids, tensor products, communication complexity, binary decision diagrams, erasure patterns, matroid pathwidth, decomposition-width
 
 Related work
 Cites — 10.5281/zenodo.25730014 — Publication / Preprint

@@ -1,6 +1,6 @@
 # Reproduction and release
 
-This repository contains the manuscript by Dmitry Khanukov, its LaTeX source and submission archive, and fourteen finite Python suites with reference logs.
+This repository contains the manuscript by Dmitry Khanukov, its LaTeX source and submission archive, and fifteen finite Python suites with reference logs.
 
 ## Local checks
 
@@ -15,11 +15,11 @@ make verify
 | Target | What it checks |
 |---|---|
 | make check | SHA-256 manifest, source ZIP, metadata consistency, bibliography keys and local README links |
-| make test | Fourteen suites compared to the tracked logs. See [coverage](checks/COVERAGE.md). |
-| make paper | Three passes of pdfLaTeX for each variant in a temporary directory, author metadata and agreement of the body text |
+| make test | Fifteen suites compared to the tracked logs. See [coverage](checks/COVERAGE.md). |
+| make paper | Three passes of pdfLaTeX for each variant in a temporary directory, author metadata and agreement of every page apart from the byline |
 | make verify | All three steps |
 
-The named paper is [paper/Connectivity-All-Fields.pdf](paper/Connectivity-All-Fields.pdf). The build reads [the source archive](paper/Connectivity-arXiv.zip) and [the review wrapper](paper/blind.tex). It writes build/main.pdf and build/blind.pdf. The review copy omits the byline and author metadata. Citations and repository links may still identify the author.
+The named paper is [paper/Connectivity-All-Fields.pdf](paper/Connectivity-All-Fields.pdf). The build reads [the source archive](paper/Connectivity-arXiv.zip) and [the review wrapper](paper/blind.tex). It writes build/main.pdf and build/blind.pdf. The review copy uses an anonymous byline and omits author metadata. Citations and repository links may still identify the author.
 
 The reference build uses SOURCE_DATE_EPOCH=1798502400 and TeX Live 2025/dev on Debian. Different TeX installations can change line breaks, page counts and binary PDF hashes. The checksum manifest covers the committed files. Recompiled PDFs are tested separately.
 

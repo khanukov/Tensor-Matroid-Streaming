@@ -2,3 +2,4 @@ Binary restrictions r=2: 1 connected configurations, 3 cuts
 Binary restrictions r=3: 7 connected configurations, 97 cuts
 Binary restrictions r=4: 178 connected configurations, 10270 cuts
 Deterministic cut: 8192 rank queries, 15360 prefix pairs distinguished
+Untranslated rows: 1536 unit-gap queries on 64 messages over each of four fields

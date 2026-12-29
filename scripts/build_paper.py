@@ -50,16 +50,20 @@ def build(folder, archive, output):
             if int(pages) < 2:
                 raise SystemExit("Incomplete document")
             text = subprocess.check_output(["pdftotext", str(pdf), "-"], env=env).decode()
-            cover, _, body = text.partition("\f")
-            if ("Dmitry Khanukov" in cover) != bool(author) or "??" in body:
+            # The first page now contains the abstract, model and Theorem 1.
+            # Compare it as well, ignoring only the expected change of byline.
+            byline = author or "Anonymous"
+            first, _, rest = text.partition("\f")
+            if (first.count(byline) != 1 or (not author and "Dmitry Khanukov" in first)
+                    or "??" in text or not rest.strip()):
                 raise SystemExit("Check the byline or unresolved references")
-            texts.append(body)
+            texts.append(first.replace(byline, "[byline]", 1) + "\f" + rest)
             print(f"{folder}/{stem}.pdf built ({pages} pages)")
         if not texts[0] or texts[0] != texts[1]:
             raise SystemExit("Named and anonymous bodies differ")
         for stem in ("main", "blind"):
             (base / (stem + ".pdf")).replace(BUILD / (stem + ".pdf"))
-        print("Body text agrees after the title page")
+        print("All pages agree apart from the byline")
 
 
 if __name__ == "__main__":

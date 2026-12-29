@@ -60,7 +60,7 @@ def constants():
     assert F(1143,10000)/F(1166,10000)+F(4,10000)<1
     assert F(14,100)>F(5,36)
     assert F(1,2)*4**2*F(8,25)**3 < 4*(2-6*F(8,25))*(1-F(3,2)*F(8,25)**2)
-    # Floating checks below only reproduce the numerical estimates in Appendix C.
+    # Floating checks below only reproduce the numerical estimates in PARAMETERS.md.
     t=19129; k=1728; b=k//3; sig=log(10/7)/(2*log(25/8))
     assert t==11*(k+ceil(log2(k+1))) and b==576
     assert exp(-t/2420)<.0004 and (2**20)**(-sig)<.1143
