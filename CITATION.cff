@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript for the theorems and this repository for the computational checks."
+type: software
+title: "Tensor Matroid Streaming — Reproducibility Materials"
+authors:
+  - family-names: Khanukov
+    given-names: Dmitry
+    orcid: "https://orcid.org/0000-0002-2693-4835"
+repository-code: "https://github.com/khanukov/Tensor-Matroid-Streaming"
+license: MIT
+abstract: >-
+  Python checks and reference logs for the tensor-product row encodings,
+  random restrictions, scheduling estimates and communication reductions
+  in Connectivity Determines Streaming Space for Tensor Products of Linear Matroids.
+keywords:
+  - streaming algorithms
+  - linear matroids
+  - tensor products
+  - communication complexity
+  - decision diagrams
+preferred-citation:
+  type: unpublished
+  title: "Connectivity Determines Streaming Space for Tensor Products of Linear Matroids"
+  authors:
+    - family-names: Khanukov
+      given-names: Dmitry
+      orcid: "https://orcid.org/0000-0002-2693-4835"
+  year: 2026
+  url: "https://github.com/khanukov/Tensor-Matroid-Streaming/blob/main/paper/Connectivity-All-Fields.pdf"
+  notes: "Manuscript of 28 December 2026."

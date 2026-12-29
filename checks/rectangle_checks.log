@@ -1,0 +1,10 @@
+Stack p=2 r=2 s=2: 65536 inputs, defect counts [(0, 24576), (1, 36864), (2, 4096)], both conditional laws uniform
+Stack p=3 r=1 s=2: 729 inputs, defect counts [(0, 486), (1, 243)], both conditional laws uniform
+Stack p=5 r=1 s=1: 625 inputs, defect counts [(0, 500), (1, 125)], both conditional laws uniform
+Lift p=2: 48 draws, uniform over 6 admissible generators, TV=3/5
+Lift p=3: 2592 draws, uniform over 48 admissible generators, TV=2/5
+Characters p=2 r=2 s=3: 16 frequencies, additive diagonalization and all squared operator norms exact
+Characters p=3 r=2 s=1: 81 frequencies, additive diagonalization and all squared operator norms exact
+Rank shells p=2 r=3: 16 character averages, all product moments exact
+Rank shells p=3 r=2: 9 character averages, all product moments exact
+Weights: 108 cases, 744 exact vanishing moments, tail bound verified

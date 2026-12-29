@@ -1,0 +1,11 @@
+/build/
+__pycache__/
+*.py[cod]
+*.aux
+*.out
+*.toc
+*.synctex.gz
+/paper/*.log
+/paper/main.pdf
+/paper/blind.pdf
+.DS_Store

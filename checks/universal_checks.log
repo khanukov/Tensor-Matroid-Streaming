@@ -1,0 +1,5 @@
+rank: 1248 matrix instances x Q, F2, F3, F5, F7
+rank: 4280 full, 1960 nullity one
+posterior: 682 erasure sets, 138676 word/set pairs, 20251 observed strings
+asymmetric channel: posterior bias squared 623763434719/3291039180000 < 371/1500 (common erasures)
+negative control: first share given its erasure has probability 4/5 of one

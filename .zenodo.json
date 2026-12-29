@@ -1,0 +1,14 @@
+{
+  "title": "Tensor Matroid Streaming — Reproducibility Materials",
+  "description": "Software and reference outputs accompanying Dmitry Khanukov's manuscript Connectivity Determines Streaming Space for Tensor Products of Linear Matroids. The archive contains Python checks of the algebraic encodings, probabilistic identities, rectangular matrix constructions and examples, along with the paper, LaTeX sources and build instructions.",
+  "creators": [{"name": "Khanukov, Dmitry", "orcid": "0000-0002-2693-4835"}],
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "mit",
+  "language": "eng",
+  "keywords": ["streaming algorithms", "linear matroids", "tensor products", "communication complexity", "decision diagrams"],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.25730014", "relation": "cites", "resource_type": "publication-preprint"},
+    {"identifier": "10.5281/zenodo.25722651", "relation": "cites", "resource_type": "software"}
+  ]
+}

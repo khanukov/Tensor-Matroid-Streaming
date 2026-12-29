@@ -1,0 +1,76 @@
+name: Verify research package
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: Prepare the v1.0.0 draft on main after verification
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Check integrity and run finite tests
+        run: make check test
+      - name: Install TeX and PDF tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-fonts-recommended lmodern poppler-utils
+      - name: Rebuild named and anonymous copies
+        run: make paper
+
+  draft:
+    needs: verify
+    if: >-
+      github.repository == 'khanukov/Tensor-Matroid-Streaming' &&
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.draft) ||
+       (github.event_name == 'push' && endsWith(github.event.head_commit.message, '[draft v1.0.0]')))
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency: draft-v1-0-0
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Stage release files
+        run: |
+          mkdir -p build/assets
+          cp paper/Connectivity-All-Fields.pdf paper/Connectivity-arXiv.zip paper/cite-this-work.bib build/assets/
+          cd build/assets
+          sha256sum Connectivity-All-Fields.pdf Connectivity-arXiv.zip cite-this-work.bib > SHA256SUMS
+      - name: Create a draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=v1.0.0
+          existing=$(gh release list --limit 100 --json tagName --jq '.[].tagName')
+          if grep -Fxq "$tag" <<< "$existing"; then
+            echo "Existing release or draft preserved"
+            exit 0
+          fi
+          gh release create "$tag" --draft --target "$GITHUB_SHA" \
+            --title "Tensor Matroid Streaming $tag" \
+            --notes-file RELEASE_NOTES.md build/assets/*
+          gh release view "$tag" --json isDraft,assets,targetCommitish,url > build/draft.json
+          jq -e --arg sha "$GITHUB_SHA" '.isDraft == true and (.assets | length == 4) and .targetCommitish == $sha' build/draft.json
+          jq -r '.url' build/draft.json >> "$GITHUB_STEP_SUMMARY"

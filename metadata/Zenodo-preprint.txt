@@ -1,0 +1,26 @@
+Resource type
+Publication / Preprint
+
+Title
+Connectivity Determines Streaming Space for Tensor Products of Linear Matroids
+
+Creator
+Khanukov, Dmitry
+ORCID 0000-0002-2693-4835
+
+Language
+English
+
+Description
+A stream gives one membership bit for each labelled vector in a known tensor product. We ask whether the chosen vectors form a basis. Let H be the product of the largest component ranks of the factors. Over any field with bounded component ranks, every randomized one-pass test requires Ω(H log(2H)) bits, counting a constant overhead. The order can have any distribution independent of the input. The lower bound holds for a prescribed size and a rank gap of one. It is tight when the number of directions per component is bounded.
+
+For every fixed represented matroid with largest component rank h ≥ 2, the optimal space on its t-th tensor power is Θ(t h^t) bits, including over the rationals and the reals. The proof hides a bit in two adjacent integer weights and bounds the information revealed by the unread part of the stream.
+
+Sublinearly many reads per address and subexponentially many repetitions preserve the exponential rate h. A stronger repeated-access bound in fixed positive characteristic uses a communication estimate for lists of complementary subspaces.
+
+Keywords
+streaming algorithms, space complexity, linear matroids, tensor products, communication complexity, binary decision diagrams, erasure patterns
+
+Related work
+Cites — 10.5281/zenodo.25730014 — Publication / Preprint
+Cites — 10.5281/zenodo.25722651 — Software

@@ -1,0 +1,13 @@
+Packing: shapes=123 words=7828 edges=20676 competing-parent pairs=21020 higher terms=20111
+Affine masks: characteristic=0 distinct-row cases=1706
+Affine masks: characteristic=2 distinct-row cases=1706
+Affine masks: characteristic=3 distinct-row cases=1706
+Affine masks: characteristic=5 distinct-row cases=1706
+INDEX: characteristic=0 full=1536 unit defect=1024
+INDEX: characteristic=2 full=1536 unit defect=1024
+INDEX: characteristic=3 full=1536 unit defect=1024
+INDEX: characteristic=5 full=1536 unit defect=1024
+Full tensor: p=2 D=768 full=12 unit defect=6 nonzero cross terms=283
+Full tensor: p=3 D=768 full=12 unit defect=6 nonzero cross terms=283
+Full tensor: p=5 D=768 full=12 unit defect=6 nonzero cross terms=283
+Full tensor: p=7 D=768 full=12 unit defect=6 nonzero cross terms=283

@@ -1,0 +1,11 @@
+F_2 SPC[3,2]: 6 bases; {'conflicts': 15, 'nonunit_scales': 0, 'not_signs': 0, 'slots': 514, 'dense': 26, 'full': 16, 'defect_gt_1': 18, 'defect': 56, 'higher_terms': 109}
+F_2 SPC[4,3]: 24 bases; {'conflicts': 15, 'nonunit_scales': 0, 'not_signs': 0, 'slots': 458, 'dense': 2, 'full': 16, 'defect_gt_1': 17, 'defect': 52, 'higher_terms': 92}
+F_2 K4-edge: 48 bases; {'conflicts': 15, 'nonunit_scales': 0, 'not_signs': 0, 'slots': 522, 'dense': 2, 'full': 16, 'defect_gt_1': 18, 'defect': 55, 'higher_terms': 127}
+F_3 SPC[3,2]: 6 bases; {'conflicts': 15, 'nonunit_scales': 0, 'not_signs': 0, 'slots': 916, 'dense': 2, 'full': 16, 'defect_gt_1': 17, 'defect': 52, 'higher_terms': 228}
+F_3 SPC[4,3]: 24 bases; {'conflicts': 15, 'nonunit_scales': 0, 'not_signs': 0, 'slots': 900, 'dense': 2, 'full': 16, 'defect_gt_1': 16, 'defect': 52, 'higher_terms': 260}
+F_3 four points on a line: 12 bases; {'conflicts': 15, 'nonunit_scales': 119, 'not_signs': 0, 'slots': 1012, 'dense': 2, 'full': 16, 'defect_gt_1': 18, 'defect': 55, 'higher_terms': 284}
+F_3 K4-edge: 48 bases; {'conflicts': 15, 'nonunit_scales': 129, 'not_signs': 0, 'slots': 996, 'dense': 2, 'full': 16, 'defect_gt_1': 18, 'defect': 54, 'higher_terms': 271}
+F_5 SPC[3,2]: 6 bases; {'conflicts': 15, 'nonunit_scales': 0, 'not_signs': 0, 'slots': 1896, 'dense': 2, 'full': 16, 'defect_gt_1': 17, 'defect': 52, 'higher_terms': 603}
+F_5 SPC[4,3]: 24 bases; {'conflicts': 15, 'nonunit_scales': 0, 'not_signs': 0, 'slots': 1704, 'full': 16, 'defect_gt_1': 16, 'defect': 51, 'higher_terms': 494}
+F_5 four points on a line: 12 bases; {'conflicts': 15, 'nonunit_scales': 313, 'not_signs': 142, 'slots': 1896, 'dense': 2, 'full': 16, 'defect_gt_1': 17, 'defect': 54, 'higher_terms': 551}
+F_5 K4-edge: 48 bases; {'conflicts': 15, 'nonunit_scales': 283, 'not_signs': 0, 'slots': 2056, 'full': 16, 'defect_gt_1': 17, 'defect': 55, 'higher_terms': 618}

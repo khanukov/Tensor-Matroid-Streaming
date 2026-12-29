@@ -1,0 +1,5 @@
+F_4, ranks (3, 2, 2, 2, 3, 2, 2, 3), ambient dimension 864, 6 placements
+Leading and column factors each cover 1, w, 1+w. Child symbols 1 and 2.
+672 slot options (distinct within each placement), 80 nonzero off-block coefficients
+Full ambient and projected rank checks by defect: {0: 1296, 1: 5832, 2: 648}
+Outside the promise, two singular blocks give defect one in 4 placements.
