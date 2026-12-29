@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the manuscript for the theorems and this repository for the computational checks."
+message: "Cite the Zenodo preprint for the results and the software archive for the computational checks."
 type: software
 title: "Tensor Matroid Streaming — Reproducibility Materials"
 authors:
@@ -31,7 +31,12 @@ preferred-citation:
   authors:
     - family-names: Khanukov
       given-names: Dmitry
-      orcid: "https://orcid.org/0000-0002-2693-4835"
   year: 2026
-  url: "https://github.com/khanukov/Tensor-Matroid-Streaming/blob/v1.0.0/paper/Connectivity-All-Fields.pdf"
-  notes: "Manuscript of 29 December 2026."
+  date-published: "2026-12-29"
+  version: "1.0.0"
+  publisher:
+    name: Zenodo
+  license: CC-BY-4.0
+  doi: "10.5281/zenodo.25769773"
+  url: "https://zenodo.org/records/25769773"
+  notes: "Zenodo preprint, version 1.0.0."

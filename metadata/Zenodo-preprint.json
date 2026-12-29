@@ -1,12 +1,12 @@
 {
   "metadata": {
+    "doi": "10.5281/zenodo.25769773",
     "upload_type": "publication",
     "publication_type": "preprint",
     "title": "One-Pass Space and Decision Diagrams for Tensor Products of Vector Configurations",
     "creators": [
       {
-        "name": "Khanukov, Dmitry",
-        "orcid": "0000-0002-2693-4835"
+        "name": "Khanukov, Dmitry"
       }
     ],
     "publication_date": "2026-12-29",

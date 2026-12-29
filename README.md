@@ -2,6 +2,8 @@
 
 **Dmitry Khanukov** · 29 December 2026 · [Release v1.0.0](https://github.com/khanukov/Tensor-Matroid-Streaming/releases/tag/v1.0.0)
 
+[Zenodo preprint](https://zenodo.org/records/25769773) · **[Preprint DOI 10.5281/zenodo.25769773](https://doi.org/10.5281/zenodo.25769773)** · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 [Zenodo software archive](https://zenodo.org/records/25767683) · **[Software DOI 10.5281/zenodo.25767683](https://doi.org/10.5281/zenodo.25767683)** · [MIT](LICENSE)
 
 ## One-Pass Space and Decision Diagrams for Tensor Products of Vector Configurations
@@ -49,8 +51,8 @@ See the [proof audit](checks/PROOF_AUDIT.md) for assumptions and delicate steps.
 
 Run **make verify** with the dependencies in [BUILD.md](BUILD.md). The targets verify [SHA-256 digests](SHA256SUMS), compare fifteen finite suites with reference logs and build named and anonymous copies of the manuscript. See [coverage and limitations](checks/COVERAGE.md). The paper discloses AI assistance. The checks do not constitute proof-assistant verification or independent peer review.
 
-Cite the [manuscript](https://github.com/khanukov/Tensor-Matroid-Streaming/blob/v1.0.0/paper/Connectivity-All-Fields.pdf) for the results. Cite the [software archive](https://doi.org/10.5281/zenodo.25767683) for the source, finite tests and reference outputs. The preprint and software have separate citation entries.
+Cite the [preprint](https://doi.org/10.5281/zenodo.25769773) for the results. Cite the [software archive](https://doi.org/10.5281/zenodo.25767683) for the source, finite tests and reference outputs. The preprint and software have separate citation entries.
 
-[Both BibTeX entries](paper/cite-this-work.bib) · [Citation File Format](CITATION.cff) · [Zenodo preprint fields](metadata/Zenodo-preprint.txt) · [Deposit JSON](metadata/Zenodo-preprint.json)
+[Both BibTeX entries](paper/cite-this-work.bib) · [Citation File Format](CITATION.cff) · [Preprint metadata](metadata/Zenodo-preprint.txt) · [All preprint versions](https://doi.org/10.5281/zenodo.25769772) · [Zenodo JSON](metadata/Zenodo-preprint.json)
 
 [Release notes](RELEASE_NOTES.md) · [MIT license](LICENSE)

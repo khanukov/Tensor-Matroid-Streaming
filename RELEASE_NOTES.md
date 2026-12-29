@@ -23,7 +23,7 @@ The manuscript cites the [spanning-partition paper](https://doi.org/10.5281/zeno
 
 ### Citation
 
-Zenodo archives the [reproducibility materials, v1.0.0](https://doi.org/10.5281/zenodo.25767683) as software under the MIT license. The [current BibTeX file](https://github.com/khanukov/Tensor-Matroid-Streaming/blob/main/paper/cite-this-work.bib) provides separate entries for the paper and the software. The original release files remain unchanged.
+Cite the [Zenodo preprint, version 1.0.0](https://doi.org/10.5281/zenodo.25769773) for the results (CC BY 4.0). Zenodo archives the [reproducibility materials, v1.0.0](https://doi.org/10.5281/zenodo.25767683) as software under the MIT license. The [current BibTeX file](https://github.com/khanukov/Tensor-Matroid-Streaming/blob/main/paper/cite-this-work.bib) provides separate entries for the paper and the software. The original release files remain unchanged.
 
 ### Files and checks
 

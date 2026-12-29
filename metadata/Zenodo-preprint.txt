@@ -1,12 +1,21 @@
-New upload
-Start a new record for the article. Upload only Connectivity-All-Fields.pdf.
+Published Zenodo preprint
+https://zenodo.org/records/25769773
+
+File
+Connectivity-All-Fields.pdf
+https://zenodo.org/records/25769773/files/Connectivity-All-Fields.pdf?download=1
+
+Release copy
 https://github.com/khanukov/Tensor-Matroid-Streaming/releases/download/v1.0.0/Connectivity-All-Fields.pdf
 430832 bytes · 20 pages · named PDF
 MD5  2238a43643c9f713c8a477309f6b9021
 SHA-256  0c4addf20b4ed300fa09b49c563fe2a2a2546cf12d20e58b472b9d93e41618a9
 
 Digital Object Identifier
-No. Request a new DOI for the preprint.
+10.5281/zenodo.25769773
+
+All versions
+https://doi.org/10.5281/zenodo.25769772
 
 Resource type
 Publication / Preprint
@@ -20,7 +29,6 @@ Publication date
 Creator
 Family name: Khanukov
 Given names: Dmitry
-ORCID: 0000-0002-2693-4835
 
 Description
 How much memory does a basis test save by choosing the order of a stream? Take the direct sum of two rank-two triangles and form its t-th tensor power. A stream gives one membership bit per label. An algorithm that groups the direct summands needs Θ(t 2^t) bits in one pass. A uniform shuffle raises the optimal cost to Θ(t 4^t) bits.
@@ -69,5 +77,3 @@ Cites · DOI · 10.5281/zenodo.25730014 · Publication / Preprint
 Cites · DOI · 10.5281/zenodo.25722651 · Software
 
 Cites · DOI · 10.5281/zenodo.25763170 · Publication / Preprint
-
-Save the draft and preview the article before publication. The identifiers above belong to the supporting software and earlier works.
