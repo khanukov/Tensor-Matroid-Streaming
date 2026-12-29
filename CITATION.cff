@@ -10,7 +10,7 @@ repository-code: "https://github.com/khanukov/Tensor-Matroid-Streaming"
 license: MIT
 abstract: >-
   Python checks and reference logs for the tensor-product row encodings,
-  random restrictions, scheduling estimates and communication reductions
+  random restrictions, scheduling estimates, communication reductions, matroid widths and graph constructions
   in Connectivity Determines Streaming Space for Tensor Products of Linear Matroids.
 keywords:
   - streaming algorithms
@@ -18,6 +18,8 @@ keywords:
   - tensor products
   - communication complexity
   - decision diagrams
+  - matroid pathwidth
+  - graph connectivity
 preferred-citation:
   type: unpublished
   title: "Connectivity Determines Streaming Space for Tensor Products of Linear Matroids"

@@ -16,10 +16,12 @@ A stream gives one membership bit for each labelled vector in a known tensor pro
 
 For every fixed represented matroid with largest component rank h ≥ 2, the optimal space on its t-th tensor power is Θ(t h^t) bits, including over the rationals and the reals. The proof hides a bit in two adjacent integer weights and bounds the information revealed by the unread part of the stream. For bases, independent sets and spanning sets, the minimum OBDD and ZDD sizes have logarithm Θ(t h^t).
 
+For bounded component ranks, pathwidth and branch-width both have order H. For products of circuits with largest rank R, both have order H/R even when R grows. For two circuits of smaller size s the one-pass space is Θ(s log s). Even in uniformly random edge insertion order, distinguishing a cycle of length 2s from two cycles of length s each for even s needs Ω(s log s) bits.
+
 Sublinearly many reads per address and subexponentially many repetitions preserve the exponential rate h. A stronger repeated-access bound in fixed positive characteristic uses a communication estimate for lists of complementary subspaces.
 
 Keywords
-streaming algorithms, space complexity, linear matroids, tensor products, communication complexity, binary decision diagrams, erasure patterns
+streaming algorithms, space complexity, linear matroids, tensor products, communication complexity, binary decision diagrams, erasure patterns, matroid pathwidth, graph connectivity
 
 Related work
 Cites — 10.5281/zenodo.25730014 — Publication / Preprint

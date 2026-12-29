@@ -1,0 +1,4 @@
+3 x 3 labels, H=4, 512 cuts, bw=2, pw=3
+3 x 4 labels, H=6, 4096 cuts, bw=2, pw=3
+3 x 5 labels, H=6, 32768 cuts, bw=2, pw=3
+Cube d=4: 65536 colorings and 256 projection families

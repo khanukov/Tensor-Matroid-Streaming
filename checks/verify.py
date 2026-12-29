@@ -4,7 +4,7 @@ import subprocess
 import sys
 
 BASE = Path(__file__).resolve().parent
-CURRENT = ("packing", "order", "universal", "schedule", "rectangle", "joint")
+CURRENT = ("packing", "order", "universal", "schedule", "rectangle", "joint", "width", "graph")
 SUPPORTING = ("cycles", "field", "boundary")
 LEGACY = ("tensor", "mixing")
 

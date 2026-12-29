@@ -1,6 +1,6 @@
 # Reproduction and release
 
-The responsible author is Dmitry Khanukov. The versioned inputs are the named PDF, the LaTeX source and its single-file arXiv ZIP, together with eleven Python test suites and their reference outputs.
+The responsible author is Dmitry Khanukov. The versioned inputs are the named PDF, the LaTeX source and its single-file arXiv ZIP, together with thirteen Python test suites and their reference outputs.
 
 ## Local checks
 
@@ -15,7 +15,7 @@ make verify
 | Target | What it checks |
 |---|---|
 | make check | SHA-256 manifest, source ZIP, metadata consistency, bibliography keys and local README links |
-| make test | Eleven suites compared to the tracked logs. See [coverage](checks/COVERAGE.md). |
+| make test | Thirteen suites compared to the tracked logs. See [coverage](checks/COVERAGE.md). |
 | make paper | Three passes of pdfLaTeX for each variant in a temporary directory, author metadata and agreement of the body text |
 | make verify | All three steps |
 

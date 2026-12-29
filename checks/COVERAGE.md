@@ -1,6 +1,6 @@
 # What the checks cover
 
-Run `python3 -B checks/verify.py` from the repository root with Python 3.10 or later. Each program is compared with a tracked text log. The first six use the constructions in this manuscript. The next three exercise applications and supporting identities. The last two are historical regression tests.
+Run `python3 -B checks/verify.py` from the repository root with Python 3.10 or later. Each program is compared with a tracked text log. The first eight use the constructions in this manuscript. The next three exercise applications and supporting identities. The last two are historical regression tests.
 
 ## Current constructions
 
@@ -12,6 +12,10 @@ Run `python3 -B checks/verify.py` from the repository root with Python 3.10 or l
 | [schedule_checks.py](schedule_checks.py) | §§5 and 7, Appendix C | All Boolean functions on the three-cube at three restriction sizes. Residual flag distributions on 112 fibers, exact inequalities and a separate floating-point check of rounded constants. |
 | [rectangle_checks.py](rectangle_checks.py) | §7 and Appendix A | 66,890 block matrices, left relations, fiber counts and orthogonality for 97 frequencies. Exact interpolation moments, including small sizes outside the theorem. |
 | [joint_checks.py](joint_checks.py) | §§7.3–7.4 | Joint law for a small binary center with a fixed projection. Exact enumeration of random frame transformations, 27 flag vectors and 32,768 triples of lifted addresses, including fallback. |
+| [width_checks.py](width_checks.py) | §8.1 and Appendix D | All 37,376 cuts across three small binary products, all paired-basis choices for the indicated coupling, exact minimum widths by subset dynamic programming, 65,536 four-cube colorings and 256 projection families. |
+| [graph_checks.py](graph_checks.py) | Appendix E | 8,704 graph masks for duality and the star algorithm. At three matching layers, 5,184 rank queries and 8,640 late-query suffix simulations. The four-copy construction uses two matching layers and 96 vertices, with 1,152 path and cycle queries and 288 checks of complete and partial groups of early edges. |
+
+The [graph test output](graph_checks.log) also counts 3,528 conditional tables for a prefix state holding a single parity bit and two specific cuts. Some tables leave the missing permutation ambiguous. The test checks independence of the unrevealed signs in these examples. The four-copy test checks the number and sizes of components, the degrees and the five changed addresses. These small layer counts exercise the identities outside the asymptotic range.
 
 The [joint test output](joint_checks.log) gives total variation zero for the full-rank law. A negative control replaces the compensating lift by a uniform draw on fallback. The distance then becomes 5149/172032. The small test has fallback probability 61/64. It checks the sampling identities, including the separate comparison for a deficient target, outside the asymptotic parameter range. It gives no estimate of the large-instance error.
 

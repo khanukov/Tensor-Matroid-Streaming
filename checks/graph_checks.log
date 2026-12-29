@@ -1,0 +1,6 @@
+K(3,3) binary tensor ranks and star tests: 512 masks
+K(3,4) binary tensor ranks and star tests: 4096 masks
+K(4,3) binary tensor ranks and star tests: 4096 masks
+Three matchings, k=3: 5184 queries, 8640 late-edge simulations
+Fair hidden signs: 3528 conditional tables, 72 with multiple permutations
+Four copies, maximum degree two: 1152 queries and 288 bundle checks
