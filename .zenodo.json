@@ -3,8 +3,7 @@
   "description": "Software and reference outputs accompanying Dmitry Khanukov's manuscript One-Pass Space and Decision Diagrams for Tensor Products of Vector Configurations. The archive includes Python checks of tensor-product encodings, uniform shuffles, qubit channels, communication reductions, matroid widths and decomposition-width, the manuscript, LaTeX sources and build instructions.",
   "creators": [
     {
-      "name": "Khanukov, Dmitry",
-      "orcid": "0000-0002-2693-4835"
+      "name": "Khanukov, Dmitry"
     }
   ],
   "upload_type": "software",
