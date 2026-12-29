@@ -1,0 +1,480 @@
+\documentclass[11pt,a4paper]{article}
+% For anonymous review, compile a wrapper defining \Blind before \input{main.tex}.
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,hyperref}
+\definecolor{ink}{HTML}{122E48}
+\definecolor{accent}{HTML}{00665F}
+\newcommand{\PaperTitle}{One Cycle or Two in a Random-Order Edge Stream}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+ pdftitle={\PaperTitle},pdfdisplaydoctitle=true}
+\ifdefined\Blind\hypersetup{pdfauthor={}}\else\hypersetup{pdfauthor={Dmitry Khanukov}}\fi
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{1.7pt plus .45pt}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.015}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex plus -1ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\Large\sffamily\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.2ex plus -.5ex minus -.2ex}{.85ex plus .2ex}{\normalfont\large\sffamily\bfseries\color{accent}}}
+\makeatother
+\newcommand{\F}{\mathbb K}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sub}[1]{\par\smallskip\noindent{\sffamily\bfseries #1.}\enspace\ignorespaces}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv\textnormal{:}#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\textnormal{:}#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{22mm}
+\noindent{\color{accent}\rule{12mm}{1.4pt}}\par\vspace{4mm}
+{\raggedright\color{ink}\sffamily\bfseries\fontsize{22}{26}\selectfont
+\noindent One Cycle or Two in a\\Random-Order Edge Stream\par}
+\vspace{6mm}
+\ifdefined\Blind\else
+\noindent{\sffamily\large Dmitry Khanukov}\par
+\noindent{\sffamily\small 28 December 2026}\par
+\fi
+\vspace{12mm}
+\begin{list}{}{\setlength{\leftmargin}{0pt}\setlength{\rightmargin}{8mm}
+  \setlength{\parsep}{6pt}\setlength{\itemindent}{0pt}}
+\item[] {\sffamily\bfseries\large\color{accent}Abstract}\par
+% BEGIN ABSTRACT
+A simple bipartite graph has $s$ vertices on each side, where $s$ is even. Its edges arrive once each in uniformly random order. Distinguishing a single cycle of length $2s$ from two disjoint cycles of length $s$ each requires $\Omega_\varepsilon(s\log s)$ bits in one pass for any fixed worst-case error $\varepsilon<1/2$. A component partition matches this bound. The same complexity holds for a Hamilton path versus a path and a disjoint cycle.
+
+The lower bound also allows the algorithm to choose any input-independent distribution of orders in which to inspect all potential edges, including absences. We encode a permutation in four collections of paths. Each path can be broken at a different early edge. A description of the remaining pieces lets us charge the space for predicting permutation images without assuming that the observed lengths are independent of the permutation. As an application we determine the one-pass space for the tensor product of two circuits of arbitrary lengths.
+% END ABSTRACT
+\end{list}
+\clearpage
+\pagestyle{myheadings}
+\markright{\textcolor{ink}{\sffamily\small One cycle or two in a random-order edge stream}}
+\section{A graph problem with a one-bit answer}
+How much of a permutation must an algorithm remember to tell whether a
+graph is connected? The permutation need never appear as a list. It can
+be distributed along paths in a graph in which every vertex has degree
+two. We prove that even a random arrival order can force the algorithm
+to remember information of the same order as an entire permutation.
+
+\sub{Two input models}
+The vertices are labelled. We give the algorithm both sides of the
+bipartition and the number of edges. In the \emph{random insertion model}
+each present edge of a fixed simple graph occurs once, in uniformly random
+order. In the \emph{mask model} the algorithm first draws a permutation of
+all potential bipartite edges from any distribution independent of the
+graph. It reads a bit at each position, including absences. Its random
+tape fixes both the permutation and all its transition functions.
+Position and tape are free, computation is unrestricted, and at any cut
+the state takes at most $2^S$ values. The answer is required after one
+pass with error at most $\eps<1/2$ on each promised input, averaging
+over all randomness, including the order. Write $\gamma=1-2\eps$.
+All logarithms are binary unless written $\ln$.
+
+\begin{theorem}\label{gmain}
+On a bipartite graph with $s$ vertices on each side, the optimal
+one-pass space in each model is $\Theta_\eps(s\log s)$ bits for each
+of the following problems.
+\begin{enumerate}
+\item Distinguish a Hamilton path from a path and a disjoint cycle.
+\item For even $s$, distinguish one cycle of length $2s$ from two disjoint
+cycles of length $s$ each.
+\end{enumerate}
+\end{theorem}
+The first pair has $2s-1$ edges and the second $2s$. The lower bound
+covers exact connectivity in both cases and acyclicity in the first.
+Storing a component name per vertex proves the upper bounds.
+For the lower bounds it suffices to treat masks. A uniformly random
+permutation of all potential edges induces a uniform order on the
+present edges for every fixed input. A mask algorithm can therefore
+simulate a random insertion algorithm using an extra $O(\log s)$ bits
+for the insertion index. The reduction uses the uniform permutation,
+whereas our mask lower bound allows every input-independent distribution.
+
+\sub{Proof idea}
+Place the cut early enough that a query can usually be made in the suffix.
+To hide a permutation image we then need a path with at least one edge
+before the cut. A random relabelling gives us many opportunities even
+for the worst order. Four paths implement the degree-two constraint.
+We break them at potentially different positions and describe their
+pieces from opposite ends. The descriptions reveal the suffix without
+explicitly pairing the pieces. We charge the information in their
+lengths as well as the information in the streaming state.
+
+\sub{Connectivity and stream order}
+On $N$ vertices, Sun and Woodruff~\cite[Theorems~3 and~7]{sunwood}
+proved $\Omega(N\log N)$ one-way bounds for connectivity and cycle-freeness.
+The induced streams place the two players' edge sets consecutively.
+Oostveen and van Leeuwen~\cite[Theorem~39]{oostveen} obtained
+$\Omega(N\log N)$ for one-pass connectivity even on bipartite graphs
+of maximum degree two in the adjacency-list model. Their reduction
+orders whole vertex lists, exposing each edge at both endpoints.
+Chakrabarti, Cormode and McGregor~\cite[Theorem~6.4]{ccm} proved
+$\Omega(N/r)$ for connectivity in $r$ passes over uniformly random
+edge insertions. Here each present edge occurs once. We obtain the
+additional logarithm for one pass under a two-case promise.
+
+\sub{Cycle promises}
+Gap cycle counting goes back to Verbin and Yu~\cite{vy}.
+For the one-or-many cycles problem of Assadi, Kol, Saxena and
+Yu~\cite[Problem~1 and Theorem~2]{aksy}, each party holds one perfect
+matching. Their revised theorem requires an odd number of cycles in
+the disconnected case. The distinction matters. For two cycles versus
+one, treating the matchings as bijections $\alpha,\beta$ between the
+two sides, the number of graph cycles is the number $c$ of cycles
+of $\alpha^{-1}\beta$. On $s$ points its sign is $(-1)^{s-c}$, so one
+party can send a single sign bit. Random edge order does not supply
+either matching as a unit.
+
+Chiplunkar, Kallaugher, Kapralov and Price~\cite[Theorem~4.1]{ckkp}
+study the parity of edge labels on a cycle. Assadi and
+Sundaresan~\cite[Theorem~1 and Corollary~5.2]{ngc} obtain a linear
+communication lower bound for noisy gap cycle counting and apply it
+to additive estimation of the number of components. Our two unweighted
+cases differ by one component. The permutation, bit-controlled swap and
+inverse permutation in our routing are the pattern of
+\cite[Definition~3.7]{ngc}. We give the four routes independent internal vertex assignments,
+allow distinct cuts on them, and charge the prefix state for predicting
+their common missing image. An extra path makes the two cycle lengths equal.
+The equal-cycle promise also arises in massively parallel
+computation~\cite{mpc}. Our sequential space bound gives no parallel
+round lower bound.
+
+
+
+\section{Routing a random bit}\label{routing}
+Take
+\[
+ \theta=\gamma/16,\qquad
+ h=\left\lceil\frac{\ln(32/\gamma)}{\theta}\right\rceil,\qquad
+ k=\lfloor s/(8(h+1))\rfloor .
+\]
+Take $s$ sufficiently large in terms of $\eps$ and $k\ge2$.
+Draw one uniform permutation $\pi$ of $[k]$ and independent fair bits
+$B_1,\ldots,B_k$. All input choices are independent of the tape.
+
+\sub{Four copies}
+Construct four disjoint collections $P_0,P_1,Q_0,Q_1$ of paths.
+Each collection has layers $0,\ldots,2h$ with $k$ vertices per layer,
+starting on the left and alternating sides. The route from source $i$
+in layer zero ends at terminal $\pi(i)$ in layer $2h$. In each internal
+layer independently assign the $k$ source indices to the $k$ vertices
+by a uniform bijection. Do this independently in the four collections.
+Connect consecutive vertices of each route. Only the permutation of the
+endpoints is shared. Each join below uses a fresh right vertex of degree
+two between two left vertices.
+
+\sub{Routing and the query}
+For every $j$ and $b\in\{0,1\}$ join terminal $j$ of $P_b$ to terminal
+$j$ of $Q_{b\oplus B_j}$. The intervening right vertex is indexed by
+$(j,b)$ independently of $B_j$. Write $p_{i,b},q_{i,b}$ for starts in
+the respective copies. Following a path through the two copies takes
+$p_{i,b}$ to $q_{i,b\oplus B_{\pi(i)}}$, because the other copy implements the inverse endpoint permutation $\pi^{-1}$ when traversed backwards.
+
+Join $q_{i,0}$ to $q_{i,1}$ for each $i$, and $p_{i,1}$ to $p_{i+1,0}$
+for $i<k$. The resulting path runs from $p_{1,0}$ to $p_{k,1}$, using
+$4(h+1)k$ left and $4hk+2k+k+(k-1)$ right vertices.
+Reserve a separate alternating path $P_*$ with
+$u=\lfloor s/2\rfloor-2(h+1)$ vertices on each side and endpoints
+$L_*,R_*$ on the left and right. For large $s$, $u\ge1$ and
+$4(h+1)k+u\le s$. Extend the main path at $p_{1,0}$ by all unused
+vertices starting on the right and alternating. It ends on the right
+since there is one more unused right vertex. For the cycle problem only,
+add an edge from this end to $p_{k,1}$. This is the reference graph,
+which may be off the promise. Independently relabel each side uniformly.
+
+For query $i<k$, let $a_i$ and $c_i$ be the right joining vertices between
+the two $q$ starts and between the consecutive $p$ starts, respectively.
+Delete the edges $q_{i,1}a_i,p_{i,1}c_i$ and add
+$a_iL_*,R_*p_{i,1},q_{i,1}c_i$. The new connections are
+\[
+ q_{i,0}\ \text{through }a_i\text{ and } P_*\ \text{to}\ p_{i,1},
+ \qquad q_{i,1}\ \text{through }c_i\ \text{to}\ p_{i+1,0}.
+\]
+If $B_{\pi(i)}=0$ the segment still goes from $p_{i,0}$ to $p_{i+1,0}$
+through both routes and now includes $P_*$. If $B_{\pi(i)}=1$ the route
+from $p_{i,1}$ to $q_{i,0}$ closes into a cycle with $P_*$, leaving the
+other route in the main component. The separate cycle has $2(h+1)+u$
+left vertices from the two matching chains and $P_*$, and as many right
+vertices. Its length is exactly $s$ for even $s$. Thus in both problems
+we score $Y_i=+1$ for two components and $Y_i=-1$ for one. The number of edges is $2s-1$ for
+the path problem and $2s$ for the cycle problem, independently of the bit.
+
+
+
+\section{What a prefix has to remember}\label{missing}
+Let $A$ contain the tape and both uniform relabellings. These give the
+positions of layer vertices, without specifying the internal bijections
+or $\pi$. The first $\lceil\theta s^2\rceil$ potential edges are early
+and all others are late. Write $W$ for the state on this prefix of the
+reference mask, extending transitions arbitrarily off the promise.
+Always initialize with the promised edge count of the queried graph
+($2s-1$ or $2s$), even on the reference prefix.
+The following auxiliary information goes to a decoder, which need not
+itself be a streaming algorithm.
+
+\begin{lemma}[Breaking the routes]\label{breaks}
+Call source $i$ hidden if each of its four routes has an early edge
+among steps $1,3,\ldots,2h-1$. Write $G$ for the set of hidden sources.
+Then for every $i$,
+\[
+ \Pr[i\notin G]\le 4(1-\theta)^h+\frac{8\binom h2}{s}.
+\]
+\end{lemma}
+\begin{proof}
+Fix the tape, permutation and internal bijections. Within one route
+the $h$ edges in question have distinct endpoints on each side.
+After relabelling their law is that of $h$ independent uniform potential
+edges conditioned on this distinctness. The probability that distinctness
+fails before conditioning is at most $2\binom h2/s$, which bounds the
+change in any event probability. Before conditioning the chance of
+missing the prefix is at most $(1-\theta)^h$. Apply a union bound across
+the four routes. No independence between the four events is needed.
+\end{proof}
+
+\sub{A description of the late edges}
+Let $\mathcal L$ consist of the following lists. For $i\notin G$, list
+the four entire routes in source order, including their terminal index.
+For $i\in G$, cut each route at its first early odd step. List all pieces
+before the deleted edges by source, and all pieces after them by terminal,
+in separate arrays for each copy. Include the layer of every cut at
+both ends. The lists specify $G$ and all late matching edges, since
+every omitted edge is early. They involve no terminal bits. The source
+and terminal arrays can be correlated, for instance through the lengths
+of pieces. We will bound their information cost explicitly.
+
+Let $T$ contain the terminal indices for which all four addresses
+depending on $B_j$ are late. These are the two possible edges from
+each of the two joining vertices to the $Q$ terminals. This set is
+determined by $A$. Put
+\[
+ Z=(A,\mathcal L,W,(B_j)_{j\notin T}),\qquad
+ p_i=\max_j\Pr[\pi(i)=j\mid Z].
+\]
+\begin{lemma}[Predicting a missing image]\label{pred}
+If $8\binom h2/s+9/s^2\le\gamma/8$, then
+\[
+             \sum_{i=1}^{k-1}\E[\ind_{\{i\in G\}}p_i]
+                    \ge k(\gamma/12)^2 .
+\]
+\end{lemma}
+\begin{proof}
+Given $Z$ and the bits in $T$, a decoder can try any query $i<k$.
+Set its score $Y_i=0$ if any of the five changed addresses is early.
+Otherwise the reference state is valid for the queried prefix, and the
+lists, bits and relabellings suffice to simulate the queried suffix.
+Use the scores $+1,-1$ from Section~\ref{routing}. Put $\xi_j=2B_j-1$.
+
+Each queried input is independent of the tape. The expected correlation
+of the actual algorithm with $\xi_{\pi(i)}$ is at least $\gamma$.
+For a fixed structural edge the probability of being early is at most
+$\theta+1/s^2$ by uniform relabelling. Setting a score to zero or
+discarding a sample costs at most one in correlation on that event.
+Thus for each $i<k$,
+\begin{align*}
+ \E[\ind_{\{i\in G\}}\ind_{\{\pi(i)\in T\}}Y_i\xi_{\pi(i)}]
+ &\ge\gamma-9(\theta+1/s^2)-4(1-\theta)^h-8\binom h2/s\\
+ &\ge 3\gamma/16 .
+\end{align*}
+The nine addresses consist of five for the query and four for the
+terminal. The relabelling bound applies after fixing the abstract graph,
+including the terminal index.
+
+Given $Z$, the remaining signs are independent fair signs and independent
+of $\pi$. In fact even after fixing $\pi$ and the internal bijections,
+the reference prefix uses none of these signs. With
+$q_j=\Pr[\pi(i)=j\mid Z]$, the conditional expectation without the
+$G$ indicator is
+\[
+ \E\left[Y_i\sum_{j\in T}q_j\xi_j\,\middle|\,Z\right]
+ \le\sqrt{\sum_{j\in T}q_j^2}\le\sqrt{p_i}.
+\]
+Here $Y_i$ is a function of $Z$ and the remaining signs. The event $i\in G$
+is known from the lists. Summing and using Cauchy--Schwarz gives the
+claim since $(k-1)3\gamma/16\ge k\gamma/12$.
+\end{proof}
+
+\sub{Charging only correctly predicted images}
+A split position can carry information about the very permutation we
+hope to hide. The following count pays for those positions explicitly.
+
+\begin{lemma}[Description cost]\label{coding}
+Let $F$ consist of the hidden $i<k$ for which a most probable image
+given $Z$ equals the true $\pi(i)$, breaking ties by the smallest index.
+Put $\beta=\E |F|/k$. With $e$ the base of natural logarithms,
+\[
+ S\ge \beta k\log\!\left(\frac{\beta^2 k}{e^2 h^8}\right).
+\]
+\end{lemma}
+\begin{proof}
+Condition only on $A$ and the bits outside $T$. There are
+$N=4(2h-1)$ independent uniform internal bijections. Together with
+$\pi$ they have entropy $(N+1)\log(k!)$. We describe them losslessly
+by the following data.
+\begin{enumerate}
+\item Send $W$ and the set $F$. The entropy is at most $S+kH_2(\beta)$
+since $H(F\mid A,(B_j)_{j\notin T})\le H(F)\le kH_2(\beta)$ by
+subadditivity and concavity of binary entropy.
+\item Given $F$ of size $r$, send $\pi$ on its complement in $[k]$.
+There are $k!/r!$ possibilities, and the set of remaining terminals is
+now known. For each copy send the cut depths on $F$ in source order
+and again in remaining-terminal order. There are at most $h^{8r}$
+possibilities in total since a cut is at an odd step.
+\item For each internal layer in each copy send one bijection of slots
+to vertices. Sources outside $F$ name their slots throughout. For
+sources in $F$, a slot strictly before the cut step is named by source
+and one at or after the cut step by terminal. The depth arrays determine
+these two sets of names without specifying the missing pairs. Their
+combined size is $r$ at every layer, since the two arrays have the
+same multiset of cut depths. Use different tags for the two types of
+names. There are exactly $k$ slots, hence at most $k!$ choices per layer.
+\end{enumerate}
+These data recover $\mathcal L$. Outside $F$ the decoder knows entire
+routes and can apply the original rule for listing or splitting them.
+Inside $F$ it knows each of the two pieces up to the cut, which is all
+the rule requires. It can now form $Z$ and compute the fixed predictors.
+They recover the missing images by the definition of $F$. Joining the
+pieces recovers every internal bijection. This reconstruction does not
+use the unreported signs.
+
+The chain rule and the support sizes above imply
+\[
+ S\ge \E\log(|F|!)-kH_2(\beta)-8\beta k\log h .
+\]
+Use $\log(r!)\ge r\log(r/e)$, convexity of $r\log r$ with $0\log0=0$,
+and $H_2(\beta)\le\beta\log(e/\beta)$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{gmain}]
+By Lemma~\ref{pred}, $\beta\ge\beta_0=(\gamma/12)^2$ since membership
+in $G$ is known from $Z$. Lemma~\ref{coding} yields
+\[
+ S\ge\beta_0 k\left[\log\!\left(\frac{\beta_0^2 k}{e^2h^8}\right)\right]_+,
+ \qquad [x]_+=\max\{x,0\}.
+\]
+For fixed error $h$ is constant and $k=\Theta_\eps(s)$. This proves
+the mask lower bound and the reduction in Section~1 completes the proof.
+\end{proof}
+
+\sub{Scale of the bound}
+The leading coefficient in this estimate for $s\log s$ is
+$\beta_0/(8(h+1))$. At error $1/3$ we have $h=220$ and $440$ edges per
+route. The finite estimate still becomes positive only at a large
+threshold. The reduction in depth comes from charging two descriptions
+of the cut positions. Requiring the four routes to break at the same
+step would give only $\theta^4$ per opportunity under independent
+sampling, compared with $\theta$ for a single route.
+
+\section{Two circuits of growing ranks}
+Write $C_m$ for a circuit of size $m$. A representation of it is unique
+up to scaling the vectors and changing basis. Over any field the vector
+configuration $C_m\otimes C_n$ represents the dual of the graphic matroid
+of $K_{m,n}$, also called the cographic matroid \cite{fu}. To see this,
+rescale each circuit to a basis and the negative sum of its elements.
+The row space of the matrix with these columns is the space of
+vectors with sum zero. The row space of the tensor product consists
+of the arrays with zero row and column sums, as is seen by freely
+specifying the upper left $(m-1)$-by-$(n-1)$ subarray. It is the
+flow space with edges oriented from left to right, the orthogonal
+complement of the incidence row space.
+
+\begin{cor}\label{circuits}
+Let $m,n\ge3$, $s=\min(m,n)$ and $D=(m-1)(n-1)$. In the mask model the
+optimal one-pass space for testing independence, spanning or being a
+basis in $C_m\otimes C_n$ is $\Theta_\eps(s\log s)$ bits as $s$ grows.
+The lower bound holds at size $D$ with rank $D$ or $D-1$.
+\end{cor}
+\begin{proof}
+For the selected set $U$ put $F=E(K_{m,n})\setminus U$, now denoting
+the graph of missing entries, including isolated vertices. By duality
+$\operatorname{rank} U=|U|+1-c(F)$, with $c$ the component count.
+The respective graph tests are connectivity, absence of cycles and
+being a tree. Take the path promise of Theorem~\ref{gmain} on a fixed
+$s$-by-$s$ subgraph and attach all extra vertices as leaves to a
+fixed vertex of the opposite side. In both cases $|F|=m+n-1$, and
+all extra bits are public. Deleting these positions from any mask
+order leaves an input-independent order on the smaller graph.
+
+For the upper bound, read one star of the larger side at a time. Store
+the partition of the smaller side into components, the first neighbor
+of the current star, and flags for empty stars and cycles. For each
+later neighbor merge its class with the first neighbor's class,
+flagging a cycle if they already coincide. Connectivity means that
+no star was empty and one class remains. Storing a name in $[s]$ per
+vertex of the smaller side gives the stated space.
+\end{proof}
+
+\section*{Scope and verification}
+The argument concerns one pass in the two specified models. It makes
+no claim about adaptive inspection of a membership mask. The companion
+tensor manuscript treats bounded local ranks. Neither proof uses the
+other as a premise. The construction here revises the graph appendix of
+an earlier combined manuscript. Finite tests cover the routing and reconstruction
+on small instances. The general bounds are proved in the text.
+
+\section*{AI methodology}
+ChatGPT and Codex assisted in developing the constructions and proofs,
+checking prior work, drafting and revising the text, and writing and
+running finite checks. Separate model runs examined earlier arguments.
+The author is responsible for the manuscript. No formal verification
+or external peer review is claimed.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{aksy}
+S. Assadi, G. Kol, R. R. Saxena and H. Yu.
+Multi-pass graph streaming lower bounds for cycle counting, MAX-CUT, matching size, and other problems.
+\emph{FOCS} (2020). \doi{10.1109/FOCS46700.2020.00041}.
+We use the corrected statement in \ax{2009.03038v2}.
+
+\bibitem{ngc}
+S. Assadi and J. Sundaresan.
+(Noisy) gap cycle counting strikes back: Random order streaming lower bounds for connected components and beyond.
+\emph{STOC} (2023). \doi{10.1145/3564246.3585192}.
+Numbering follows \ax{2305.11053v1}.
+
+\bibitem{ccm}
+A. Chakrabarti, G. Cormode and A. McGregor.
+Robust lower bounds for communication and stream computation.
+\emph{Theory of Computing} 12(10) (2016), 1--35. \doi{10.4086/toc.2016.v012a010}.
+
+\bibitem{ckkp}
+A. Chiplunkar, J. Kallaugher, M. Kapralov and E. Price.
+Factorial lower bounds for (almost) random order streams.
+\emph{FOCS} (2022). \doi{10.1109/FOCS54457.2022.00053}.
+Numbering follows \ax{2110.10091v3}.
+
+\bibitem{mpc}
+M. Ghaffari, F. Kuhn and J. Uitto.
+Conditional hardness results for massively parallel computation from distributed lower bounds.
+\emph{FOCS} (2019), 1650--1663. \doi{10.1109/FOCS.2019.00097}.
+
+\bibitem{oostveen}
+J. J. Oostveen and E. J. van Leeuwen.
+Parameterized complexity of streaming diameter and connectivity problems.
+\emph{Algorithmica} 86 (2024), 2885--2928. \doi{10.1007/s00453-024-01246-z}.
+Numbering follows \ax{2207.04872v2}.
+
+\bibitem{sunwood}
+X. Sun and D. P. Woodruff.
+Tight bounds for graph problems in insertion streams.
+\emph{APPROX/RANDOM} (2015), 435--448. \doi{10.4230/LIPIcs.APPROX-RANDOM.2015.435}.
+
+\bibitem{vy}
+E. Verbin and W. Yu.
+The streaming complexity of cycle counting, sorting by reversals, and other problems.
+\emph{SODA} (2011), 11--25. \doi{10.1137/1.9781611973082.2}.
+\bibitem{fu}
+H. Fu, Y. Ma and S. Wang. Represented tensor products of binary matroids. \ax{2609.29227}, 2026.
+
+\end{thebibliography}
+\end{document}

@@ -41,8 +41,8 @@ def rank(matrix, prime):
 def logical_matrix(shares, t, query):
     """Build binary equations directly. Columns are ordered y, z, v, u."""
     m, k = len(shares), len(shares[0])
-    w = (t - 1) // 2
-    assert t % 2 == 1 and m % t == 0
+    w = t // 2
+    assert t % 2 == 0 and m % t == 0
     n = m + k + 2 * w
     rows = []
 
@@ -69,9 +69,16 @@ def logical_matrix(shares, t, query):
     return rows
 
 
-def lift(rows, mask):
-    """Keep every row even if two binary values coincide (distinct markers)."""
-    return [[1, *mask]] + [[1, *(x ^ b for x, b in zip(r, mask))] for r in rows]
+def lift(rows, mask, rng):
+    first = [1, 0, *mask]
+    out = [first, [1-x for x in first]]
+    for r in rows:
+        candidate = [1, 0, *(x ^ b for x, b in zip(r, mask))]
+        if rng.randrange(2):
+            candidate = [1-x for x in candidate]
+        out.append(candidate)
+    assert len(set(map(tuple, out))) == len(out)
+    return out
 
 
 def rank_checks():
@@ -82,18 +89,18 @@ def rank_checks():
 
     def check(shares, t, query, masks):
         nonlocal cases
-        w = (t - 1) // 2
+        w = t // 2
         expected = 0
         if query is not None:
             i, j = query
             bit = sum(row[j] for row in shares[i*t:(i+1)*t]) - w
-            assert bit in (0, 1)
-            expected = 1 - bit
+            assert bit in (-1, 0, 1)
+            expected = 1 - abs(bit)
         rows = logical_matrix(shares, t, query)
         candidates = [rows]
         for b in masks:
             assert len(b) == len(rows)
-            candidates.append(lift(rows, b))
+            candidates.append(lift(rows, b, rng))
         for a in candidates:
             assert len(a) == len(a[0])
             for p in fields:
@@ -102,18 +109,18 @@ def rank_checks():
                 totals[actual] += 1
             cases += 1
 
-    # All one-bit inputs, share choices and common XOR masks for t=1 and 3.
-    for t in (1, 3):
+    # All one-bit inputs and share choices at t=4, with sampled row complements.
+    for t in (4,):
         for v in legal(t):
             for query in (None, (0, 0)):
-                check([[x] for x in v], t, query, product((0, 1), repeat=2*t))
+                check([[x] for x in v], t, query, [tuple(rng.randrange(2) for _ in range(2*t+1)) for _ in range(18)])
     # Vary the test location, sharing, masks, dimensions and characteristic.
-    # In particular w=3 for t=7 and w=5 for t=11.
-    for t in (3, 5, 7, 11):
+
+    for t in (4, 6, 8, 10):
         pool = list(legal(t))
         for _ in range(4):
             m, k = 2, 3
-            n = m*t + k + t - 1
+            n = m*t + k + t
             shares = []
             for i in range(m):
                 cols = [rng.choice(pool) for _ in range(k)]
@@ -126,34 +133,40 @@ def rank_checks():
 
 
 def legal(t):
-    """The two Hamming layers have equal size, so uniform words are fair."""
-    w = (t - 1) // 2
-    return (x for x in product((0, 1), repeat=t) if sum(x) in (w, w + 1))
+    w = t // 2
+    return (x for x in product((0, 1), repeat=t) if abs(sum(x)-w) <= 1)
+
+
+def word_probability(x):
+    d = len(x)
+    return F(1, (2 if sum(x) == d//2 else 4)*comb(d, sum(x)))
 
 
 def posterior_checks():
-    subsets = outcomes = pairs = 0
-    for t in (1, 3, 5, 7, 9):
-        w = (t - 1) // 2
-        words = list(legal(t))
-        assert len(words) == 2 * comb(t, w)
+    pairs = masks = observations = 0
+    for t in (4, 6, 8):
+        w = t//2
+        words = [(x, word_probability(x)) for x in legal(t)]
         for mask in range(1 << t):
             e = mask.bit_count()
             keep = [i for i in range(t) if not (mask >> i) & 1]
-            counts = defaultdict(lambda: [0, 0])
-            for x in words:
-                counts[tuple(x[i] for i in keep)][sum(x) - w] += 1
-            squared = F(0)
-            for y, (n0, n1) in counts.items():
-                bias = F(n1 - n0, n1 + n0)
-                assert bias == F(2 * sum(y) - (t - e), e + 1)
-                squared += (n1 + n0) * bias**2
-            assert squared / len(words) == F(t - e, t * (e + 1))
-            subsets += 1
-            outcomes += len(counts)
+            counts = defaultdict(lambda: [F(0), F(0)])
+            for x, prob in words:
+                counts[tuple(x[i] for i in keep)][abs(sum(x)-w)] += 2*prob
+            assert [sum(v[b] for v in counts.values()) for b in range(2)] == [1, 1]
+            tv = sum(max(0, p-q) for p, q in counts.values())
+            assert tv <= F(2*(t-e), t*(e+2))
+            for y, (p, q) in counts.items():
+                if p:
+                    a = w-sum(y)
+                    ratio = F(w+1, 2*w)*(F(a, e-a+1)+F(e-a, a+1))
+                    assert q == ratio*p
+                    assert ratio >= F((w+1)*e, w*(e+2))
             pairs += len(words)
-    print(f"posterior: {subsets} erasure sets, {pairs} word/set pairs, "
-          f"{outcomes} observed strings")
+            masks += 1
+            observations += len(counts)
+    print(f"posterior: {masks} erasure sets, {pairs} word/set pairs, "
+          f"{observations} observed strings")
 
 
 def channel_checks():
@@ -161,7 +174,7 @@ def channel_checks():
     # or observed together with an extra suffix label sampled given its value.
     # Degenerate and asymmetric probabilities are intentional.
     rates = [(F(1, 5), F(4, 5)), (F(2, 3), F(1, 6)),
-             (F(0), F(3, 4)), (F(1), F(1)), (F(1), F(1, 2))]
+             (F(0), F(3, 4)), (F(1), F(1)), (F(1), F(1, 2)), (F(0), F(0))]
     t = len(rates)
     common = [min(row) for row in rates]
     channel = {}
@@ -195,17 +208,12 @@ def channel_checks():
                 laws.append([(a, p) for a, p in d.items() if p])
             for outcome in product(*laws):
                 obs, ps = zip(*outcome)
-                law[obs][sum(x) - (t - 1)//2] += prod(ps) / len(words)
+                law[obs][abs(sum(x) - t//2)] += prod(ps)*word_probability(x)
         assert sum(a+b for a, b in law.values()) == 1
         return sum((a-b)**2 / (a+b) for a, b in law.values())
 
     ideal, actual = posterior_square(True), posterior_square(False)
-    expected = F(0)
-    for mask in range(1 << t):
-        e = mask.bit_count()
-        mass = prod(q if mask >> i & 1 else 1-q for i, q in enumerate(common))
-        expected += mass * F(t - e, t * (e + 1))
-    assert ideal == expected and 0 < actual < ideal < 1
+    assert 0 < actual < ideal < 1
     # A negative control: conditioning on an asymmetric erasure event
     # without first passing to the common erasure channel leaks information.
     assert rates[0][1] / sum(rates[0]) == F(4, 5)

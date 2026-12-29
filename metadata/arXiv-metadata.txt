@@ -1,20 +1,18 @@
 Title
-Connectivity Determines Streaming Space for Tensor Products of Linear Matroids
+One-Pass Space and Decision Diagrams for Tensor Products of Vector Configurations
 
 Authors
 Dmitry Khanukov
 
 Abstract
-A stream gives one membership bit for each labelled vector in a known tensor product. We ask whether the chosen vectors form a basis. Let $H$ be the product of the largest component ranks of the factors. Over any field, with bounded component ranks, every randomized one-pass test needs $\Omega(H\log(2H))$ bits, counting a constant overhead. The order can have any distribution independent of the input. The bound holds even at a prescribed size with a rank gap of one. It is tight when the number of directions per component is bounded.
+A known vector configuration is a tensor product of labelled factors over any field. A stream gives one bit for each label, specifying a subset. How much memory is needed to test whether it is a basis? We allow any input-independent distribution of orders and unrestricted computation. Equivalently, the randomized algorithm is a distribution over nonuniform oblivious read-once branching programs.
 
-For every fixed represented matroid with largest component rank $h\ge2$, the optimal space on its $t$th tensor power is therefore $\Theta(t h^t)$ bits, including over the rationals and the reals. For bases, independent sets and spanning sets, the minimum size of an ordered binary decision diagram or a zero-suppressed decision diagram is $2^{\Theta(t h^t)}$. The proof hides a bit in two adjacent integer weights. A random change of binary row labels lets us bound what the unread part of the stream reveals about the bit.
+Let $H$ be the product of the largest component ranks of the factors. For bounded component ranks and growing $H$, the one-pass lower bound is $\Omega(H\log H)$ bits, even for a prescribed size and rank gap one. A deterministic order matches it when each component has a bounded number of directions. The extra logarithm comes from encoding an entire binary row at a selected address and bounding what the unread part of the mask reveals.
 
-The pathwidth and branch-width are both of order $H$ for bounded component ranks. For products of circuits with largest rank $R$ they are of order $H/R$, even when $R$ grows. For two circuits with smaller size $s$ we prove a tight one-pass bound of $\Theta(s\log s)$ via bipartite graph connectivity. Even in uniformly random edge insertion order, distinguishing one cycle of length $2s$ from two cycles of length $s$ each for even $s$ needs $\Omega(s\log s)$ bits.
-
-We also study repeated access. Over every field, sublinearly many reads per address and subexponentially many repetitions preserve the exponential rate $h$. In fixed positive characteristic we recover the full logarithmic factor for bounded read multiplicity using a communication bound for lists of complementary subspaces.
+For every fixed represented matroid with largest component rank $h\ge2$, its $t$th tensor power therefore needs $\Theta(t h^t)$ bits, including over the rationals and reals. The minimum size of an ordered binary decision diagram or a zero-suppressed decision diagram for bases, independent sets or spanning sets is $2^{\Theta(t h^t)}$. Both pathwidth and branch-width have order $h^t$. We also give bounds for repeated reads, recovering the logarithmic factor in fixed positive characteristic at bounded read multiplicity.
 
 Comments
-29 pages including five appendices. The paper includes an AI methodology statement.
+28 pages including four appendices. The paper includes an AI methodology statement.
 
 Suggested primary category
 cs.CC

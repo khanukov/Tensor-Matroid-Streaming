@@ -8,21 +8,21 @@ import subprocess
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-PAPER = ROOT / "paper"
-BUILD = ROOT / "build"
 
 
-def main():
-    BUILD.mkdir(exist_ok=True)
+def build(folder, archive, output):
+    PAPER = ROOT / folder
+    BUILD = ROOT / "build" / output
+    BUILD.mkdir(exist_ok=True, parents=True)
     env = dict(os.environ, SOURCE_DATE_EPOCH="1798502400", LC_ALL="C")
     with TemporaryDirectory(dir=BUILD) as tmp:
         base = Path(tmp)
-        with zipfile.ZipFile(PAPER / "Connectivity-arXiv.zip") as z:
+        with zipfile.ZipFile(PAPER / archive) as z:
             if z.namelist() != ["main.tex"]:
                 raise SystemExit("Expected one main.tex in source archive")
             source = z.read("main.tex")
         if source != (PAPER / "main.tex").read_bytes():
-            raise SystemExit("Archive and paper/main.tex disagree")
+            raise SystemExit("Archive and main.tex disagree")
         (base / "main.tex").write_bytes(source)
         shutil.copyfile(PAPER / "blind.tex", base / "blind.tex")
         texts = []
@@ -54,7 +54,7 @@ def main():
             if ("Dmitry Khanukov" in cover) != bool(author) or "??" in body:
                 raise SystemExit("Check the byline or unresolved references")
             texts.append(body)
-            print(f"{stem}.pdf built ({pages} pages)")
+            print(f"{folder}/{stem}.pdf built ({pages} pages)")
         if not texts[0] or texts[0] != texts[1]:
             raise SystemExit("Named and anonymous bodies differ")
         for stem in ("main", "blind"):
@@ -63,4 +63,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    build("paper", "Connectivity-arXiv.zip", "")
+    build("graph", "One-Cycle-or-Two-arXiv.zip", "graph")

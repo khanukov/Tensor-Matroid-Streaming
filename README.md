@@ -1,76 +1,38 @@
-# Connectivity Determines Streaming Space for Tensor Products of Linear Matroids
+# Tensor Matroid Streaming
 
-**[Dmitry Khanukov](https://orcid.org/0000-0002-2693-4835)** · Manuscript of 28 December 2026 · 29 pages
+Research manuscripts by **Dmitry Khanukov**. Each has its own proof, source archive and citation.
 
-[Read the paper](paper/Connectivity-All-Fields.pdf) · [LaTeX source](paper/main.tex) · [arXiv source archive](paper/Connectivity-arXiv.zip) · [Cite](paper/cite-this-work.bib) · [Reproduce the checks](checks/COVERAGE.md)
+## One-Pass Space and Decision Diagrams for Tensor Products of Vector Configurations
 
-A stream contains one bit for each vector in a known tensor product. A one selects the vector. How much memory is needed to decide whether the selected vectors form a basis?
+[Paper · 28 pages](paper/Connectivity-All-Fields.pdf) · [LaTeX](paper/main.tex) · [Source ZIP](paper/Connectivity-arXiv.zip) · [BibTeX](paper/cite-this-work.bib) · [Submission metadata](metadata/arXiv-metadata.txt)
 
-For a fixed represented matroid whose largest connected component has rank $h\ge 2$, the optimal one-pass space on its $t$-th tensor power is
+Fix a vector configuration over any field. A bit at each label of its $t$-fold tensor power selects a subset. How much memory does a one-pass algorithm need to recognize a basis? If the largest connected component has rank $h\ge 2$, the optimal answer is **$\Theta(t h^t)$ bits**. For example, taking a direct sum of two triangles before forming powers doubles the local rank but leaves the exponential base at two.
 
-$$
-\Theta(t h^t) \quad \text{bits}.
-$$
+The entire representation is given for free. The input is the membership mask, including absences. A random tape fixes the order independently of the mask. This gives a distribution over nonuniform oblivious read-once branching programs. The lower bound holds for every such distribution, even at prescribed size and rank gap one. The upper bound uses a chosen deterministic order.
 
-This holds over **any field**. For example, a five-element circuit and a direct sum of two three-element circuits both have rank four. The optimal costs for their tensor powers are respectively $\Theta(t4^t)$ and $\Theta(t2^t)$.
+| Where to read | Result and hypotheses |
+|---|---|
+| Theorem 1 and §§2–5 | With bounded component ranks, $H$ the product of the largest component ranks and $H$ growing, one pass needs $\Omega(H\log H)$ bits. A bounded number of directions per component suffices for a matching upper bound. |
+| §8 | For a fixed factor, the minimum log-size of OBDDs and ZDDs for bases, independent sets and spanning sets is $\Theta(t h^t)$. Both matroid widths have order $h^t$. |
+| Theorem 2 and §§6–7 | For fixed numbers of reads and passes the lower bound is $\Omega(H)$ over any field and $\Omega(H\log H)$ in fixed positive characteristic. Over a finite field of order $Q$, $2D$ passes suffice with $O_\varepsilon(D\log Q)$ bits for fixed positive error and dimension $D$. |
+| §8 and Appendix D | For products of circuits with largest rank $R$, pathwidth and branch-width have order $H/R$. Appendix D gives a separate deterministic lower bound when ranks grow. |
 
-## Results and assumptions
+**Proof guide.** Sections 2–5 prove the one-pass result independently of the communication appendix. A single selected address encodes a binary row. The four lemmas in §5 track how much of that row remains hidden from the suffix. Symmetric weights and random row complements improve the estimates. In the rank-two one-pass example with error $1/3$, the proof gives $S\ge 2^{-79}D_0t$ for $t\ge120000$ remaining factors of product rank $D_0$. Appendix C concerns a different, repeated-read example.
 
-Let $H$ be the product of the largest component ranks of the factors. Theorems 1 and 2 assume a common constant bound on component ranks. The width theorem and the two-circuit result allow growing ranks. The test has worst-case error below one half by a fixed constant.
+The bounds are asymptotic. We do not characterize arbitrary growing component ranks or unbounded direction counts, prove that an exponential penalty in read multiplicity is necessary, or cover adaptive orders. The logarithmic gap for repeated reads in characteristic zero remains open.
 
-| Result | Claim | Where to read |
-|---|---|---|
-| One pass | $S+1=\Omega(H\log(2H))$ even for a rank gap of one at fixed size. A deterministic order matches this when each component has a bounded number of directions. | Theorem 1, sections 2–5 |
-| Repeated reads | $p(S+1)=\Omega(H/(16^q q^{b_R}))$ over any field. The paper proves a stronger bound in fixed positive characteristic in the range of Theorem 2. | Sections 6–7 and Appendix A |
-| Tensor powers | The exponential space growth rate remains $h$ for sublinear read multiplicity and subexponentially many repetitions. | Corollary 5 |
-| Applications | Ordered decision diagrams, zero-suppressed diagrams and top cycles in complete colorful complexes. | Section 8 and Appendix B |
+## One Cycle or Two in a Random-Order Edge Stream
 
-## Growing ranks
+[Companion note · 7 pages](graph/One-Cycle-or-Two.pdf) · [LaTeX](graph/main.tex) · [Source ZIP](graph/One-Cycle-or-Two-arXiv.zip) · [BibTeX](graph/cite-this-work.bib) · [Submission metadata](graph/arXiv-metadata.txt)
 
-Write $R$ for the largest local component rank and $m$ for the number of factors with component rank at least two.
+For a simple bipartite graph with $s$ vertices per side and even $s$, distinguishing one cycle of length $2s$ from two cycles of length $s$ takes **$\Theta_\varepsilon(s\log s)$ bits** in one uniformly random stream of the present edges. A second promise distinguishes a Hamilton path from a path and a disjoint cycle. The note proves a membership-mask bound first and gives the reduction to uniformly random edge insertions. It also treats two growing circuit factors.
 
-| Regime | Result | Proof |
-|---|---|---|
-| Arbitrary ranks, $R\ge 2$ | $\frac{4H}{9(2R-1)}\le\operatorname{bw}\le\operatorname{pw}\le H$. Both widths are $\Theta(H/R)$ for products of circuits of rank at least two. | Theorem 7 |
-| Deterministic algorithms in a fixed order | $S+1=\Omega(H/R+Hm/R^3)$ at fixed size. The unit-defect strengthening has an additional size threshold on $m$. | Proposition 8, Appendix D |
-| Two circuits, smaller size $s$ | $\Theta_\varepsilon(s\log s)$ bits in one pass, even for a rank gap of one at fixed size. | Theorem 12, Appendix E |
+Each of four routes can break at a different early edge. The proof explicitly charges the information in the break positions. At error $1/3$ it uses 440 edges per route. The finite lower bound still needs a very large graph.
 
-**A graph consequence.** On two given sides of even size $s$ each, distinguishing one cycle of length $2s$ from two disjoint cycles of length $s$ each requires $\Theta_\varepsilon(s\log s)$ bits in one pass. Corollary 13 covers both a mask of the potential edges and a uniformly random insertion stream of only the present edges. The same bound holds for a Hamilton path versus a path and a disjoint cycle. These are sequential streaming results. They do not resolve the parallel round complexity of the cycle problem.
+## Reproduce and cite
 
-The randomized mask lower bounds cover every distribution of orders independent of the input. The upper bound chooses the order. A word with at most $q$ visits per address is repeated $p$ times. The model allows unrestricted computation and does not cover adaptive addressing.
+Run **make verify** with the dependencies in [BUILD.md](BUILD.md). The targets check [SHA-256 digests](SHA256SUMS), compare fifteen finite suites with reference logs and build named and anonymous copies of both manuscripts. [Coverage and limitations](checks/COVERAGE.md) distinguishes current checks from historical examples. Both papers disclose AI assistance. No proof-assistant verification or independent peer review is claimed.
 
-## Reading guide
+Use the BibTeX link for the result you cite. [CITATION.cff](CITATION.cff) gives the main citation. The [prior preprint on Reed–Muller and Grassmann codes](https://doi.org/10.5281/zenodo.25730014) and [its software](https://doi.org/10.5281/zenodo.25722651) have separate identifiers.
 
-- **Randomized one pass, pages 2–10.** A disjointness reduction gives a baseline of $\Omega(H)$. Section 5 encodes a whole row per selected address, gaining the logarithmic factor. The proof does not require Appendix A.
-- **Decision diagrams, pages 10–11 and 16.** Section 5.4 counts distinguishable prefixes at one fixed cut. Corollary 6 translates the result into optimal log-size for OBDDs and ZDDs. The counting proof depends on the chosen order, which explains the additional argument needed for randomized orders.
-- **Repeated reads, pages 11–16.** Section 7 separates the choice of flags from the choice of the target matrix. Sections 7.3 and 7.4 show why full-rank centers exactly preserve the reference distribution. Appendix A proves both communication estimates.
-- **Widths, pages 16–18 and 23–24.** Section 8.1 bounds both widths by pairing bases. Section 8.2 explains when the resulting space comparison holds and gives a counterexample to a universal rule.
-- **Graph result, pages 24–28.** Read Appendix E directly after the model. The proof bounds how well a prefix state can remember a missing permutation image. Section E.1 gives the maximum-degree-two construction.
-- **Constants.** Section 4 gives a sufficient exponent $b_R=8R^2(R-1)^2(3+2\ln R)$. Section 5.3 gives explicit one-pass parameters. Appendix C gives sufficient parameters for one binary example. They are not claimed to be necessary.
-
-## Reproduce
-
-From the repository root, run the following with Python 3.10 or newer. The finite checks use only the standard library.
-
-~~~sh
-python3 -B checks/verify.py
-python3 -B scripts/check_artifacts.py
-~~~
-
-The first command compares thirteen finite suites with tracked logs. Eight cover the current constructions, three cover applications or supporting identities, and two in [checks/legacy](checks/legacy) only check earlier constructions. The second checks file integrity, the source archive, metadata and bibliography. [Coverage and limitations](checks/COVERAGE.md) identifies which steps are tested. The proofs of the general results are in the paper. There is no claim of full formal verification.
-
-With pdfLaTeX, Latin Modern, the AMS packages, microtype, hyperref and Poppler installed, run the following to rebuild both the named and the anonymous PDFs from the archived source.
-
-~~~sh
-make paper
-~~~
-
-The outputs are in the ignored build directory. For the complete run use `make verify`. See [BUILD.md](BUILD.md) for dependencies and reproduction details.
-
-## Citation and attribution
-
-Please cite the [manuscript](paper/cite-this-work.bib) for the results. [CITATION.cff](CITATION.cff) also records the software and the preferred paper citation. The paper describes AI assistance in its methodology statement on page 19.
-
-The author's earlier work on [Reed–Muller and Grassmann codes](https://doi.org/10.5281/zenodo.25730014) and its [software archive](https://doi.org/10.5281/zenodo.25722651) are separate records. Their identifiers belong to those earlier works.
-
-The repository includes the author's [MIT license](LICENSE).
+[Release notes](RELEASE_NOTES.md) · [MIT license](LICENSE)

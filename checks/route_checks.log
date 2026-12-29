@@ -1,0 +1,3 @@
+k=2, h=2: 8192 round trips, 4096 ambiguous lists, no common break
+k=4, h=3: 480 seeded round trips, decoded-set sizes 0 through 3
+Error 1/3: h=220, 440 steps per route, exact miss and score inequalities

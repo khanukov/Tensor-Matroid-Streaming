@@ -1,0 +1,16 @@
+Title
+One Cycle or Two in a Random-Order Edge Stream
+
+Authors
+Dmitry Khanukov
+
+Abstract
+A simple bipartite graph has $s$ vertices on each side, where $s$ is even. Its edges arrive once each in uniformly random order. Distinguishing a single cycle of length $2s$ from two disjoint cycles of length $s$ each requires $\Omega_\varepsilon(s\log s)$ bits in one pass for any fixed worst-case error $\varepsilon<1/2$. A component partition matches this bound. The same complexity holds for a Hamilton path versus a path and a disjoint cycle.
+
+The lower bound also allows the algorithm to choose any input-independent distribution of orders in which to inspect all potential edges, including absences. We encode a permutation in four collections of paths. Each path can be broken at a different early edge. A description of the remaining pieces lets us charge the space for predicting permutation images without assuming that the observed lengths are independent of the permutation. As an application we determine the one-pass space for the tensor product of two circuits of arbitrary lengths.
+
+Suggested primary category
+cs.DS
+
+Optional cross-list
+cs.CC

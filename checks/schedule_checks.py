@@ -1,7 +1,7 @@
 """Exact local checks and numerical constants for the order arguments."""
 from itertools import product, combinations
 from fractions import Fraction as F
-from math import exp, log, ceil, log2
+from math import exp, log, ceil, log2, comb, sqrt
 if not __debug__: raise SystemExit("Assertions required")
 
 def restrictions():
@@ -68,7 +68,46 @@ def constants():
     assert error<1/32
     print("Triangle: t=%d, k=%d, b=%d, sigma=%.10f, L^(-sigma)=%.10f, TV <= %.10f"%(t,k,b,sig,(2**20)**(-sig),error))
 
+
+def complemented_restrictions():
+    # Exhaust the 3-cube and use a deterministic sample on the 4-cube.
+    # Condition on opposite anchors and the data positions. Then average
+    # over a fresh common complement and every free padding coordinate.
+    comparisons = 0
+    for N, functions in [(3, range(256)), (4, range(0, 65536, 127))]:
+        for k in range(N-1):
+            masks = []
+            for a, b in combinations(range(N), 2):
+                for cols in combinations([j for j in range(N) if j not in (a,b)], k):
+                    mask = (1 << a) | (1 << b) | sum(1 << j for j in cols)
+                    for data in product((0,1), repeat=k):
+                        v = (1 << a) | sum(x << j for j, x in zip(cols, data))
+                        masks.append(sum(1 << x for x in range(1 << N)
+                                         if x & mask in (v, v ^ mask)))
+            for f in functions:
+                P = F(f.bit_count(), 1 << N)
+                diff = [F((f & mask).bit_count(), 1 << (N-k-1)) - P for mask in masks]
+                assert (sum(diff)/len(diff))**2 <= P*(1-P)/comb(N, 2)
+                assert sum(e*e for e in diff) <= len(diff)*2*F(k+2, N)**2*P*(1-P)
+                comparisons += 1
+    print("Complemented restrictions:", comparisons, "exact mean and second-moment comparisons")
+
+def rank_two():
+    sigma = log(8/5)/(2*log(25/8))
+    repeated = 1 + 2*log(25/8)/log(10/7)
+    assert sigma > .2062 and repeated < 7.4
+    assert F(3,600) + F(9,2)*F(1,40)**2 == F(1,128)
+    beta = 2**(-36*.2062)/(.99*.8)
+    eta = 2*sqrt(beta+2/128)+1/sqrt(comb(57600,2))
+    assert eta < .3033 and 1/3-eta > .03
+    coefficient = .099*238*.03**2/(240000**2*2*log(2)*(2**37+1))
+    assert coefficient > 2**-79
+    print("Rank two: sigma=%.8f, b=%.8f, eta bound about %.8f, log2 coefficient about %.5f" %
+          (sigma, repeated, eta, log2(coefficient)))
+
 if __name__=="__main__":
     restrictions()
+    complemented_restrictions()
+    rank_two()
     fiber_and_flags()
     constants()

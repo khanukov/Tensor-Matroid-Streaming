@@ -1,3 +1,5 @@
 Uniform restrictions on the binary 3-cube: 768 exact variance comparisons
+Complemented restrictions: 2063 exact mean and second-moment comparisons
+Rank two: sigma=0.20624429, b=7.38920284, eta bound about 0.30321731, log2 coefficient about -78.77598
 Flag laws: 112 fibers and 896 restored atom densities
 Triangle: t=19129, k=1728, b=576, sigma=0.1565140479, L^(-sigma)=0.1142066879, TV <= 0.0254640113
