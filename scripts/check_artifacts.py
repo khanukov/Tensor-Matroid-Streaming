@@ -27,7 +27,7 @@ def main():
         actual = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
         require(actual == digest, f"Checksum mismatch for {name}")
     required = {p.relative_to(ROOT).as_posix() for sub in ("checks", "paper", "metadata", "scripts")
-                for p in (ROOT / sub).iterdir() if p.is_file() and p.suffix not in (".aux", ".out")
+                for p in (ROOT / sub).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix not in (".aux", ".out")
                 and not (sub == "paper" and p.name in {"main.pdf", "blind.pdf", "main.log", "blind.log"})}
     require(required <= seen, "Missing checksums for " + str(sorted(required - seen)))
     print(f"Verified {len(seen)} SHA-256 checksums")
@@ -54,7 +54,9 @@ def main():
             "Unresolved, repeated or unused bibliography key")
     for link in re.findall(r"\]\(([^)]+)\)", read("README.md")):
         if not link.startswith(("https://", "#")):
-            require((ROOT / link.split("#")[0]).is_file(), "Missing README link " + link)
+            require((ROOT / link.split("#")[0]).exists(), "Missing README link " + link)
+    for link in re.findall(r"\]\(([^)]+)\)", read("checks/COVERAGE.md")):
+        require((ROOT / "checks" / link).is_file(), "Missing coverage link " + link)
     print(f"Source archive, metadata, README links and {len(bib)} bibliography keys agree")
 
 

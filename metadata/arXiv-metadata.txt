@@ -7,12 +7,12 @@ Dmitry Khanukov
 Abstract
 A stream gives one membership bit for each labelled vector in a known tensor product. We ask whether the chosen vectors form a basis. Let $H$ be the product of the largest component ranks of the factors. Over any field, with bounded component ranks, every randomized one-pass test needs $\Omega(H\log(2H))$ bits, counting a constant overhead. The order can have any distribution independent of the input. The bound holds even at a prescribed size with a rank gap of one. It is tight when the number of directions per component is bounded.
 
-For every fixed represented matroid with largest component rank $h\ge2$, the optimal space on its $t$th tensor power is therefore $\Theta(t h^t)$ bits, including over the rationals and the reals. The proof hides a bit in two adjacent integer weights. A random change of binary row labels lets us bound what the unread part of the stream reveals about the bit.
+For every fixed represented matroid with largest component rank $h\ge2$, the optimal space on its $t$th tensor power is therefore $\Theta(t h^t)$ bits, including over the rationals and the reals. For bases, independent sets and spanning sets, the minimum size of an ordered binary decision diagram or a zero-suppressed decision diagram is $2^{\Theta(t h^t)}$. The proof hides a bit in two adjacent integer weights. A random change of binary row labels lets us bound what the unread part of the stream reveals about the bit.
 
 We also study repeated access. Over every field, sublinearly many reads per address and subexponentially many repetitions preserve the exponential rate $h$. In fixed positive characteristic we recover the full logarithmic factor for bounded read multiplicity using a communication bound for lists of complementary subspaces.
 
 Comments
-17 pages including three appendices. The paper includes an AI methodology statement.
+21 pages including three appendices. The paper includes an AI methodology statement.
 
 Suggested primary category
 cs.CC

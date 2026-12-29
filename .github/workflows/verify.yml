@@ -51,26 +51,8 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - name: Stage release files
-        run: |
-          mkdir -p build/assets
-          cp paper/Connectivity-All-Fields.pdf paper/Connectivity-arXiv.zip paper/cite-this-work.bib build/assets/
-          cd build/assets
-          sha256sum Connectivity-All-Fields.pdf Connectivity-arXiv.zip cite-this-work.bib > SHA256SUMS
-      - name: Create a draft only
+          fetch-depth: 0
+      - name: Prepare and verify an unpublished draft
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          tag=v1.0.0
-          existing=$(gh release list --limit 100 --json tagName --jq '.[].tagName')
-          if grep -Fxq "$tag" <<< "$existing"; then
-            echo "Existing release or draft preserved"
-            exit 0
-          fi
-          gh release create "$tag" --draft --target "$GITHUB_SHA" \
-            --title "Tensor Matroid Streaming $tag" \
-            --notes-file RELEASE_NOTES.md build/assets/*
-          gh release view "$tag" --json isDraft,assets,targetCommitish,url > build/draft.json
-          jq -e --arg sha "$GITHUB_SHA" '.isDraft == true and (.assets | length == 4) and .targetCommitish == $sha' build/draft.json
-          jq -r '.url' build/draft.json >> "$GITHUB_STEP_SUMMARY"
+        run: bash scripts/prepare_draft.sh

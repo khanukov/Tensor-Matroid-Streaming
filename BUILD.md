@@ -1,6 +1,6 @@
 # Reproduction and release
 
-The responsible author is Dmitry Khanukov. The versioned inputs are the named PDF, the LaTeX source and its single-file arXiv ZIP, together with nine Python test suites and their reference outputs.
+The responsible author is Dmitry Khanukov. The versioned inputs are the named PDF, the LaTeX source and its single-file arXiv ZIP, together with eleven Python test suites and their reference outputs.
 
 ## Local checks
 
@@ -15,7 +15,7 @@ make verify
 | Target | What it checks |
 |---|---|
 | make check | SHA-256 manifest, source ZIP, metadata consistency, bibliography keys and local README links |
-| make test | Nine suites compared to the tracked logs. See [coverage](checks/COVERAGE.md). |
+| make test | Eleven suites compared to the tracked logs. See [coverage](checks/COVERAGE.md). |
 | make paper | Three passes of pdfLaTeX for each variant in a temporary directory, author metadata and agreement of the body text |
 | make verify | All three steps |
 
@@ -25,6 +25,6 @@ The reference build uses SOURCE_DATE_EPOCH=1798502400 and TeX Live 2025/dev on D
 
 ## Release v1.0.0
 
-The [release notes](RELEASE_NOTES.md) describe this version. The verification workflow checks pushes to main and pull requests. A maintainer can request a draft by choosing the draft input on a manual run on main or ending a push commit message on main with [draft v1.0.0]. The draft job runs only after successful verification. It targets the verified commit, preserves any existing release, and attaches the named PDF, the arXiv source ZIP, the BibTeX entry and a checksum file for those three assets. Publishing is a separate maintainer action.
+The [release notes](RELEASE_NOTES.md) describe this version. The verification workflow checks pushes to main and pull requests. A maintainer can request a draft by choosing the draft input on a manual run on main or ending a push commit message on main with [draft v1.0.0]. The draft job runs only after successful verification. It targets the verified commit on main and attaches the named PDF, the arXiv source ZIP, the BibTeX entry and a checksum file for those three assets. An explicit request also refreshes an existing draft when the old files and notes still match its recorded commit. The script stops on published releases and unexpected edits. It downloads the resulting assets and compares them byte for byte. Publishing is a separate maintainer action.
 
 The [software metadata](.zenodo.json) describe a GitHub software archive. A separate preprint deposit can use the [paper metadata](metadata/Zenodo-preprint.txt) and named PDF. The two cited earlier DOIs are references. After the new paper receives its own DOI, update the preferred citation in CITATION.cff and the BibTeX entry. Keep the software archive identifier separate.

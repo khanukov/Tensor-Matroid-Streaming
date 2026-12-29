@@ -5,7 +5,7 @@ from itertools import product
 from math import prod
 from random import Random
 from collections import Counter
-from tensor_check import rank
+from packing_checks import sparse_rank as rank
 
 
 def check(sizes, q):
