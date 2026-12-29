@@ -21,6 +21,10 @@ Corollary 14 gives log₂ dw = Θ(H log H) for each family as the product H of t
 
 The manuscript cites the [spanning-partition paper](https://doi.org/10.5281/zenodo.25730014) for the squared-gap bound. The [graph paper](https://doi.org/10.5281/zenodo.25763170) contains the two-growing-circuit result.
 
+### Citation
+
+Zenodo archives the [reproducibility materials, v1.0.0](https://doi.org/10.5281/zenodo.25767683) as software under the MIT license. The [current BibTeX file](https://github.com/khanukov/Tensor-Matroid-Streaming/blob/main/paper/cite-this-work.bib) provides separate entries for the paper and the software. The original release files remain unchanged.
+
 ### Files and checks
 
 The four assets are the 20-page PDF, a single-file LaTeX archive, a BibTeX entry and SHA-256 checksums for the three files. Run **make verify** in the repository to rebuild the named and anonymous copies and run fifteen finite suites. A direct enumeration checks all 135,135 reduced labelled trees and 362,880 orders for a tensor square on nine labels. The repository also contains a [proof audit](https://github.com/khanukov/Tensor-Matroid-Streaming/blob/main/checks/PROOF_AUDIT.md) and [two numerical examples](https://github.com/khanukov/Tensor-Matroid-Streaming/blob/main/checks/PARAMETERS.md). The manuscript describes AI assistance. Finite tests do not certify the general proofs or constitute external peer review.

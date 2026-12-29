@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "title": "One-Pass Space and Decision Diagrams for Tensor Products of Vector Configurations",
+    "creators": [
+      {
+        "name": "Khanukov, Dmitry",
+        "orcid": "0000-0002-2693-4835"
+      }
+    ],
+    "publication_date": "2026-12-29",
+    "version": "1.0.0",
+    "language": "eng",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "description": "<p>How much memory does a basis test save by choosing the order of a stream? Take the direct sum of two rank-two triangles and form its t-th tensor power. A stream gives one membership bit per label. An algorithm that groups the direct summands needs Θ(t 2^t) bits in one pass. A uniform shuffle raises the optimal cost to Θ(t 4^t) bits.</p>\n<p>More generally, fix a vector configuration over any field with rank d and largest connected component rank h ≥ 2. On its t-th tensor power, optimal one-pass space is Θ(t h^t) when the algorithm chooses an input-independent order and Θ(t d^t) under a uniform shuffle. These bounds hold for randomized classical and quantum memory with classical stream access and any fixed worst-case error below 1/2. They hold even for a selection of size d^t and rank either d^t or d^t − 1. The same bounds apply to independence and spanning.</p>\n<p>For products with bounded component ranks, let H be the product of the largest component ranks. As H grows, every input-independent distribution of orders costs Ω(H log H) space. One selected address encodes a binary row. We bound how much of the row the unread suffix reveals. Under a uniform shuffle, a common cut exposes information from many direct summands.</p>\n<p>If the number of directions per component is also bounded, optimal one-pass space and the logarithm of decomposition-width are both Θ(H log H) for all three families. For powers of a fixed factor with h ≥ 2, the minimum log-size of ordered binary and zero-suppressed decision diagrams is Θ(t h^t), while pathwidth and branch-width are Θ(h^t). For classical algorithms with fixed numbers of passes and reads per address, we prove lower bounds of Ω(H) over any field and Ω(H log H) in fixed positive characteristic.</p>\n<p>The supplementary materials include the LaTeX source, fifteen finite test suites and their reference outputs. https://doi.org/10.5281/zenodo.25767683</p>",
+    "keywords": [
+      "streaming algorithms",
+      "random-order streams",
+      "quantum streaming",
+      "linear matroids",
+      "tensor products",
+      "communication complexity",
+      "binary decision diagrams",
+      "erasure patterns",
+      "matroid pathwidth",
+      "decomposition-width"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25767683",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "10.5281/zenodo.25730014",
+        "relation": "cites",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "identifier": "10.5281/zenodo.25722651",
+        "relation": "cites",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "10.5281/zenodo.25763170",
+        "relation": "cites",
+        "resource_type": "publication-preprint"
+      }
+    ]
+  }
+}

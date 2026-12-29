@@ -23,10 +23,14 @@ The named paper is [paper/Connectivity-All-Fields.pdf](paper/Connectivity-All-Fi
 
 The reference build uses SOURCE_DATE_EPOCH=1798502400 and TeX Live 2025/dev on Debian. Different TeX installations can change line breaks, page counts and binary PDF hashes. The checksum manifest covers the committed files. Recompiled PDFs are tested separately.
 
-## Release v1.0.0
+## Released files and preprint
 
-The [release notes](RELEASE_NOTES.md) describe this version. The verification workflow checks pushes to main and pull requests. A maintainer can request a draft by choosing the draft input on a manual run on main or ending a push commit message on main with [draft v1.0.0]. The draft job runs only after successful verification. It targets the verified commit on main and attaches Connectivity-All-Fields.pdf, Connectivity-arXiv.zip, cite-this-work.bib and SHA256SUMS. The release checksum file covers the three attached documents. The repository manifest covers all tracked inputs except itself.
+[Release v1.0.0](https://github.com/khanukov/Tensor-Matroid-Streaming/releases/tag/v1.0.0) was published from [3249bd0](https://github.com/khanukov/Tensor-Matroid-Streaming/commit/3249bd08ec83c4ced7239c91861850b7da100e26) after [verification](https://github.com/khanukov/Tensor-Matroid-Streaming/actions/runs/52589108024). Its PDF, LaTeX ZIP, original BibTeX and SHA256SUMS were [checked before and after publication](https://github.com/khanukov/Tensor-Matroid-Streaming/actions/runs/52602009812). The release checksum file covers the three attached documents. The repository manifest tracks the current files on main, including the expanded bibliography and deposit metadata.
 
-A new draft request updates an existing draft only when its assets and notes match the previous target commit. The script stops on a published release or unexpected manual edits. It downloads the resulting files and compares them byte for byte. Publishing is a separate maintainer action.
+Zenodo archives the [reproducibility materials, v1.0.0](https://doi.org/10.5281/zenodo.25767683) as software under the MIT license. The root [.zenodo.json](.zenodo.json) describes the software. For a separate preprint, use a [new Zenodo upload](https://zenodo.org/uploads/new) with just the [named PDF](https://github.com/khanukov/Tensor-Matroid-Streaming/releases/download/v1.0.0/Connectivity-All-Fields.pdf). The [form fields](metadata/Zenodo-preprint.txt) and [deposit JSON](metadata/Zenodo-preprint.json) describe the article under CC BY 4.0. Request a new DOI for the article. Under **Related works**, choose **Is supplemented by** with **DOI** and **Software** for the supporting release. The three **Cites** links refer to earlier work.
 
-[Software metadata](.zenodo.json) describe the GitHub software archive. A separate preprint deposit can use the [preprint metadata](metadata/Zenodo-preprint.txt) and the named PDF. Record any future preprint DOI in the preferred citation and [BibTeX entry](paper/cite-this-work.bib). Keep the software DOI separate.
+After the preprint is published, record its DOI in the preferred citation of [CITATION.cff](CITATION.cff), the manuscript entry in [BibTeX](paper/cite-this-work.bib), the README and the deposit metadata. Keep the software and manuscript identifiers separate.
+
+## Verification workflow
+
+Pushes to main and pull requests run verification. The draft job targets v1.0.0 and stops when the release is already public. For a subsequent version, update the release tag and version-specific checks before preparing the next draft.

@@ -1,10 +1,12 @@
 # Tensor Matroid Streaming
 
-**Dmitry Khanukov** · Manuscript, 29 December 2026
+**Dmitry Khanukov** · 29 December 2026 · [Release v1.0.0](https://github.com/khanukov/Tensor-Matroid-Streaming/releases/tag/v1.0.0)
+
+[Zenodo software archive](https://zenodo.org/records/25767683) · **[Software DOI 10.5281/zenodo.25767683](https://doi.org/10.5281/zenodo.25767683)** · [MIT](LICENSE)
 
 ## One-Pass Space and Decision Diagrams for Tensor Products of Vector Configurations
 
-[Paper · 20 pages](paper/Connectivity-All-Fields.pdf) · [LaTeX](paper/main.tex) · [Source ZIP](paper/Connectivity-arXiv.zip) · [BibTeX](paper/cite-this-work.bib) · [Submission metadata](metadata/arXiv-metadata.txt)
+[Paper · 20 pages](https://github.com/khanukov/Tensor-Matroid-Streaming/releases/download/v1.0.0/Connectivity-All-Fields.pdf) · [LaTeX](paper/main.tex) · [Source ZIP](paper/Connectivity-arXiv.zip) · [BibTeX](paper/cite-this-work.bib) · [Submission metadata](metadata/arXiv-metadata.txt)
 
 A known vector configuration has rank $d$ and largest connected component rank $h\ge 2$. One bit at each label of its $t$-fold tensor power selects a subset. How much memory does it take to decide whether the subset is a basis?
 
@@ -47,6 +49,8 @@ See the [proof audit](checks/PROOF_AUDIT.md) for assumptions and delicate steps.
 
 Run **make verify** with the dependencies in [BUILD.md](BUILD.md). The targets verify [SHA-256 digests](SHA256SUMS), compare fifteen finite suites with reference logs and build named and anonymous copies of the manuscript. See [coverage and limitations](checks/COVERAGE.md). The paper discloses AI assistance. The checks do not constitute proof-assistant verification or independent peer review.
 
-Use the [manuscript citation](paper/cite-this-work.bib) or [CITATION.cff](CITATION.cff). The [preprint metadata](metadata/Zenodo-preprint.txt) are separate from the software metadata. The linked DOIs belong to earlier works.
+Cite the [manuscript](https://github.com/khanukov/Tensor-Matroid-Streaming/blob/v1.0.0/paper/Connectivity-All-Fields.pdf) for the results. Cite the [software archive](https://doi.org/10.5281/zenodo.25767683) for the source, finite tests and reference outputs. The preprint and software have separate citation entries.
+
+[Both BibTeX entries](paper/cite-this-work.bib) · [Citation File Format](CITATION.cff) · [Zenodo preprint fields](metadata/Zenodo-preprint.txt) · [Deposit JSON](metadata/Zenodo-preprint.json)
 
 [Release notes](RELEASE_NOTES.md) · [MIT license](LICENSE)

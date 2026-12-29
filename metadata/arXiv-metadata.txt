@@ -12,7 +12,7 @@ Fix a factor of rank $d$ whose largest connected component has rank $h\ge2$. On 
 For products with bounded component ranks, let $H$ be the product of the largest component ranks. Every input-independent distribution of orders costs $\Omega(H\log H)$ space as $H$ grows. One selected address encodes a binary row. We bound how much of the row the unread suffix reveals. With bounded numbers of directions per component, optimal one-pass space and the logarithm of decomposition-width are both $\Theta(H\log H)$. For powers of a fixed factor with $h\ge2$, both measures and the minimum log-size of ordered binary and zero-suppressed decision diagrams are $\Theta(t h^t)$. We give classical lower bounds for repeated reads.
 
 Comments
-20 pages including three appendices. The paper includes an AI methodology statement.
+20 pages including three appendices. The paper includes an AI methodology statement. Source, finite tests and reference outputs are available at https://doi.org/10.5281/zenodo.25767683
 
 Suggested primary category
 cs.CC
